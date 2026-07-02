@@ -1,0 +1,3 @@
+# editor/office lock & temp files
+.~lock.*#
+*.tmp

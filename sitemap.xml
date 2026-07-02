@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Base Aurum sitemap. When you go live, replace www.baseaurum.africa with your real domain.
+     Add one <url> block per new article (Studio shows you the exact line to paste). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.baseaurum.africa/index.html</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.baseaurum.africa/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.baseaurum.africa/process.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.baseaurum.africa/opportunity.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.baseaurum.africa/insights.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.baseaurum.africa/contact.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.baseaurum.africa/articles/kenya-gold-formalisation.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+</urlset>

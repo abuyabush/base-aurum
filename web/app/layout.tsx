@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import { Hanken_Grotesk, Inter } from "next/font/google";
+import "./globals.css";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TAGLINE,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  YOUTUBE_CHANNEL_URL,
+} from "@/lib/site";
+
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-hanken",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Base Aurum — Minerals & Gold | East Africa · Nairobi",
+  description:
+    "Base Aurum is a diversified gold company headquartered in Nairobi, operating across East Africa — gold leaching and processing, gold deals, and the verified trade that connects miners in Kenya, Tanzania, Uganda, DR Congo and Sudan to the world.",
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  description: SITE_TAGLINE,
+  url: SITE_URL,
+  logo: `${SITE_URL}/assets/open-pit.jpg`,
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: CONTACT_EMAIL,
+    telephone: CONTACT_PHONE,
+    contactType: "customer service",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Nairobi",
+    addressCountry: "KE",
+  },
+  sameAs: [YOUTUBE_CHANNEL_URL],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${hanken.variable} ${inter.variable}`}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <Nav />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}

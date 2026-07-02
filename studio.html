@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Studio — Base Aurum (private)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+</head>
+<body class="inner" style="background:var(--bg);">
+
+<div class="studio">
+  <header class="studio-head">
+    <div class="brand" style="gap:12px;">
+      <svg class="mark" style="width:36px;height:36px;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" stroke="#a98a50" stroke-width="1.5" opacity="0.7"/>
+        <path d="M24 8 L36 38 H29.5 L24 23 L18.5 38 H12 Z" fill="#a98a50"/>
+      </svg>
+      <div>
+        <div style="font-family:var(--serif);font-weight:700;letter-spacing:.1em;color:var(--ink);">BASE AURUM · STUDIO</div>
+        <div style="font-size:0.85rem;color:var(--ink-mute);">Private tool — create articles &amp; add videos. Not linked from the site.</div>
+      </div>
+    </div>
+    <a href="insights.html" class="btn btn-outline">View Insights →</a>
+  </header>
+
+  <div class="studio-tabs">
+    <button class="tab active" data-tab="article">✍️ Write an article</button>
+    <button class="tab" data-tab="video">▶ Add a video</button>
+    <button class="tab" data-tab="help">❔ How it works</button>
+  </div>
+
+  <!-- ARTICLE -->
+  <section class="tab-panel active" id="panel-article">
+    <div class="studio-grid">
+      <div class="studio-form">
+        <div class="field"><label>Title</label><input id="a_title" type="text" placeholder="Why Kenya's gold sector is formalising"></div>
+        <div class="field two">
+          <div><label>Web address name (slug)</label><input id="a_slug" type="text" placeholder="auto-generated"></div>
+          <div><label>Date</label><input id="a_date" type="date"></div>
+        </div>
+        <div class="field two">
+          <div><label>Author</label><input id="a_author" type="text" value="Base Aurum"></div>
+          <div><label>Tags (comma separated)</label><input id="a_tags" type="text" placeholder="Kenya, Regulation"></div>
+        </div>
+        <div class="field"><label>Cover image (optional)</label><input id="a_cover" type="text" placeholder="assets/open-pit.jpg  or  a full https:// image link"></div>
+        <div class="field"><label>Short summary (for Google &amp; the card)</label><textarea id="a_excerpt" style="min-height:70px" placeholder="One or two sentences describing the article."></textarea></div>
+        <div class="field"><label>Article body <span style="color:var(--ink-mute);font-weight:400;">— write normally. Blank line = new paragraph. "## Heading" for a subheading. **bold**, *italic*, - bullet.</span></label>
+          <textarea id="a_body" style="min-height:280px" placeholder="Write your article here…"></textarea>
+        </div>
+        <div class="studio-actions">
+          <button class="btn btn-clay" id="a_download">⬇ Download article</button>
+          <button class="btn btn-outline" id="a_preview">Refresh preview</button>
+        </div>
+        <div class="studio-out">
+          <label>Step 2 — paste this line into <code>content.js</code> (inside the ARTICLES list):</label>
+          <pre id="a_entry" class="codebox">…</pre>
+          <button class="btn btn-mini" data-copy="a_entry">Copy line</button>
+          <label style="margin-top:14px;">Step 3 — paste this into <code>sitemap.xml</code> (helps Google find it):</label>
+          <pre id="a_sitemap" class="codebox">…</pre>
+          <button class="btn btn-mini" data-copy="a_sitemap">Copy line</button>
+        </div>
+      </div>
+      <div class="studio-preview">
+        <div class="pv-label">Live preview</div>
+        <div class="article-body" id="a_pv" style="padding:22px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="tab-panel" id="panel-video">
+    <div class="studio-grid">
+      <div class="studio-form">
+        <div class="field"><label>YouTube link or video ID</label><input id="v_url" type="text" placeholder="https://youtu.be/yAouzZpWYPU"></div>
+        <div class="field"><label>Title</label><input id="v_title" type="text" placeholder="Laboratory walk-through"></div>
+        <div class="field"><label>Short description</label><input id="v_desc" type="text" placeholder="A walk-through of our assay lab."></div>
+        <div class="studio-actions">
+          <button class="btn btn-clay" id="v_make">Generate</button>
+        </div>
+        <div class="studio-out">
+          <label>Paste this line into <code>content.js</code> (at the top of the VIDEOS list):</label>
+          <pre id="v_entry" class="codebox">…</pre>
+          <button class="btn btn-mini" data-copy="v_entry">Copy line</button>
+        </div>
+      </div>
+      <div class="studio-preview">
+        <div class="pv-label">Live preview</div>
+        <div id="v_pv"><p class="muted" style="padding:22px;">Paste a link and press Generate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section class="tab-panel" id="panel-help">
+    <div class="article-body" style="max-width:760px;">
+      <h2>Publishing an article (3 steps)</h2>
+      <ol>
+        <li><strong>Write &amp; download.</strong> Fill in the "Write an article" tab and click <em>Download article</em>. A file like <code>your-slug.html</code> is saved to your computer. Move it into the <code>articles</code> folder inside your website folder.</li>
+        <li><strong>List it.</strong> Copy the Step-2 line and paste it into <code>content.js</code>, inside the <code>ARTICLES = [ … ]</code> list. Save.</li>
+        <li><strong>Help Google.</strong> Copy the Step-3 line into <code>sitemap.xml</code>. Save.</li>
+      </ol>
+      <p>That's it — the article now shows on your <strong>Insights</strong> page and is a real page Google can index.</p>
+      <h2>Adding a video</h2>
+      <p>On the "Add a video" tab, paste any YouTube link, add a title, press Generate, then copy the line into the <code>VIDEOS</code> list in <code>content.js</code>. It appears on the Insights page automatically.</p>
+      <h2>Important for Google ranking</h2>
+      <p>Search engines can only rank your site once it is <strong>published online</strong> (for example on Netlify, Vercel, GitHub Pages, or your own hosting) at a real domain. Before then, update <code>SITE_URL</code> in <code>content.js</code> and the domain in <code>sitemap.xml</code> / <code>robots.txt</code> to your real web address.</p>
+      <p style="color:var(--ink-mute);">Tip: you can also just send your article text to Base Aurum's assistant and ask it to publish — it can place the files for you.</p>
+    </div>
+  </section>
+</div>
+
+<script src="content.js"></script>
+<script>
+/* ---------- tiny markdown fallback (used only if the CDN is blocked) ---------- */
+function mdFallback(md){
+  var lines=(md||'').split(/\r?\n/), out=[], inList=false;
+  function inline(s){return s
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g,'<em>$1</em>');}
+  lines.forEach(function(ln){
+    if(/^\s*##\s+/.test(ln)){ if(inList){out.push('</ul>');inList=false;} out.push('<h2>'+inline(ln.replace(/^\s*##\s+/,''))+'</h2>'); }
+    else if(/^\s*-\s+/.test(ln)){ if(!inList){out.push('<ul>');inList=true;} out.push('<li>'+inline(ln.replace(/^\s*-\s+/,''))+'</li>'); }
+    else if(/^\s*$/.test(ln)){ if(inList){out.push('</ul>');inList=false;} }
+    else { if(inList){out.push('</ul>');inList=false;} out.push('<p>'+inline(ln)+'</p>'); }
+  });
+  if(inList)out.push('</ul>');
+  return out.join('\n');
+}
+function toHTML(md){ return (window.marked && marked.parse) ? marked.parse(md||'') : mdFallback(md||''); }
+
+/* ---------- helpers ---------- */
+function slugify(s){return (s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function js(s){return (s||'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');}
+function niceDate(d){var x=new Date(d);return isNaN(x)?d:x.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});}
+function $(id){return document.getElementById(id);}
+
+/* ---------- gather article data ---------- */
+function articleData(){
+  var title=$('a_title').value.trim();
+  var slug=slugify($('a_slug').value|| title);
+  var date=$('a_date').value || new Date().toISOString().slice(0,10);
+  var author=$('a_author').value.trim()||'Base Aurum';
+  var tags=$('a_tags').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+  var cover=$('a_cover').value.trim();
+  var excerpt=$('a_excerpt').value.trim();
+  var body=$('a_body').value;
+  return {title:title,slug:slug,date:date,author:author,tags:tags,cover:cover,excerpt:excerpt,body:body};
+}
+
+/* ---------- build the article HTML file ---------- */
+function buildArticle(d){
+  var SITE=(typeof SITE_URL!=='undefined'?SITE_URL:'https://www.baseaurum.africa').replace(/\/$/,'');
+  var url=SITE+'/articles/'+d.slug+'.html';
+  var isAbs=/^https?:/i.test(d.cover);
+  var coverSrc=d.cover ? (isAbs?d.cover:'../'+d.cover.replace(/^\//,'')) : '';
+  var coverAbs=d.cover ? (isAbs?d.cover:SITE+'/'+d.cover.replace(/^\//,'')) : SITE+'/assets/miners-reef.jpg';
+  var bodyHTML=toHTML(d.body);
+  var readMin=Math.max(1,Math.round((d.body||'').split(/\s+/).filter(Boolean).length/200));
+  var tagLine=d.tags.join(' · ');
+  var ld={"@context":"https://schema.org","@type":"Article","headline":d.title,"datePublished":d.date,"dateModified":d.date,"author":{"@type":"Organization","name":d.author},"publisher":{"@type":"Organization","name":"Base Aurum","logo":{"@type":"ImageObject","url":SITE+"/assets/miners-reef.jpg"}},"image":coverAbs,"mainEntityOfPage":url,"description":d.excerpt};
+  var H='';
+  H+='<!DOCTYPE html>\n<html lang="en">\n<head>\n';
+  H+='<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n';
+  H+='<title>'+esc(d.title)+' | Base Aurum</title>\n';
+  H+='<meta name="description" content="'+esc(d.excerpt)+'" />\n';
+  H+='<link rel="canonical" href="'+url+'" />\n<meta name="robots" content="index, follow" />\n';
+  H+='<meta property="og:type" content="article" />\n<meta property="og:title" content="'+esc(d.title)+'" />\n';
+  H+='<meta property="og:description" content="'+esc(d.excerpt)+'" />\n<meta property="og:url" content="'+url+'" />\n';
+  H+='<meta property="og:image" content="'+coverAbs+'" />\n<meta property="og:site_name" content="Base Aurum" />\n';
+  H+='<meta property="article:published_time" content="'+d.date+'" />\n';
+  H+='<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="'+esc(d.title)+'" />\n';
+  H+='<meta name="twitter:description" content="'+esc(d.excerpt)+'" />\n<meta name="twitter:image" content="'+coverAbs+'" />\n';
+  H+='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n';
+  H+='<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n';
+  H+='<link rel="stylesheet" href="../styles.css">\n';
+  H+='<noscript><style>.reveal{opacity:1 !important;transform:none !important;}</style></noscript>\n';
+  H+='<script type="application/ld+json">'+JSON.stringify(ld)+'<\/script>\n';
+  H+='</head>\n<body class="inner">\n';
+  H+='<header class="nav scrolled" id="nav"><div class="container nav-inner">';
+  H+='<a class="brand" href="../index.html" aria-label="Base Aurum home"><svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke="#e8c46a" stroke-width="1.5" opacity="0.6"/><path d="M24 8 L36 38 H29.5 L24 23 L18.5 38 H12 Z" fill="#e8c46a"/><path d="M19.4 30 H28.6 L26.4 24 H21.6 Z" fill="#b8542b"/></svg><span class="name">BASE <b>AURUM</b></span></a>';
+  H+='<nav class="nav-links" id="navLinks"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../process.html">Process</a><a href="../opportunity.html">Opportunity</a><a href="../insights.html" aria-current="page">Insights</a><a href="../contact.html">Contact</a><a href="../contact.html" class="btn btn-gold nav-cta-desk">Get in touch</a></nav>';
+  H+='<button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>';
+  H+='</div></header>\n';
+  H+='<article>\n<header class="article-head"><div class="container">';
+  H+='<div class="crumb reveal"><a href="../index.html">Home</a> · <a href="../insights.html">Insights</a> · Article</div>';
+  if(tagLine) H+='<div class="article-tags reveal">'+esc(tagLine)+'</div>';
+  H+='<h1 class="reveal">'+esc(d.title)+'</h1>';
+  H+='<div class="article-byline reveal">By '+esc(d.author)+' · '+niceDate(d.date)+' · '+readMin+' min read</div>';
+  H+='</div></header>\n';
+  if(coverSrc) H+='<div class="article-cover reveal"><div class="container"><img src="'+coverSrc+'" alt="'+esc(d.title)+'" /></div></div>\n';
+  H+='<div class="container"><div class="article-body reveal">\n';
+  if(d.excerpt) H+='<p class="lede">'+esc(d.excerpt)+'</p>\n';
+  H+=bodyHTML+'\n';
+  H+='<div class="article-cta"><p><strong>Want to work with us?</strong></p><a href="../contact.html" class="btn btn-clay">Get in touch</a></div>\n';
+  H+='<p class="article-note">This article is general information, not investment, legal or financial advice.</p>\n';
+  H+='</div></div>\n</article>\n';
+  H+='<footer class="footer"><div class="container"><div class="foot-top">';
+  H+='<div class="foot-brand"><span class="name">BASE <b>AURUM</b></span><p>A diversified, Kenya-rooted gold company — leaching and processing, gold deals, and the verified trade that connects miners to the world.</p></div>';
+  H+='<div class="foot-col"><b>Company</b><a href="../about.html">About us</a><a href="../process.html">Our process</a><a href="../opportunity.html">The opportunity</a><a href="../insights.html">Insights</a></div>';
+  H+='<div class="foot-col"><b>Get in touch</b><a href="../contact.html">Contact</a><a href="mailto:baseaurumafrica@gmail.com">baseaurumafrica@gmail.com</a><a href="tel:+254717010172">+254 717 010172</a></div>';
+  H+='</div><div class="disclaimer">© 2026 Base Aurum · Minerals &amp; Gold · Nairobi, Kenya · East Africa. All rights reserved.</div></div></footer>\n';
+  H+='<script>var l=document.getElementById("navLinks"),t=document.getElementById("navToggle");t.addEventListener("click",function(){l.classList.toggle("open");});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.1});document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(Math.min(i,4)*50)+"ms";io.observe(el);});<\/script>\n';
+  H+='</body>\n</html>\n';
+  return H;
+}
+
+function download(name,text){
+  var blob=new Blob([text],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+/* ---------- article preview + outputs ---------- */
+function refreshArticle(){
+  var d=articleData();
+  if(!$('a_slug').value && d.title) $('a_slug').value=d.slug;
+  $('a_pv').innerHTML=(d.excerpt?'<p class="lede">'+esc(d.excerpt)+'</p>':'')+toHTML(d.body||'*Nothing yet — start writing.*');
+  var entry='  {\n    slug: "'+js(d.slug)+'",\n    title: "'+js(d.title)+'",\n    date: "'+js(d.date)+'",\n    author: "'+js(d.author)+'",\n    excerpt: "'+js(d.excerpt)+'",\n    cover: "'+js(d.cover)+'",\n    tags: ['+d.tags.map(function(t){return '"'+js(t)+'"';}).join(', ')+']\n  },';
+  $('a_entry').textContent=entry;
+  var SITE=(typeof SITE_URL!=='undefined'?SITE_URL:'https://www.baseaurum.africa').replace(/\/$/,'');
+  $('a_sitemap').textContent='  <url><loc>'+SITE+'/articles/'+d.slug+'.html</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>';
+}
+['a_title','a_slug','a_date','a_author','a_tags','a_cover','a_excerpt','a_body'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',refreshArticle);
+});
+$('a_preview').addEventListener('click',refreshArticle);
+$('a_download').addEventListener('click',function(){
+  var d=articleData();
+  if(!d.title){alert('Please add a title first.');return;}
+  if(!d.slug){d.slug='article';}
+  download(d.slug+'.html',buildArticle(d));
+});
+
+/* ---------- video ---------- */
+function parseId(u){
+  u=(u||'').trim();
+  var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+  if(m)return m[1];
+  if(/^[A-Za-z0-9_-]{6,}$/.test(u))return u;
+  return '';
+}
+$('v_make').addEventListener('click',function(){
+  var id=parseId($('v_url').value);
+  var title=$('v_title').value.trim(), desc=$('v_desc').value.trim();
+  if(!id){alert('Could not read a YouTube ID from that link. Paste the full link, e.g. https://youtu.be/XXXXXXXXXXX');return;}
+  $('v_entry').textContent='  { id: "'+js(id)+'", title: "'+js(title)+'", desc: "'+js(desc)+'" },';
+  $('v_pv').innerHTML='<div class="video"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="'+esc(title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="vcap"><b>'+esc(title||'Untitled')+'</b><span>'+esc(desc)+'</span></div></div>';
+});
+
+/* ---------- tabs + copy ---------- */
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.tab-panel').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    document.getElementById('panel-'+b.dataset.tab).classList.add('active');
+  });
+});
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var txt=document.getElementById(b.dataset.copy).textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy line';},1500);});}
+    else{alert('Copy this:\n\n'+txt);}
+  });
+});
+
+/* init */
+$('a_date').value=new Date().toISOString().slice(0,10);
+refreshArticle();
+</script>
+</body>
+</html>
