@@ -1,4 +1,4 @@
-export const SITE_URL = "https://www.baseaurum.africa";
+export const SITE_URL = "https://www.baseaurum.com";
 export const SITE_NAME = "Base Aurum";
 export const SITE_TAGLINE = "Connecting African gold to the world — safely.";
 
