@@ -1,9 +1,9 @@
 # Base Aurum — website
 
 Next.js 14 (App Router, TypeScript, Tailwind) marketing site for Base Aurum, a
-gold company headquartered in Nairobi operating across East Africa. This
-replaces the earlier static HTML/CSS/JS version (kept one level up, in the
-project root, for reference).
+gold company headquartered in Nairobi operating across East Africa. It
+replaced an earlier static HTML/CSS/JS version, which has been removed
+(it is still in the git history).
 
 ## Run locally
 
@@ -95,7 +95,7 @@ Not yet installed (add when starting that work): `three`,
 - `content/articles/*.mdx` — article content; `content/videos.ts` — video list
 - `lib/articles.ts` — reads/sorts articles; `lib/site.ts` — shared constants
   (domain, contact details, nav links)
-- `public/assets/` — photos (copied from the original static site)
+- `public/assets/` — photos
 
 ## Design system
 
