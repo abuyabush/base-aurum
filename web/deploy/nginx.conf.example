@@ -1,0 +1,54 @@
+# Base Aurum — nginx config for the static Next.js export.
+# Copy to /etc/nginx/sites-available/baseaurum.com on the server,
+# symlink into sites-enabled, then run certbot (see deploy/README.md).
+# certbot --nginx adds the listen 443 / ssl_certificate lines and the
+# http -> https redirects itself.
+#
+# Canonical host is www.baseaurum.com (see lib/site.ts SITE_URL) —
+# the apex domain redirects to it.
+
+# --- apex: redirect to www ---
+server {
+    listen 80;
+    listen [::]:80;
+    server_name baseaurum.com;
+
+    return 301 http://www.baseaurum.com$request_uri;
+}
+
+# --- www: the actual site ---
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.baseaurum.com;
+
+    root /var/www/baseaurum.com/current;
+    index index.html;
+
+    # The static export (output: "export") writes clean-URL pages as
+    # about.html, contact.html, insights/kenya-gold-formalisation.html, etc.
+    # This resolves /about -> about.html, falls back to a directory index,
+    # then to the custom 404 page.
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    location = /404.html {
+        internal;
+    }
+    error_page 404 /404.html;
+
+    # Hashed, immutable build assets — cache forever.
+    location /_next/static/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=86400";
+        try_files $uri =404;
+    }
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+}

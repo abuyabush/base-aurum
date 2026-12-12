@@ -17,12 +17,13 @@ a static-friendly production build (every route is statically generated).
 
 ## Deploy
 
-Deploy target is Vercel: push to a Git repo, import into Vercel, no special
-config needed (`next.config.mjs` already wires up MDX support).
+Production (https://www.baseaurum.com) is a static export served by nginx
+on our own server. `npm run build` writes the site to `out/`, and
+[`deploy/deploy.sh`](deploy/deploy.sh) builds and uploads it. Full server
+setup (DNS, nginx, HTTPS) is in [`deploy/README.md`](deploy/README.md).
 
-Before going live, set the real domain in [`lib/site.ts`](lib/site.ts)
-(`SITE_URL`) — it's the single source of truth used by metadata, the
-sitemap, and JSON-LD.
+The domain lives in [`lib/site.ts`](lib/site.ts) (`SITE_URL`) — it's the
+single source of truth used by metadata, the sitemap, and JSON-LD.
 
 ## Add an article
 
