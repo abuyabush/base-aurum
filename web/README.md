@@ -12,7 +12,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). `npm run build` produces
+Open [http://localhost:3100](http://localhost:3100). Base Aurum uses port 3100
+(set in `package.json`) so it never clashes with other local projects on 3000.
+On Windows you can instead double-click `start-base-aurum.cmd`. `npm run build` produces
 a static-friendly production build (every route is statically generated).
 
 ## Deploy
