@@ -1,57 +1,70 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
+import VideoLoop from "./VideoLoop";
+import { CLIPS } from "@/content/media";
 
-// TODO(3D follow-up): This is a static CSS/SVG hero placeholder for the
-// current migration pass. The full "Pit to Bar" R3F scroll journey (rotating
-// gold doré bar -> crush/mill/leach/smelt particle journey) and the
-// interactive 3D East Africa map are explicitly deferred - see README.md
-// "Follow-up: 3D experience". This component is the seam where a future
-// <PitToBarScene /> (loaded via next/dynamic, ssr:false, wrapped in
-// Suspense) would eventually replace/augment the background layer below.
+// A future 3D "Pit to Bar" scene could replace the clip here (see README).
 export default function Hero() {
   return (
     <section className="hero">
-      <div className="hero-au" aria-hidden="true">
-        Au
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <Reveal className="eyebrow">Headquartered in Nairobi · Operating across East Africa</Reveal>
+          <Reveal index={1}>
+            <h1 className="display">
+              African gold.
+              <br />
+              To the world.
+              <br />
+              <span className="molten">Safely.</span>
+            </h1>
+          </Reveal>
+          <Reveal index={2}>
+            <p className="lead">
+              We process, trade and certify gold across East Africa, so international
+              buyers and investors can source it with proof, not promises.
+            </p>
+          </Reveal>
+          <Reveal index={3} className="hero-cta">
+            <Link href="/contact" className="btn btn-gold">
+              Talk to our gold desk
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+            <Link href="/process" className="btn btn-ghost-light">
+              See how it works
+            </Link>
+          </Reveal>
+        </div>
+
+        <Reveal index={2} className="hero-media">
+          <VideoLoop clip={CLIPS.goldMontage} className="tall glow" />
+          <div className="hero-badge">
+            <b>85–92%</b>
+            <span>gold recovery with carbon-in-leach, not mercury</span>
+          </div>
+        </Reveal>
       </div>
+
       <div className="container">
-        <Reveal>
-          <h1>
-            Connecting African gold to the world — <span className="ac">safely.</span>
-          </h1>
-        </Reveal>
-        <Reveal index={1}>
-          <p className="lead">
-            Base Aurum is a diversified gold company headquartered in Nairobi and
-            operating across East Africa. We leach and process gold, structure and
-            broker gold deals, and connect miners — across Kenya, Tanzania, Uganda, DR
-            Congo and Sudan — to the international market through verified, traceable
-            trade.
-          </p>
-        </Reveal>
-        <Reveal index={2} className="hero-cta">
-          <Link href="/about" className="btn btn-gold">
-            Explore our work
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </Link>
-          <Link href="/contact" className="btn btn-ghost-light">
-            Get in touch
-          </Link>
-        </Reveal>
-        <Reveal index={3} className="hero-foot">
-          <div className="hf">
-            <b>5+ leaching projects</b>
-            <span>Across Kenya, Tanzania and Uganda — two completed, three in development.</span>
+        <Reveal index={4} className="hero-stats">
+          <div>
+            <b>5+</b>
+            <span>Leaching projects in Kenya, Tanzania and Uganda</span>
           </div>
-          <div className="hf">
-            <b>85–92% recovery</b>
-            <span>Modern carbon-in-leach processing — not mercury.</span>
+          <div>
+            <b>2</b>
+            <span>Completed sites in Migori County, Kenya</span>
           </div>
-          <div className="hf">
-            <b>Five-country network</b>
-            <span>Verified gold from Kenya, Tanzania, Uganda, DR Congo and Sudan.</span>
+          <div>
+            <b>5</b>
+            <span>Countries in our verified sourcing network</span>
+          </div>
+          <div>
+            <b>KYC</b>
+            <span>OECD-aligned due diligence on every counterparty</span>
           </div>
         </Reveal>
       </div>

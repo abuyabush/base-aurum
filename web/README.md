@@ -61,13 +61,26 @@ Add one entry to [`content/videos.ts`](content/videos.ts):
 It shows up on `/insights` and `/process#watch` as a click-to-play
 YouTube-nocookie facade, with a "Watch on YouTube" fallback link.
 
+## Field footage
+
+Silent looping clips live in `public/media/` (H.264, no audio, ~1–2 MB, each
+with a `.jpg` poster) and are listed in [`content/media.ts`](content/media.ts).
+`components/VideoLoop.tsx` only loads and plays a clip while it is on screen,
+and shows the poster to visitors who prefer reduced motion. To add a clip:
+
+```sh
+ffmpeg -i in.mp4 -an -vf "scale=720:-2,format=yuv420p" -c:v libx264 -crf 32 -movflags +faststart public/media/name.mp4
+ffmpeg -ss 1.5 -i public/media/name.mp4 -frames:v 1 -vf scale=540:-2 -q:v 7 public/media/name.jpg
+```
+
+Only use footage Base Aurum owns or has rights to.
+
 ## Contact form
 
 `components/ContactForm.tsx` currently opens the visitor's email client via
-a `mailto:` link (no backend, works with zero configuration). There's a
-`TODO` comment directly above the submit handler — swap it for a POST to a
-Formspree endpoint or a Resend-backed API route (`app/api/contact/route.ts`)
-when you want submissions collected server-side instead.
+a `mailto:` link (no backend, works with zero configuration). To collect
+submissions server-side instead, swap the submit handler for a POST to a
+Formspree endpoint or a Resend-backed API route (`app/api/contact/route.ts`).
 
 ## Follow-up: 3D experience
 
@@ -76,10 +89,8 @@ scroll-driven React Three Fiber "Pit to Bar" hero (rotating gold doré bar →
 crush/mill/leach/smelt particle journey) plus an interactive 3D East Africa
 map. That is a substantial, separate build and is **intentionally deferred**.
 
-The current home page hero (`components/Hero.tsx`) is a static CSS/SVG
-placeholder — a gradient stage with an animated "Au" watermark — that reads
-as intentional, not a stub. It's marked with a `TODO(3D follow-up)` comment
-as the seam where a `next/dynamic(() => import('...'), { ssr: false })`
+The current home page hero (`components/Hero.tsx`) is a static gradient
+stage. A one-line comment there marks the seam where a `next/dynamic(() => import('...'), { ssr: false })`
 `<PitToBarScene />` would slot in, wrapped in `<Suspense>`, per the brief's
 hard requirements (respect `prefers-reduced-motion`, graceful no-WebGL
 fallback, never block text content).
@@ -92,7 +103,7 @@ Not yet installed (add when starting that work): `three`,
 
 - `app/` — routes (one folder per page), `sitemap.ts`, `robots.ts`, root
   `layout.tsx` (fonts, nav, footer, sitewide Organization JSON-LD)
-- `components/` — shared UI (`Nav`, `Footer`, `Hero`, `Reveal`, `Marquee`,
+- `components/` — shared UI (`Nav`, `Footer`, `Hero`, `Reveal`,
   `VideoFacade`, `ContactForm`, `PageHero`, `StatStrip`, `PostCard`, ...)
 - `content/articles/*.mdx` — article content; `content/videos.ts` — video list
 - `lib/articles.ts` — reads/sorts articles; `lib/site.ts` — shared constants

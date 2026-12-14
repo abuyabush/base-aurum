@@ -5,6 +5,8 @@ import PageHero from "@/components/PageHero";
 import StatStrip from "@/components/StatStrip";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
+import VideoLoop from "@/components/VideoLoop";
+import { CLIPS } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "About — Base Aurum | Kenya-rooted gold company",
@@ -38,16 +40,17 @@ const CheckIcon = () => (
 
 export default function AboutPage() {
   return (
-    <div className="inner">
+    <div>
       <PageHero
+        image="/assets/miners-reef.jpg"
         crumb="About"
         eyebrow="Who we are"
-        title="Kenya-based, East Africa-wide — built for a global market."
+        title="Kenya-rooted. East Africa-wide."
         lead="Base Aurum is a diversified gold business headquartered in Nairobi and operating across East Africa. We run leaching and processing sites, broker gold deals, and operate the verified trade that connects miners to the world. A processing company, not a speculative dig."
       />
 
       {/* STORY */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container split wide-text">
           <Reveal className="prose">
             <span className="eyebrow">Our story</span>
@@ -97,7 +100,7 @@ export default function AboutPage() {
       />
 
       {/* MISSION */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container split">
           <Reveal className="figure wide">
             <Image
@@ -130,12 +133,11 @@ export default function AboutPage() {
       </section>
 
       {/* FOOTPRINT */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Our footprint</span>
             <h2>Over five leaching projects across East Africa</h2>
-            <hr className="gold-rule" />
             <p>
               Headquartered in Nairobi, Base Aurum runs leaching and processing sites
               across the region — two completed in Kenya&apos;s Migori County, and
@@ -145,7 +147,7 @@ export default function AboutPage() {
 
           <p className="tier-label">Completed · Kenya</p>
 
-          <Reveal className="site-card" style={{ marginBottom: 28 }}>
+          <Reveal className="site-card">
             <div className="ph">
               <Image src="/assets/ore-handling.jpg" alt="Ore handling at the Nyatike (Osiri) site" fill style={{ objectFit: "cover" }} />
             </div>
@@ -206,7 +208,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <p className="tier-label" style={{ marginTop: 50 }}>
+          <p className="tier-label later">
             In development · Tanzania &amp; Uganda
           </p>
           <div className="cards">
@@ -217,10 +219,10 @@ export default function AboutPage() {
                   <circle cx="12" cy="11" r="2.4" />
                 </svg>
               </div>
-              <span style={{ fontSize: "0.76rem", letterSpacing: ".16em", textTransform: "uppercase", color: "var(--clay)", fontWeight: 600 }}>
+              <span className="kicker">
                 Geita, Tanzania
               </span>
-              <h3 style={{ marginTop: 6 }}>
+              <h3>
                 Geita Site <span className="badge dev">In development</span>
               </h3>
               <p>
@@ -235,10 +237,10 @@ export default function AboutPage() {
                   <path d="M4 20h16M6 20V10l6-4 6 4v10M9.5 20v-4h5v4" />
                 </svg>
               </div>
-              <span style={{ fontSize: "0.76rem", letterSpacing: ".16em", textTransform: "uppercase", color: "var(--clay)", fontWeight: 600 }}>
+              <span className="kicker">
                 Karamoja, Uganda
               </span>
-              <h3 style={{ marginTop: 6 }}>
+              <h3>
                 Karamoja Site <span className="badge dev">In development</span>
               </h3>
               <p>
@@ -253,10 +255,10 @@ export default function AboutPage() {
                   <path d="M12 8v8M8 12h8" />
                 </svg>
               </div>
-              <span style={{ fontSize: "0.76rem", letterSpacing: ".16em", textTransform: "uppercase", color: "var(--clay)", fontWeight: 600 }}>
+              <span className="kicker">
                 Tanzania &amp; Uganda
               </span>
-              <h3 style={{ marginTop: 6 }}>
+              <h3>
                 A further site <span className="badge dev">In development</span>
               </h3>
               <p>
@@ -269,12 +271,11 @@ export default function AboutPage() {
       </section>
 
       {/* SOURCING NETWORK */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Our network</span>
             <h2>Connected to mines across five countries</h2>
-            <hr className="gold-rule" />
             <p>
               Through a vetted network across East Africa and beyond, we connect
               verified buyers to responsibly-sourced gold — every counterparty
@@ -290,7 +291,7 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal style={{ maxWidth: 780, margin: "30px auto 0", textAlign: "center", fontSize: "0.86rem", color: "var(--ink-mute)" }}>
+          <Reveal className="fine-print">
             Every counterparty and consignment in our network is subject to identity
             verification and responsible-sourcing due diligence, in line with OECD
             guidance for mineral supply chains from high-risk and conflict-affected
@@ -300,26 +301,29 @@ export default function AboutPage() {
       </section>
 
       {/* SITE FILM */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">See for yourself</span>
             <h2>A look inside a Base Aurum site</h2>
-            <hr className="gold-rule" />
           </Reveal>
-          <Reveal className="video video-feature">
-            <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour" />
-          </Reveal>
+          <div className="film-pair">
+            <Reveal className="video">
+              <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour" />
+            </Reveal>
+            <Reveal index={1}>
+              <VideoLoop clip={CLIPS.excavator} className="tall" caption="Open-pit operations" />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ENVIRONMENT & SOCIAL */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head left">
             <span className="eyebrow">Environment &amp; community</span>
             <h2>Cleaner chemistry, shared value</h2>
-            <hr className="gold-rule" />
             <p>
               Replacing mercury with managed, compliant processing — and making sure
               the communities that host us benefit.
