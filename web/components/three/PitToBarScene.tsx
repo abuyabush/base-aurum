@@ -184,7 +184,7 @@ function Bar({ progress }: { progress: Progress }) {
 /* ---------------- particles: ore → mill → leach → molten → bar ---------------- */
 
 const KEYS = [0.31, 0.44, 0.58, 0.74, 0.9];
-const KEY_COLORS = ["#8f7f5c", "#c4ad78", "#e6c46a", "#ffb24a", "#ffd27a"].map((c) => new THREE.Color(c));
+const KEY_COLORS = ["#8f7f5c", "#c4ad78", "#e8cf8f", "#ffb24a", "#ffd27a"].map((c) => new THREE.Color(c));
 
 function Journey({ progress, count }: { progress: Progress; count: number }) {
   const points = useRef<THREE.Points>(null);
@@ -343,7 +343,7 @@ function LeachTank({ progress }: { progress: Progress }) {
             ref={(m) => {
               if (m) mats.current[i] = m;
             }}
-            color="#d8c49c"
+            color="#e3d3ad"
             transparent
             opacity={0}
             depthWrite={false}
@@ -388,7 +388,7 @@ function Motes({ count }: { count: number }) {
       <pointsMaterial
         size={0.03}
         map={sprite}
-        color="#d8c49c"
+        color="#e3d3ad"
         transparent
         opacity={0.55}
         depthWrite={false}
@@ -444,11 +444,11 @@ export default function PitToBarScene({
       <PerformanceMonitor onDecline={() => setDpr(1)} />
       <ambientLight intensity={0.25} />
       <directionalLight position={[3, 5, 4]} intensity={1.6} color="#fff1d6" />
-      <directionalLight position={[-4, -2, -3]} intensity={0.4} color="#6f9c86" />
+      <directionalLight position={[-4, -2, -3]} intensity={0.4} color="#8a7a5c" />
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3} color="#fff4dc" position={[0, 4, 3]} scale={[8, 2, 1]} />
         <Lightformer form="rect" intensity={1.5} color="#f0c26a" position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
-        <Lightformer form="rect" intensity={1} color="#2f6b54" position={[5, 0, -2]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
+        <Lightformer form="rect" intensity={1} color="#3a3428" position={[5, 0, -2]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
         <Lightformer form="circle" intensity={2} color="#ffffff" position={[2, 3, -4]} scale={2} />
       </Environment>
       <Rig progress={progress}>

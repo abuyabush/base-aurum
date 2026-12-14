@@ -85,10 +85,6 @@ scroll-to-time map, chapter breaks, handwritten notes and the card's entry
 point are constants at the top of the file. With reduced motion it shows the
 last frame as a still and the chapters as a list.
 
-`public/media/molten-pour.mp4` (behind the home page's contact section) ends
-with unrelated footage, so it only loops its first 9 s (`MOLTEN_POUR_LOOP_END`
-in `content/media.ts`). Re-cut the file when you can to save bandwidth.
-
 ## Contact form
 
 `components/ContactForm.tsx` currently opens the visitor's email client via

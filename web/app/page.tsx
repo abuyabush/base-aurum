@@ -5,7 +5,7 @@ import PitToBar, { type Step } from "@/components/PitToBar";
 import FootprintMap from "@/components/FootprintMap";
 import PourScroll from "@/components/PourScroll";
 import VideoLoop from "@/components/VideoLoop";
-import { CLIPS, MOLTEN_POUR_LOOP_END } from "@/content/media";
+import { CLIPS } from "@/content/media";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
 
 const STEPS: Step[] = [
@@ -293,7 +293,7 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="cta-big has-video">
-        <VideoLoop clip={CLIPS.moltenPour} className="fill" loopEnd={MOLTEN_POUR_LOOP_END} />
+        <VideoLoop clip={CLIPS.moltenPour} className="fill" />
         <div className="container">
           <Reveal>
             <span className="eyebrow">Buyers · Investors · Miners</span>

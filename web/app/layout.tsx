@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Caveat, Hanken_Grotesk, Inter } from "next/font/google";
+import { Anton, Caveat, Instrument_Serif, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -12,9 +12,11 @@ import {
   YOUTUBE_CHANNEL_URL,
 } from "@/lib/site";
 
-const hanken = Hanken_Grotesk({
+// Headings: a refined, high-contrast serif (one weight, with italics).
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
@@ -75,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${hanken.variable} ${inter.variable} ${anton.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${serif.variable} ${inter.variable} ${anton.variable} ${caveat.variable}`}>
       <body>
         <script
           type="application/ld+json"

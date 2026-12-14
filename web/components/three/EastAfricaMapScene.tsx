@@ -45,10 +45,10 @@ function Country({ ring, highlight }: { ring: [number, number][]; highlight: boo
   return (
     <group rotation={[-Math.PI / 2, 0, 0]}>
       <mesh geometry={geo}>
-        <meshStandardMaterial color={highlight ? "#1f4a3a" : "#16291f"} roughness={0.7} metalness={0.15} />
+        <meshStandardMaterial color={highlight ? "#2a2620" : "#1a1a1c"} roughness={0.7} metalness={0.15} />
       </mesh>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color="#c89a2f" transparent opacity={highlight ? 0.7 : 0.35} />
+        <lineBasicMaterial color="#c6a15b" transparent opacity={highlight ? 0.7 : 0.35} />
       </lineSegments>
     </group>
   );
@@ -108,12 +108,12 @@ function Node({
       {isDev ? (
         <mesh rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[r * 0.7, r, 32]} />
-          <meshBasicMaterial color="#e6c46a" toneMapped={false} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#e8cf8f" toneMapped={false} side={THREE.DoubleSide} />
         </mesh>
       ) : (
         <mesh>
           <sphereGeometry args={[r, 20, 20]} />
-          <meshBasicMaterial color={site.status === "sourcing" ? "#7fb39a" : "#ffd27a"} toneMapped={false} />
+          <meshBasicMaterial color={site.status === "sourcing" ? "#b9b2a4" : "#ffd27a"} toneMapped={false} />
         </mesh>
       )}
 
@@ -121,12 +121,12 @@ function Node({
         <>
           <mesh ref={halo} rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[r * 1.2, r * 1.45, 40]} />
-            <meshBasicMaterial color="#e6c46a" transparent opacity={0.5} depthWrite={false} side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#e8cf8f" transparent opacity={0.5} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
           {/* light beam */}
           <mesh position={[0, 0.35, 0]}>
             <cylinderGeometry args={[0.006, 0.006, 0.7, 6]} />
-            <meshBasicMaterial color="#e6c46a" transparent opacity={0.55} />
+            <meshBasicMaterial color="#e8cf8f" transparent opacity={0.55} />
           </mesh>
         </>
       )}
@@ -185,7 +185,7 @@ export default function EastAfricaMapScene({
       <PerformanceMonitor onDecline={() => setDpr(1)} />
       <ambientLight intensity={0.6} />
       <directionalLight position={[4, 8, 5]} intensity={1.3} color="#fff1d6" />
-      <directionalLight position={[-6, 3, -4]} intensity={0.5} color="#6f9c86" />
+      <directionalLight position={[-6, 3, -4]} intensity={0.5} color="#8a7a5c" />
       <Rig>
         {COUNTRIES.map((c) => (
           <Country

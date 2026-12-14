@@ -19,6 +19,3 @@ export const CLIPS = {
     label: "Molten gold poured from a crucible into a mould",
   },
 } satisfies Record<string, Clip>;
-
-// The molten-pour clip ends with unrelated footage; only loop its first 9 s.
-export const MOLTEN_POUR_LOOP_END = 9;
