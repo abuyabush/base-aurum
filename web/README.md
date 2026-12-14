@@ -64,10 +64,9 @@ YouTube-nocookie facade, with a "Watch on YouTube" fallback link.
 ## Contact form
 
 `components/ContactForm.tsx` currently opens the visitor's email client via
-a `mailto:` link (no backend, works with zero configuration). There's a
-`TODO` comment directly above the submit handler — swap it for a POST to a
-Formspree endpoint or a Resend-backed API route (`app/api/contact/route.ts`)
-when you want submissions collected server-side instead.
+a `mailto:` link (no backend, works with zero configuration). To collect
+submissions server-side instead, swap the submit handler for a POST to a
+Formspree endpoint or a Resend-backed API route (`app/api/contact/route.ts`).
 
 ## Follow-up: 3D experience
 
@@ -76,10 +75,8 @@ scroll-driven React Three Fiber "Pit to Bar" hero (rotating gold doré bar →
 crush/mill/leach/smelt particle journey) plus an interactive 3D East Africa
 map. That is a substantial, separate build and is **intentionally deferred**.
 
-The current home page hero (`components/Hero.tsx`) is a static CSS/SVG
-placeholder — a gradient stage with an animated "Au" watermark — that reads
-as intentional, not a stub. It's marked with a `TODO(3D follow-up)` comment
-as the seam where a `next/dynamic(() => import('...'), { ssr: false })`
+The current home page hero (`components/Hero.tsx`) is a static gradient
+stage. A one-line comment there marks the seam where a `next/dynamic(() => import('...'), { ssr: false })`
 `<PitToBarScene />` would slot in, wrapped in `<Suspense>`, per the brief's
 hard requirements (respect `prefers-reduced-motion`, graceful no-WebGL
 fallback, never block text content).
@@ -92,7 +89,7 @@ Not yet installed (add when starting that work): `three`,
 
 - `app/` — routes (one folder per page), `sitemap.ts`, `robots.ts`, root
   `layout.tsx` (fonts, nav, footer, sitewide Organization JSON-LD)
-- `components/` — shared UI (`Nav`, `Footer`, `Hero`, `Reveal`, `Marquee`,
+- `components/` — shared UI (`Nav`, `Footer`, `Hero`, `Reveal`,
   `VideoFacade`, `ContactForm`, `PageHero`, `StatStrip`, `PostCard`, ...)
 - `content/articles/*.mdx` — article content; `content/videos.ts` — video list
 - `lib/articles.ts` — reads/sorts articles; `lib/site.ts` — shared constants

@@ -78,7 +78,7 @@ export default async function ArticlePage({
   };
 
   return (
-    <div className="inner">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

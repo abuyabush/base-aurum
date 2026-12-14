@@ -27,7 +27,7 @@ export default function Footer() {
             <Link href="/contact">Contact</Link>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <a href={`tel:${CONTACT_PHONE_HREF}`}>{CONTACT_PHONE}</a>
-            <span style={{ fontSize: "0.9rem", color: "rgba(244,234,215,0.6)" }}>
+            <span className="loc">
               Nairobi, Kenya · East Africa
             </span>
           </div>
