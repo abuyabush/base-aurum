@@ -5,6 +5,8 @@ import PageHero from "@/components/PageHero";
 import StatStrip from "@/components/StatStrip";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
+import VideoLoop from "@/components/VideoLoop";
+import { CLIPS } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "About — Base Aurum | Kenya-rooted gold company",
@@ -40,9 +42,10 @@ export default function AboutPage() {
   return (
     <div>
       <PageHero
+        image="/assets/miners-reef.jpg"
         crumb="About"
         eyebrow="Who we are"
-        title="Kenya-based, East Africa-wide — built for a global market."
+        title="Kenya-rooted. East Africa-wide."
         lead="Base Aurum is a diversified gold business headquartered in Nairobi and operating across East Africa. We run leaching and processing sites, broker gold deals, and operate the verified trade that connects miners to the world. A processing company, not a speculative dig."
       />
 
@@ -304,9 +307,14 @@ export default function AboutPage() {
             <span className="eyebrow">See for yourself</span>
             <h2>A look inside a Base Aurum site</h2>
           </Reveal>
-          <Reveal className="video video-feature">
-            <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour" />
-          </Reveal>
+          <div className="film-pair">
+            <Reveal className="video">
+              <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour" />
+            </Reveal>
+            <Reveal index={1}>
+              <VideoLoop clip={CLIPS.excavator} className="tall" caption="Open-pit operations" />
+            </Reveal>
+          </div>
         </div>
       </section>
 

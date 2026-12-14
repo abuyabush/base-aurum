@@ -40,9 +40,10 @@ export default function OpportunityPage() {
   return (
     <div>
       <PageHero
+        image="/assets/gold-trade.jpg"
         crumb="Opportunity"
         eyebrow="The opportunity"
-        title="A processing business, not a speculative dig."
+        title="A processing business. Not a speculative dig."
         lead="Base Aurum captures a structural value gap in African gold — starting in Kenya's Migori belt, with a model now being replicated across East Africa: ready supply, reopening regulatory windows, and little or no certified competing infrastructure."
       />
 

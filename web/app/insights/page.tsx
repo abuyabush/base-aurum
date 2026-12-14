@@ -3,6 +3,8 @@ import PageHero from "@/components/PageHero";
 import PostCard from "@/components/PostCard";
 import VideoFacade from "@/components/VideoFacade";
 import Reveal from "@/components/Reveal";
+import VideoLoop from "@/components/VideoLoop";
+import { CLIPS } from "@/content/media";
 import { getAllArticles } from "@/lib/articles";
 import { VIDEOS } from "@/content/videos";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
@@ -21,7 +23,7 @@ export default function InsightsPage() {
       <PageHero
         crumb="Insights"
         eyebrow="Insights"
-        title="Articles & videos"
+        title="Field notes & films"
         lead="Field notes from inside the East African gold trade — how we process, verify and move gold — plus short films from our sites and laboratory."
       />
 
@@ -54,6 +56,10 @@ export default function InsightsPage() {
             {VIDEOS.map((v) => (
               <VideoFacade key={v.id} id={v.id} title={v.title} desc={v.desc} />
             ))}
+          </div>
+          <div className="clip-row">
+            <VideoLoop clip={CLIPS.excavator} className="tall" caption="Open-pit operations" />
+            <VideoLoop clip={CLIPS.goldMontage} className="tall" caption="Gold recovered on site" />
           </div>
           <Reveal className="actions start">
             <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener" className="btn btn-outline">

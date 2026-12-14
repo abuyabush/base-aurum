@@ -4,6 +4,8 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
+import VideoLoop from "@/components/VideoLoop";
+import { CLIPS } from "@/content/media";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -41,6 +43,7 @@ export default function ProcessPage() {
   return (
     <div>
       <PageHero
+        image="/assets/ore-sorting.jpg"
         crumb="Process"
         eyebrow="How it works"
         title="From raw ore to certified gold."
@@ -173,6 +176,9 @@ export default function ProcessPage() {
             <h2>Where the gold comes from</h2>
           </Reveal>
           <div className="gallery">
+            <Reveal className="g tall-clip">
+              <VideoLoop clip={CLIPS.goldMontage} className="fill" />
+            </Reveal>
             {GALLERY.map((g, i) => (
               <Reveal key={g.src} index={i} className={`g${g.span ? " span2" : ""}`}>
                 <Image src={g.src} alt={g.alt} fill style={{ objectFit: "cover" }} />

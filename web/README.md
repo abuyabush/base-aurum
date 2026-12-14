@@ -61,6 +61,20 @@ Add one entry to [`content/videos.ts`](content/videos.ts):
 It shows up on `/insights` and `/process#watch` as a click-to-play
 YouTube-nocookie facade, with a "Watch on YouTube" fallback link.
 
+## Field footage
+
+Silent looping clips live in `public/media/` (H.264, no audio, ~1–2 MB, each
+with a `.jpg` poster) and are listed in [`content/media.ts`](content/media.ts).
+`components/VideoLoop.tsx` only loads and plays a clip while it is on screen,
+and shows the poster to visitors who prefer reduced motion. To add a clip:
+
+```sh
+ffmpeg -i in.mp4 -an -vf "scale=720:-2,format=yuv420p" -c:v libx264 -crf 32 -movflags +faststart public/media/name.mp4
+ffmpeg -ss 1.5 -i public/media/name.mp4 -frames:v 1 -vf scale=540:-2 -q:v 7 public/media/name.jpg
+```
+
+Only use footage Base Aurum owns or has rights to.
+
 ## Contact form
 
 `components/ContactForm.tsx` currently opens the visitor's email client via
