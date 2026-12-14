@@ -17,7 +17,7 @@ export default function InsightsPage() {
   const articles = getAllArticles();
 
   return (
-    <div className="inner">
+    <div>
       <PageHero
         crumb="Insights"
         eyebrow="Insights"
@@ -26,12 +26,11 @@ export default function InsightsPage() {
       />
 
       {/* ARTICLES */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container">
           <Reveal className="sec-head left">
             <span className="eyebrow">Articles</span>
             <h2>Latest writing</h2>
-            <hr className="gold-rule" />
           </Reveal>
           <div className="post-grid">
             {articles.length ? (
@@ -44,20 +43,19 @@ export default function InsightsPage() {
       </section>
 
       {/* VIDEOS */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head left">
             <span className="eyebrow">Videos</span>
             <h2>From our sites</h2>
-            <hr className="gold-rule" />
             <p>See what a Base Aurum leaching site and laboratory look like.</p>
           </Reveal>
-          <div className="videos">
+          <div className="videos two">
             {VIDEOS.map((v) => (
               <VideoFacade key={v.id} id={v.id} title={v.title} desc={v.desc} />
             ))}
           </div>
-          <Reveal style={{ marginTop: 36 }}>
+          <Reveal className="actions start">
             <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener" className="btn btn-outline">
               Visit our YouTube channel
             </a>

@@ -38,7 +38,7 @@ const PARTNERS = [
 
 export default function OpportunityPage() {
   return (
-    <div className="inner">
+    <div>
       <PageHero
         crumb="Opportunity"
         eyebrow="The opportunity"
@@ -47,7 +47,7 @@ export default function OpportunityPage() {
       />
 
       {/* THESIS + VALUE GAP */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container split wide-text">
           <Reveal className="prose">
             <span className="eyebrow">The insight</span>
@@ -65,14 +65,9 @@ export default function OpportunityPage() {
             </p>
           </Reveal>
           <Reveal index={1}>
-            <div
-              className="box good"
-              style={{ border: "1px solid var(--line)", borderRadius: "var(--r)", padding: 40, background: "linear-gradient(160deg,#fff,#fbf2dd)", boxShadow: "var(--shadow)" }}
-            >
-              <div style={{ fontFamily: "var(--serif)", fontSize: "3.4rem", fontWeight: 600, lineHeight: 1, color: "var(--gold-deep)" }}>
-                560–740%
-              </div>
-              <p style={{ marginTop: 10, color: "var(--ink-soft)" }}>
+            <div className="stat-callout">
+              <div className="big">560–740%</div>
+              <p>
                 The value gap between raw ore sold to middlemen and properly
                 processed, certified gold — the margin our processing step unlocks.
               </p>
@@ -82,15 +77,14 @@ export default function OpportunityPage() {
       </section>
 
       {/* WHY NOW */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Why now</span>
             <h2>A narrow first-mover window</h2>
-            <hr className="gold-rule" />
             <p>Four conditions rarely line up at once. Right now, in Nyatike, they do.</p>
           </Reveal>
-          <div className="cards">
+          <div className="cards two">
             {WHY_NOW.map((c, i) => (
               <Reveal key={c.title} index={i} className="card">
                 <div className="ic">
@@ -107,21 +101,18 @@ export default function OpportunityPage() {
       </section>
 
       {/* MARKET SIZE */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Market size</span>
             <h2>From national trade down to one catchment</h2>
-            <hr className="gold-rule" />
             <p>Indicative market context, narrowing to the corridor Base Aurum serves first.</p>
           </Reveal>
           <div className="cards">
             {MARKET.map((m, i) => (
               <Reveal key={m.tier} index={i} className="card">
-                <span className="pn" style={{ fontFamily: "var(--serif)", color: "var(--gold-deep)", fontSize: "0.9rem", letterSpacing: ".1em" }}>
-                  {m.tier}
-                </span>
-                <h3 style={{ marginTop: 8 }}>{m.value}</h3>
+                <span className="kicker">{m.tier}</span>
+                <h3>{m.value}</h3>
                 <p>
                   <strong>{m.label}</strong> — {m.body}
                 </p>
@@ -132,12 +123,11 @@ export default function OpportunityPage() {
       </section>
 
       {/* BUSINESS MODEL */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Business model</span>
             <h2>Three revenue streams, one supply chain</h2>
-            <hr className="gold-rule" />
             <p>
               The assay laboratory earns from day one — before the plant reaches
               full capacity — giving early cash flow to cover operating costs.
@@ -160,15 +150,14 @@ export default function OpportunityPage() {
       </section>
 
       {/* VALUE CAPTURE / REFINERIES */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container split">
-          <Reveal className="figure framed" style={{ background: "#fff" }}>
+          <Reveal className="figure framed plain">
             <Image
               src="/assets/africa-refineries.jpg"
               alt="Map of gold refineries across Africa"
               width={800}
               height={600}
-              style={{ objectFit: "contain", background: "#fff" }}
             />
           </Reveal>
           <Reveal index={1} className="prose">
@@ -190,12 +179,11 @@ export default function OpportunityPage() {
       </section>
 
       {/* PARTNER / THE ASK */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Work with us</span>
             <h2>Who we&apos;re looking to partner with</h2>
-            <hr className="gold-rule" />
             <p>
               The land is secured, the market already exists, and the regulatory
               window is open — what&apos;s required now is construction capital and
@@ -210,12 +198,12 @@ export default function OpportunityPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="center" style={{ marginTop: 42 }}>
+          <Reveal className="actions">
             <Link href="/contact" className="btn btn-clay">
               Request the confidential briefing
             </Link>
           </Reveal>
-          <Reveal style={{ maxWidth: 760, margin: "34px auto 0", textAlign: "center", fontSize: "0.86rem", color: "var(--ink-mute)" }}>
+          <Reveal className="fine-print">
             Note: figures on this page are indicative market context, not an offer
             or solicitation, and forward-looking statements are not guarantees.
             Detailed projections and terms are provided to qualified parties under

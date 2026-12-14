@@ -1,19 +1,10 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 
-// TODO(3D follow-up): This is a static CSS/SVG hero placeholder for the
-// current migration pass. The full "Pit to Bar" R3F scroll journey (rotating
-// gold doré bar -> crush/mill/leach/smelt particle journey) and the
-// interactive 3D East Africa map are explicitly deferred - see README.md
-// "Follow-up: 3D experience". This component is the seam where a future
-// <PitToBarScene /> (loaded via next/dynamic, ssr:false, wrapped in
-// Suspense) would eventually replace/augment the background layer below.
+// Static hero. A future 3D "Pit to Bar" scene would mount here (see README).
 export default function Hero() {
   return (
     <section className="hero">
-      <div className="hero-au" aria-hidden="true">
-        Au
-      </div>
       <div className="container">
         <Reveal>
           <h1>
@@ -22,11 +13,9 @@ export default function Hero() {
         </Reveal>
         <Reveal index={1}>
           <p className="lead">
-            Base Aurum is a diversified gold company headquartered in Nairobi and
-            operating across East Africa. We leach and process gold, structure and
-            broker gold deals, and connect miners — across Kenya, Tanzania, Uganda, DR
-            Congo and Sudan — to the international market through verified, traceable
-            trade.
+            A Nairobi-based gold company processing, trading and certifying gold
+            across East Africa — so international buyers can source it with
+            confidence.
           </p>
         </Reveal>
         <Reveal index={2} className="hero-cta">

@@ -1,15 +1,7 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
-
-export const metadata: Metadata = {
-  title: "Base Aurum — Minerals & Gold | East Africa · Nairobi",
-  description:
-    "Base Aurum is a diversified gold company headquartered in Nairobi, operating across East Africa — gold leaching and processing, gold deals, and the verified trade that connects miners in Kenya, Tanzania, Uganda, DR Congo and Sudan to the world.",
-};
 
 const PILLARS = [
   {
@@ -93,7 +85,6 @@ export default function HomePage() {
   return (
     <div className="home">
       <Hero />
-      <Marquee />
 
       {/* WHAT WE DO */}
       <section className="sec dark">
@@ -101,7 +92,6 @@ export default function HomePage() {
           <Reveal className="sec-head center">
             <span className="eyebrow gold">What we do</span>
             <h2>Three businesses, one trusted chain</h2>
-            <hr className="gold-rule" />
             <p>
               From ore at the pit to certified gold in a buyer&apos;s hands, Base Aurum
               operates the connected steps that make African gold safe to process,
@@ -161,7 +151,7 @@ export default function HomePage() {
                 Uganda — Karamoja (in development)
               </span>
             </div>
-            <Link href="/process#watch" className="btn btn-ghost-light" style={{ marginTop: 26 }}>
+            <Link href="/process#watch" className="btn btn-ghost-light">
               <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
                 <path d="M8 5v14l11-7z" />
               </svg>
@@ -177,7 +167,6 @@ export default function HomePage() {
           <Reveal className="sec-head center">
             <span className="eyebrow gold">Why Base Aurum</span>
             <h2>A business built on trust</h2>
-            <hr className="gold-rule" />
             <p>
               In a market defined by suspicion and fake-gold fraud, our edge is being
               trusted — and provably so. Compliance here is not overhead; it is the
