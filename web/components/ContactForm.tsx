@@ -20,11 +20,7 @@ export default function ContactForm() {
       `Name: ${name}\nEmail: ${email}\nOrganisation: ${org}\nRegarding: ${interest}\n\n${message}`
     );
 
-    // TODO: This form currently opens the user's email client via a mailto: link
-    // (no backend). To collect submissions server-side instead, swap this handler
-    // for a POST to a Formspree endpoint or a Resend-backed API route
-    // (e.g. app/api/contact/route.ts using the Resend Node SDK), and keep this
-    // mailto: version as a graceful no-JS-breaking fallback if desired.
+    // Opens the visitor's email app (no backend). See README "Contact form".
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
   }
 
@@ -69,7 +65,7 @@ export default function ContactForm() {
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </button>
-        <p style={{ marginTop: 16, fontSize: "0.86rem", color: "var(--ink-mute)" }}>
+        <p className="form-note">
           This opens your email app with the message ready to send to {CONTACT_EMAIL}.
         </p>
       </form>

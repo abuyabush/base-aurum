@@ -4,6 +4,8 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
+import VideoLoop from "@/components/VideoLoop";
+import { CLIPS } from "@/content/media";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,8 +41,9 @@ const GALLERY = [
 
 export default function ProcessPage() {
   return (
-    <div className="inner">
+    <div>
       <PageHero
+        image="/assets/ore-sorting.jpg"
         crumb="Process"
         eyebrow="How it works"
         title="From raw ore to certified gold."
@@ -48,12 +51,11 @@ export default function ProcessPage() {
       />
 
       {/* PROCESS FLOW */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container">
           <Reveal className="sec-head left">
             <span className="eyebrow">The leaching process</span>
             <h2>Seven steps, fully controlled</h2>
-            <hr className="gold-rule" />
           </Reveal>
           <div className="flow">
             {FLOW.map((step, i) => (
@@ -73,12 +75,11 @@ export default function ProcessPage() {
       </section>
 
       {/* CIL VS MERCURY */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Why carbon-in-leach</span>
             <h2>More gold, far less harm</h2>
-            <hr className="gold-rule" />
             <p>
               Mercury amalgamation — still used by most artisanal operators in
               Nyatike — leaves most of the gold behind and contaminates people and
@@ -108,7 +109,7 @@ export default function ProcessPage() {
       </section>
 
       {/* ASSAY LAB */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container split">
           <Reveal className="prose">
             <span className="eyebrow">Certified testing</span>
@@ -124,15 +125,15 @@ export default function ProcessPage() {
               Certified results let miners prove what their gold is really worth —
               and let buyers act with confidence.
             </p>
-            <ul style={{ listStyle: "none", marginTop: 6 }}>
-              <li style={{ padding: "9px 0", borderTop: "1px solid var(--line)", color: "var(--ink-soft)" }}>
-                <strong style={{ color: "var(--gold-deep)" }}>Fire assay</strong> — the industry benchmark for gold content.
+            <ul className="spec-list">
+              <li>
+                <strong>Fire assay</strong> — the industry benchmark for gold content.
               </li>
-              <li style={{ padding: "9px 0", borderTop: "1px solid var(--line)", color: "var(--ink-soft)" }}>
-                <strong style={{ color: "var(--gold-deep)" }}>AAS &amp; density testing</strong> — fast, precise verification.
+              <li>
+                <strong>AAS &amp; density testing</strong> — fast, precise verification.
               </li>
-              <li style={{ padding: "9px 0", borderTop: "1px solid var(--line)", color: "var(--ink-soft)" }}>
-                <strong style={{ color: "var(--gold-deep)" }}>KEBS-certified reporting</strong> — stamped certificates buyers accept.
+              <li>
+                <strong>KEBS-certified reporting</strong> — stamped certificates buyers accept.
               </li>
             </ul>
           </Reveal>
@@ -144,12 +145,11 @@ export default function ProcessPage() {
       </section>
 
       {/* PIT TO BUYER CHAIN */}
-      <section className="sec inner sec-sand">
+      <section className="sec sec-sand">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">The trade chain</span>
             <h2>One safe path from pit to buyer</h2>
-            <hr className="gold-rule" />
             <p>
               Beyond processing, every deal we broker moves through five connected
               checkpoints — so the advance-fee scam simply cannot happen, and each
@@ -169,14 +169,16 @@ export default function ProcessPage() {
       </section>
 
       {/* GALLERY */}
-      <section className="sec inner">
+      <section className="sec">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">On the ground</span>
             <h2>Where the gold comes from</h2>
-            <hr className="gold-rule" />
           </Reveal>
           <div className="gallery">
+            <Reveal className="g tall-clip">
+              <VideoLoop clip={CLIPS.goldMontage} className="fill" />
+            </Reveal>
             {GALLERY.map((g, i) => (
               <Reveal key={g.src} index={i} className={`g${g.span ? " span2" : ""}`}>
                 <Image src={g.src} alt={g.alt} fill style={{ objectFit: "cover" }} />
@@ -188,40 +190,25 @@ export default function ProcessPage() {
       </section>
 
       {/* WATCH */}
-      <section className="sec inner sec-sand" id="watch">
+      <section className="sec sec-sand" id="watch">
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Watch</span>
             <h2>Inside our operations</h2>
-            <hr className="gold-rule" />
             <p>
               Short films from our YouTube channel — see what a Base Aurum leaching
               site and laboratory actually look like.
             </p>
           </Reveal>
-          <div className="videos">
+          <div className="videos two">
             <Reveal>
               <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="Inside a working gold leaching site." />
             </Reveal>
             <Reveal index={1}>
               <VideoFacade id="OStsnxKRjTg" title="One of our leaching sites" desc="A closer look at a Base Aurum site." />
             </Reveal>
-            <Reveal index={2} className="video">
-              <a className="frame play-card" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener">
-                <span className="pbtn">
-                  <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </span>
-                <span className="pl">Laboratory walk-through — watch on our YouTube channel</span>
-              </a>
-              <div className="vcap">
-                <b>Inside the laboratory</b>
-                <span>A walk-through of our assay lab.</span>
-              </div>
-            </Reveal>
           </div>
-          <Reveal className="center" style={{ marginTop: 40 }}>
+          <Reveal className="actions">
             <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener" className="btn btn-outline">
               Visit our YouTube channel
             </a>

@@ -78,7 +78,7 @@ export default async function ArticlePage({
   };
 
   return (
-    <div className="inner">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -112,10 +112,12 @@ export default async function ArticlePage({
           </div>
         </Reveal>
 
+        <div className="light">
         <div className="container">
           <Reveal className="article-body">
             <ArticleBody />
           </Reveal>
+        </div>
         </div>
       </article>
     </div>

@@ -61,38 +61,64 @@ Add one entry to [`content/videos.ts`](content/videos.ts):
 It shows up on `/insights` and `/process#watch` as a click-to-play
 YouTube-nocookie facade, with a "Watch on YouTube" fallback link.
 
+## Field footage
+
+Silent looping clips live in `public/media/` (H.264, no audio, ~1–2 MB, each
+with a `.jpg` poster) and are listed in [`content/media.ts`](content/media.ts).
+`components/VideoLoop.tsx` only loads and plays a clip while it is on screen,
+and shows the poster to visitors who prefer reduced motion. To add a clip:
+
+```sh
+ffmpeg -i in.mp4 -an -vf "scale=720:-2,format=yuv420p" -c:v libx264 -crf 32 -movflags +faststart public/media/name.mp4
+ffmpeg -ss 1.5 -i public/media/name.mp4 -frames:v 1 -vf scale=540:-2 -q:v 7 public/media/name.jpg
+```
+
+Only use footage Base Aurum owns or has rights to.
+
 ## Contact form
 
 `components/ContactForm.tsx` currently opens the visitor's email client via
-a `mailto:` link (no backend, works with zero configuration). There's a
-`TODO` comment directly above the submit handler — swap it for a POST to a
-Formspree endpoint or a Resend-backed API route (`app/api/contact/route.ts`)
-when you want submissions collected server-side instead.
+a `mailto:` link (no backend, works with zero configuration). To collect
+submissions server-side instead, swap the submit handler for a POST to a
+Formspree endpoint or a Resend-backed API route (`app/api/contact/route.ts`).
 
-## Follow-up: 3D experience
+## 3D experience
 
-The original brief (see `../claude-code-prompt.md`) calls for a signature
-scroll-driven React Three Fiber "Pit to Bar" hero (rotating gold doré bar →
-crush/mill/leach/smelt particle journey) plus an interactive 3D East Africa
-map. That is a substantial, separate build and is **intentionally deferred**.
+Two React Three Fiber scenes, both procedural (no model files, no remote HDRI)
+and both loaded with `next/dynamic(..., { ssr: false })`, so they are separate
+JS chunks and never block the page's text:
 
-The current home page hero (`components/Hero.tsx`) is a static CSS/SVG
-placeholder — a gradient stage with an animated "Au" watermark — that reads
-as intentional, not a stub. It's marked with a `TODO(3D follow-up)` comment
-as the seam where a `next/dynamic(() => import('...'), { ssr: false })`
-`<PitToBarScene />` would slot in, wrapped in `<Suspense>`, per the brief's
-hard requirements (respect `prefers-reduced-motion`, graceful no-WebGL
-fallback, never block text content).
+- **From Pit to Bar** (home hero): `components/PitToBar.tsx` +
+  `components/three/PitToBarScene.tsx`. A stamped doré bar turns over the
+  stage; scrolling moves through raw ore → crush & mill → leach → carbon &
+  smelt → the certified bar re-forming. The section is a tall scroll track
+  with a sticky stage; `STEP_AT` (captions) and the `smooth(...)` ranges in
+  the scene (geometry) share the same 0–1 scroll progress.
+- **East Africa map** (home footprint): `components/FootprintMap.tsx` +
+  `components/three/EastAfricaMapScene.tsx`. Extruded country outlines with
+  nodes for HQ, completed sites (gold), sites in development (rings) and
+  sourcing regions (green). Sites, coordinates and outlines live in
+  [`content/sites.ts`](content/sites.ts). The site list beside the map is the
+  accessible, crawlable version and drives the same selection.
 
-Not yet installed (add when starting that work): `three`,
-`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`,
-`maath`, `gsap`, `lenis`.
+Fallbacks (`components/three/capability.ts`):
+- **Reduced motion or no WebGL**: the 3D never mounts. The hero shows a
+  static CSS bar poster and the five stages render as a normal list; the map
+  box shows a text note beside the full site list.
+- **Phones / low-core devices**: fewer particles, lower pixel ratio, no bloom.
+  Drei's `PerformanceMonitor` drops the pixel ratio further if frames slow.
+- The hero canvas stops rendering once it scrolls off screen, and the map's
+  JS only loads as it approaches the viewport.
+
+Not used (kept the bundle small): `gsap`, `lenis`, `maath`. Scroll is read
+directly with a passive listener.
 
 ## Project structure
 
 - `app/` — routes (one folder per page), `sitemap.ts`, `robots.ts`, root
   `layout.tsx` (fonts, nav, footer, sitewide Organization JSON-LD)
-- `components/` — shared UI (`Nav`, `Footer`, `Hero`, `Reveal`, `Marquee`,
+- `components/three/` — the R3F scenes and capability checks
+- `components/` — shared UI (`Nav`, `Footer`, `PitToBar`, `FootprintMap`, `Reveal`,
   `VideoFacade`, `ContactForm`, `PageHero`, `StatStrip`, `PostCard`, ...)
 - `content/articles/*.mdx` — article content; `content/videos.ts` — video list
 - `lib/articles.ts` — reads/sorts articles; `lib/site.ts` — shared constants
@@ -101,10 +127,10 @@ Not yet installed (add when starting that work): `three`,
 
 ## Design system
 
-Palette, type (Hanken Grotesk / Inter via `next/font/google`) and component
-classes (`.hero`, `.pillar-card`, `.flow-step`, `.chain`, `.compare`,
-`.stat-strip`, `.post-card`, `.article-body`, etc.) are ported into
-`app/globals.css` as plain CSS driven by custom properties, rather than
-rewritten as Tailwind utility classes — this preserves the original,
-already-responsive design system exactly. Tailwind is available for new
-work but isn't required for the existing components.
+Forest green, charcoal and warm parchment with a restrained antique gold
+(`#c89a2f` / `#d8c49c`); Hanken Grotesk for headings, Inter for body text
+(both via `next/font/google`). Everything lives in `app/globals.css` as plain
+CSS driven by custom properties. Hero, page heads, bands and footer are dark
+green; `.sec` content sections switch the same tokens to parchment (a `.light`
+or `.dark` class does the same anywhere), so components work on either
+background without separate variants. Tailwind is available for new work.

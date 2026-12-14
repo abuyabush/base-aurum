@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="inner">
+    <div>
       <PageHero
         crumb="Contact"
         eyebrow="Get in touch"
@@ -20,7 +20,7 @@ export default function ContactPage() {
         lead="Whether you're a buyer seeking traceable supply, a miner or cooperative seeking fair processing and market access, or a partner exploring the opportunity — we'd like to hear from you."
       />
 
-      <section className="sec inner">
+      <section className="sec">
         <div className="container">
           <div className="contact-grid">
             <Reveal className="contact-panel">
@@ -46,18 +46,6 @@ export default function ContactPage() {
               <div className="ci-row">
                 <div className="ic">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" />
-                    <circle cx="12" cy="11" r="2.4" />
-                  </svg>
-                </div>
-                <div>
-                  <b>Where we are</b>
-                  <span>Nairobi, Kenya (HQ) · Sites in Migori (Kenya), Geita (Tanzania) &amp; Karamoja (Uganda)</span>
-                </div>
-              </div>
-              <div className="ci-row">
-                <div className="ic">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
                   </svg>
                 </div>
@@ -74,7 +62,19 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <b>Office</b>
-                  <span>Nairobi, Kenya, Juja-Gatundu Road, Juja Square</span>
+                  <span>Juja Square, Juja-Gatundu Road, Nairobi, Kenya</span>
+                </div>
+              </div>
+              <div className="ci-row">
+                <div className="ic">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" />
+                    <circle cx="12" cy="11" r="2.4" />
+                  </svg>
+                </div>
+                <div>
+                  <b>Where we operate</b>
+                  <span>Sites in Migori (Kenya), Geita (Tanzania) and Karamoja (Uganda)</span>
                 </div>
               </div>
             </Reveal>
