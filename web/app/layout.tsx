@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Caveat, Instrument_Serif, Inter } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -12,31 +12,16 @@ import {
   YOUTUBE_CHANNEL_URL,
 } from "@/lib/site";
 
-// Headings: a refined, high-contrast serif (one weight, with italics).
-const serif = Instrument_Serif({
+// Brand type: Cormorant Garamond for headings, Manrope for everything else.
+const serif = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-// Condensed poster type for the big scroll moments, and a hand for notes.
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-mega",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-hand",
-  display: "swap",
-});
-
-const inter = Inter({
+const sans = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
@@ -45,9 +30,21 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Base Aurum — Minerals & Gold | East Africa · Nairobi",
+  title: {
+    default: "Base Aurum | African Gold. Global Confidence.",
+    template: "%s | Base Aurum",
+  },
   description:
-    "Base Aurum is a diversified gold company headquartered in Nairobi, operating across East Africa — gold leaching and processing, gold deals, and the verified trade that connects miners in Kenya, Tanzania, Uganda, DR Congo and Sudan to the world.",
+    "Base Aurum is an African gold company headquartered in Nairobi, Kenya: gold processing, gold trading and connecting East African mineral producers to verified international markets.",
+  icons: { icon: "/brand/ba-favicon.svg", apple: "/brand/ba-favicon.png" },
+  openGraph: {
+    type: "website",
+    siteName: "Base Aurum",
+    title: "Base Aurum | African Gold. Global Confidence.",
+    description:
+      "Gold processing, gold trading and verified connections between East African mineral producers and international markets.",
+    images: [{ url: "/media/molten-pour.jpg" }],
+  },
 };
 
 const organizationJsonLd = {
@@ -56,7 +53,7 @@ const organizationJsonLd = {
   name: SITE_NAME,
   description: SITE_TAGLINE,
   url: SITE_URL,
-  logo: `${SITE_URL}/assets/open-pit.jpg`,
+  logo: `${SITE_URL}/brand/ba-monogram-gold.png`,
   contactPoint: {
     "@type": "ContactPoint",
     email: CONTACT_EMAIL,
@@ -77,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${inter.variable} ${anton.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <script
           type="application/ld+json"

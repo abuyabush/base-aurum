@@ -7,13 +7,16 @@ export default function Reveal({
   className = "",
   index = 0,
   style,
+  as: Tag = "div",
 }: {
   children: ReactNode;
   className?: string;
   index?: number;
   style?: CSSProperties;
+  /** Render as a list item when used inside <ul>/<ol>. */
+  as?: "div" | "li";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -41,12 +44,13 @@ export default function Reveal({
   }, []);
 
   return (
-    <div
-      ref={ref}
+    <Tag
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ref={ref as any}
       className={`reveal ${visible ? "in" : ""} ${className}`.trim()}
       style={{ transitionDelay: `${Math.min(index, 5) * 70}ms`, ...style }}
     >
       {children}
-    </div>
+    </Tag>
   );
 }

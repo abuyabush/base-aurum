@@ -5,7 +5,8 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "The Opportunity — Base Aurum | Gold processing in the Migori belt",
+  title: "Opportunity",
+  alternates: { canonical: "/opportunity" },
   description:
     "The investment thesis behind Base Aurum: a structural value gap in African gold, a reopened regulatory window, ready supply and no certified competing infrastructure in the Nyatike catchment.",
 };
@@ -43,7 +44,7 @@ export default function OpportunityPage() {
         image="/assets/gold-trade.jpg"
         crumb="Opportunity"
         eyebrow="The opportunity"
-        title="A processing business. Not a speculative dig."
+        title="Creating value across the African gold sector."
         lead="Base Aurum captures a structural value gap in African gold — starting in Kenya's Migori belt, with a model now being replicated across East Africa: ready supply, reopening regulatory windows, and little or no certified competing infrastructure."
       />
 

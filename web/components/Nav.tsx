@@ -30,9 +30,6 @@ export default function Nav() {
       <div className="container nav-inner">
         <Link className="brand" href="/" aria-label="Base Aurum home">
           <BrandMark />
-          <span className="name">
-            BASE <b>AURUM</b>
-          </span>
         </Link>
         <nav className={`nav-links ${open ? "open" : ""}`}>
           {NAV_LINKS.map((link) => (

@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.baseaurum.com";
 export const SITE_NAME = "Base Aurum";
-export const SITE_TAGLINE = "Connecting African gold to the world — safely.";
+export const SITE_TAGLINE = "African Gold. Global Confidence.";
 
 export const CONTACT_EMAIL = "baseaurumafrica@gmail.com";
 export const CONTACT_PHONE = "+254 743 635629";

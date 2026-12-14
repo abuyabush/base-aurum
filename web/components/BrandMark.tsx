@@ -1,15 +1,11 @@
-export default function BrandMark() {
+/* eslint-disable @next/next/no-img-element */
+// Logo for dark backgrounds: BA monogram + BASE AURUM wordmark.
+// Source files and usage rules: public/brand/README.md.
+export default function BrandMark({ monogram = true }: { monogram?: boolean }) {
   return (
-    <svg
-      className="mark"
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <circle cx="24" cy="24" r="23" stroke="#d6b878" strokeWidth="1.5" opacity="0.6" />
-      <path d="M24 8 L36 38 H29.5 L24 23 L18.5 38 H12 Z" fill="#d6b878" />
-      <path d="M19.4 30 H28.6 L26.4 24 H21.6 Z" fill="#0a0a0b" />
-    </svg>
+    <>
+      {monogram && <img className="mono" src="/brand/ba-monogram-gold.svg" alt="" width={34} height={34} />}
+      <img className="wordmark" src="/brand/wordmark-gold-accent.svg" alt="Base Aurum" width={200} height={17} />
+    </>
   );
 }

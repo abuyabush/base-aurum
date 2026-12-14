@@ -1,5 +1,12 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+  SITE_TAGLINE,
+  YOUTUBE_CHANNEL_URL,
+} from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -7,42 +14,43 @@ export default function Footer() {
       <div className="container">
         <div className="foot-top">
           <div className="foot-brand">
-            <span className="name">
-              BASE <b>AURUM</b>
-            </span>
+            <img className="wordmark" src="/brand/wordmark-gold-accent.svg" alt="Base Aurum" width={260} height={22} />
             <p>
-              A diversified, Kenya-rooted gold company — leaching and processing, gold
-              deals, and the verified trade that connects miners to the world.
+              An African gold company headquartered in Nairobi: gold processing, gold trading
+              and verified connections between mineral producers and international markets.
             </p>
+            <p className="foot-tag">{SITE_TAGLINE}</p>
           </div>
           <div className="foot-col">
             <b>Company</b>
-            <Link href="/about">About us</Link>
-            <Link href="/process">Our process</Link>
-            <Link href="/opportunity">The opportunity</Link>
+            <Link href="/about">About</Link>
+            <Link href="/process">Process</Link>
+            <Link href="/opportunity">Opportunity</Link>
             <Link href="/insights">Insights</Link>
           </div>
           <div className="foot-col">
-            <b>Get in touch</b>
-            <Link href="/contact">Contact</Link>
+            <b>Business</b>
+            <Link href="/process">Gold processing</Link>
+            <Link href="/opportunity">Gold trading</Link>
+            <Link href="/about">Miners &amp; markets</Link>
+            <Link href="/contact">Partnerships</Link>
+          </div>
+          <div className="foot-col">
+            <b>Contact</b>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <a href={`tel:${CONTACT_PHONE_HREF}`}>{CONTACT_PHONE}</a>
-            <span className="loc">
-              Nairobi, Kenya · East Africa
-            </span>
+            <span className="loc">Nairobi, Kenya</span>
+            <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+              YouTube
+            </a>
           </div>
         </div>
         <div className="disclaimer">
-          Gold trading and processing are heavily regulated and exposed to
-          commodity-price, operational and fraud risk. Information on this site is
-          general in nature and is not investment, legal or financial advice. Obtain
-          qualified Kenyan and international legal and AML counsel before transacting.
-          Market figures are drawn from public industry sources and project
-          documentation and may vary.
-          <div className="copy">
-            © 2026 Base Aurum · Minerals &amp; Gold · Nairobi, Kenya · East Africa. All
-            rights reserved.
-          </div>
+          Gold processing and trading are regulated activities and carry commodity-price,
+          operational and counterparty risk. Information on this site is general in nature and
+          is not investment, legal or financial advice. Projects described as in development
+          are not operating facilities.
+          <div className="copy">© 2026 Base Aurum · Nairobi, Kenya. All rights reserved.</div>
         </div>
       </div>
     </footer>

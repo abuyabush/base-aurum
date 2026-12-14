@@ -9,7 +9,8 @@ import { CLIPS } from "@/content/media";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Process — Base Aurum | Gold leaching & certified assay",
+  title: "Process",
+  alternates: { canonical: "/process" },
   description:
     "How Base Aurum turns ore into certified gold: carbon-in-leach processing at 85–92% recovery, a certified assay laboratory, and a verified pit-to-buyer trade chain.",
 };
@@ -24,12 +25,14 @@ const FLOW = [
   { no: 7, title: "Detox & recycling", body: "NEMA-compliant cyanide detoxification (INCO SO₂/air) and water recycling close the loop — a zero-discharge operation.", tag: "NEMA-compliant" },
 ];
 
+// The trading workflow, in the order a transaction moves through it.
 const CHAIN = [
-  { title: "Verified seller", body: "KYC/KYB: permits, licences, tax compliance." },
-  { title: "Assay & authenticate", body: "Certified lab confirms purity and weight." },
-  { title: "Provenance", body: "Digital chain-of-custody from pit to refiner." },
-  { title: "Escrow settlement", body: "Funds release only on verified delivery." },
-  { title: "Verified buyer", body: "Audit-ready compliance record delivered." },
+  { title: "Initial enquiry", body: "You tell us what you want to buy, sell or process." },
+  { title: "Counterparty verification", body: "KYC/KYB on both sides: identity, permits, licences, tax." },
+  { title: "Assessment & assay", body: "The gold or ore is weighed and assayed for purity." },
+  { title: "Provenance & documents", body: "Source, chain of custody and export papers are checked." },
+  { title: "Commercial agreement", body: "Price, terms, payment and delivery agreed in writing." },
+  { title: "Settlement & delivery", body: "Funds release against verified delivery. No advance fees." },
 ];
 
 const GALLERY = [
@@ -46,7 +49,7 @@ export default function ProcessPage() {
         image="/assets/ore-sorting.jpg"
         crumb="Process"
         eyebrow="How it works"
-        title="From raw ore to certified gold."
+        title="From mineral resource to verified value."
         lead="We use a modern carbon-in-leach (CIL) process — the globally accepted alternative to mercury — recovering 85–92% of contained gold under NEMA-compliant conditions, with a certified assay lab at the centre of it all."
       />
 
@@ -149,7 +152,7 @@ export default function ProcessPage() {
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">The trade chain</span>
-            <h2>One safe path from pit to buyer</h2>
+            <h2>How a transaction works</h2>
             <p>
               Beyond processing, every deal we broker moves through five connected
               checkpoints — so the advance-fee scam simply cannot happen, and each

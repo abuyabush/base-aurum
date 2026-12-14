@@ -22,7 +22,7 @@ export async function generateMetadata({
   const url = `${SITE_URL}/insights/${meta.slug}`;
 
   return {
-    title: `${meta.title} | Base Aurum`,
+    title: meta.title,
     description: meta.excerpt,
     alternates: { canonical: url },
     openGraph: {

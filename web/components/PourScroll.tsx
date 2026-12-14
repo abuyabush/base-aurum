@@ -211,7 +211,7 @@ export default function PourScroll() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="ps-still" src={frameSrc(FRAMES - 1)} alt="A freshly poured gold bar being cooled in water" />
           <canvas ref={canvas} className="ps-canvas" aria-hidden="true" />
-          <span className="ps-tag">Live from the smelt room</span>
+          <span className="ps-tag">Smelting · illustrative footage</span>
         </div>
 
         <div ref={note} className="ps-note" aria-hidden="true">

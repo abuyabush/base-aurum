@@ -39,12 +39,12 @@ export default function FootprintMap() {
       <div>
         <span className="eyebrow">Our footprint</span>
         <h2 className="display" style={{ fontSize: "clamp(2.4rem,4.6vw,3.8rem)", margin: "20px 0 22px" }}>
-          Rooted in Migori. Built for East Africa.
+          Rooted in Africa. Connected to global markets.
         </h2>
         <p style={{ color: "var(--ink-soft)", fontSize: "1.05rem" }}>
           Base Aurum began in Nyatike, Migori County, one of Kenya&apos;s richest informal
-          gold zones. Today we run over five leaching projects: two completed in Kenya and
-          three in development in Tanzania, Uganda and the wider region.
+          gold zones. Two leaching projects in Kenya are complete; three more, in Tanzania,
+          Uganda and the wider region, are in development and not yet operating.
         </p>
         <ul className="site-list">
           {LISTED.map((s) => (

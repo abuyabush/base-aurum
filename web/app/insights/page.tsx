@@ -10,7 +10,8 @@ import { VIDEOS } from "@/content/videos";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Insights — Base Aurum | Articles & videos",
+  title: "Insights",
+  alternates: { canonical: "/insights" },
   description:
     "Articles and videos from Base Aurum — inside gold leaching and processing, the East African gold trade, and responsible sourcing across Kenya, Tanzania, Uganda, DR Congo and Sudan.",
 };

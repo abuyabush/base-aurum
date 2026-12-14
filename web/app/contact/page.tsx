@@ -5,9 +5,10 @@ import ContactForm from "@/components/ContactForm";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact — Base Aurum | Let's talk gold",
+  title: "Contact",
   description:
-    "Contact Base Aurum — for buyers seeking traceable gold, miners and cooperatives seeking fair processing, and investors exploring the opportunity. Nairobi, Kenya · East Africa.",
+    "Start a conversation with Base Aurum in Nairobi, Kenya: gold buyers, mineral suppliers, investors, processing clients and strategic partners.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -16,8 +17,8 @@ export default function ContactPage() {
       <PageHero
         crumb="Contact"
         eyebrow="Get in touch"
-        title="Let's talk gold."
-        lead="Whether you're a buyer seeking traceable supply, a miner or cooperative seeking fair processing and market access, or a partner exploring the opportunity — we'd like to hear from you."
+        title="Start a conversation."
+        lead="We welcome enquiries from mineral producers, buyers, investors and strategic partners interested in working with Base Aurum."
       />
 
       <section className="sec">
@@ -74,9 +75,12 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <b>Where we operate</b>
-                  <span>Sites in Migori (Kenya), Geita (Tanzania) and Karamoja (Uganda)</span>
+                  <span>Completed sites in Migori, Kenya. Projects in development in Tanzania and Uganda.</span>
                 </div>
               </div>
+              <a className="wa-link" href={`https://wa.me/${CONTACT_PHONE_HREF.replace("+", "")}`} target="_blank" rel="noopener noreferrer">
+                Or message us on WhatsApp →
+              </a>
             </Reveal>
 
             <ContactForm />

@@ -9,7 +9,8 @@ import VideoLoop from "@/components/VideoLoop";
 import { CLIPS } from "@/content/media";
 
 export const metadata: Metadata = {
-  title: "About — Base Aurum | Kenya-rooted gold company",
+  title: "About",
+  alternates: { canonical: "/about" },
   description:
     "Base Aurum is a diversified gold company headquartered in Nairobi, operating across East Africa — completed leaching sites at Nyatike and Rakwaro in Migori County, Kenya, and new sites in development in Geita (Tanzania) and Karamoja (Uganda).",
 };
@@ -45,8 +46,8 @@ export default function AboutPage() {
         image="/assets/miners-reef.jpg"
         crumb="About"
         eyebrow="Who we are"
-        title="Kenya-rooted. East Africa-wide."
-        lead="Base Aurum is a diversified gold business headquartered in Nairobi and operating across East Africa. We run leaching and processing sites, broker gold deals, and operate the verified trade that connects miners to the world. A processing company, not a speculative dig."
+        title="An African company with a global outlook."
+        lead="Base Aurum is a gold company headquartered in Nairobi, Kenya. We process gold-bearing ore, trade gold through verified transactions and connect East African mineral producers with international markets."
       />
 
       {/* STORY */}
@@ -100,6 +101,38 @@ export default function AboutPage() {
       />
 
       {/* MISSION */}
+
+      {/* VISION, MISSION, VALUES */}
+      <section className="approach">
+        <div className="container">
+          <div className="vm-grid">
+            <Reveal>
+              <span className="eyebrow">Our vision</span>
+              <p className="vm-text">
+                To build trusted connections between African mineral resources and international
+                markets through responsible operations and enduring commercial relationships.
+              </p>
+            </Reveal>
+            <Reveal index={1}>
+              <span className="eyebrow">Our mission</span>
+              <p className="vm-text">
+                To develop commercially sound mineral operations, strengthen mineral supply
+                relationships and promote transparent, professional participation in the African
+                gold sector.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal index={2} className="values">
+            <span className="eyebrow">Our values</span>
+            <ul>
+              {["Integrity", "Accountability", "Excellence", "Transparency", "Responsible operations", "Long-term partnerships"].map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="sec sec-sand">
         <div className="container split">
           <Reveal className="figure wide">
@@ -137,7 +170,7 @@ export default function AboutPage() {
         <div className="container">
           <Reveal className="sec-head center">
             <span className="eyebrow">Our footprint</span>
-            <h2>Over five leaching projects across East Africa</h2>
+            <h2>Two completed sites. Three in development.</h2>
             <p>
               Headquartered in Nairobi, Base Aurum runs leaching and processing sites
               across the region — two completed in Kenya&apos;s Migori County, and
