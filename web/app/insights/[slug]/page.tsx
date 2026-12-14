@@ -112,10 +112,12 @@ export default async function ArticlePage({
           </div>
         </Reveal>
 
+        <div className="light">
         <div className="container">
           <Reveal className="article-body">
             <ArticleBody />
           </Reveal>
+        </div>
         </div>
       </article>
     </div>

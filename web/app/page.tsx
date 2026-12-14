@@ -1,48 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
-import PitToBar from "@/components/PitToBar";
-import VideoLoop from "@/components/VideoLoop";
-import { CLIPS } from "@/content/media";
+import PitToBar, { type Step } from "@/components/PitToBar";
+import FootprintMap from "@/components/FootprintMap";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
 
-const Photo = ({ src, alt }: { src: string; alt: string }) => (
-  <div className="photo">
-    <Image src={src} alt={alt} fill sizes="(max-width: 980px) 100vw, 40vw" style={{ objectFit: "cover" }} />
-  </div>
-);
-
-const STAGES = [
+const STEPS: Step[] = [
   {
     n: "01",
-    title: "Mine",
-    body: "Gold-bearing ore is bought from licensed and artisanal miners at transparent, spot-linked rates, from sellers who have passed KYC.",
-    media: <VideoLoop clip={CLIPS.excavator} className="fill" />,
+    title: "Raw ore",
+    body: "Gold-bearing ore is bought from licensed and artisanal miners at transparent, spot-linked rates, only from sellers who have passed KYC.",
   },
   {
     n: "02",
-    title: "Sort & mill",
-    body: "Ore is sorted, crushed and milled to a fine powder, exposing the gold for recovery.",
-    media: <Photo src="/assets/ore-sorting.jpg" alt="Miners sorting gold-bearing ore before processing" />,
+    title: "Crush & mill",
+    body: "Ore is crushed and milled to a fine powder, exposing the gold locked inside the rock.",
   },
   {
     n: "03",
-    title: "Leach & recover",
+    title: "Leach",
     body: "Carbon-in-leach recovers 85–92% of the gold, against 40–60% for mercury, with cyanide detoxified and water recycled under NEMA rules.",
-    media: <Photo src="/assets/ore-handling.jpg" alt="Ore handling at the Nyatike (Osiri) leaching site" />,
   },
   {
     n: "04",
-    title: "Assay & certify",
-    body: "Our lab runs fire assay, AAS and density tests and issues stamped certificates buyers accept.",
-    media: <Photo src="/assets/miners-reef.jpg" alt="Artisanal miners at a gold reef in the Migori belt" />,
+    title: "Carbon & smelt",
+    body: "Gold loaded on carbon is stripped, electrowon and smelted into doré, then fire-assayed in our lab.",
   },
   {
     n: "05",
-    title: "Trade & deliver",
-    body: "Deals settle through escrow, so funds move only on verified delivery, with a full provenance record from pit to buyer.",
-    media: <Photo src="/assets/gold-trade.jpg" alt="Gold being traded and sorted in the Migori belt" />,
+    title: "Certified bar",
+    body: "A stamped, assayed bar with a full provenance record, settled through escrow so funds move only on verified delivery.",
   },
 ];
 
@@ -62,9 +49,17 @@ const PILLARS = [
   {
     n: "03",
     title: "Miners to markets",
-    body: "Assay, provenance and compliance carried all the way from local producers to refiners and global buyers.",
+    body: "Assay, provenance and OECD/LBMA-aligned compliance carried from local producers to refiners and global buyers.",
     href: "/about",
   },
+];
+
+const NETWORK = [
+  { country: "Kenya", regions: "Migori, Kakamega" },
+  { country: "Tanzania", regions: "Geita, Kahama, Tarime, Chunya" },
+  { country: "Uganda", regions: "Karamoja, Mubende, Busia" },
+  { country: "DR Congo", regions: "Ituri, South Kivu" },
+  { country: "Sudan", regions: "Nile State, Nubian Desert" },
 ];
 
 const TRUST = [
@@ -74,53 +69,82 @@ const TRUST = [
   { title: "OECD-aligned", body: "KYC and responsible-sourcing checks on every counterparty." },
 ];
 
+const MARQUEE = [
+  "Connecting African gold to the world, safely",
+  "Pit to bar, fully traceable",
+  "85–92% recovery without mercury",
+  "Escrow-settled, KYC-verified",
+  "Headquartered in Nairobi",
+];
+
 export default function HomePage() {
   return (
     <div className="home">
-      <Hero />
+      <PitToBar
+        steps={STEPS}
+        hero={
+          <div className="copy">
+            <Reveal className="eyebrow">Headquartered in Nairobi · Operating across East Africa</Reveal>
+            <Reveal index={1}>
+              <h1 className="display">
+                Connecting African gold to the world, <span className="gold-text">safely.</span>
+              </h1>
+            </Reveal>
+            <Reveal index={2}>
+              <p className="lead">
+                We process, trade and certify gold across East Africa, so international buyers
+                and investors can source it with proof, not promises.
+              </p>
+            </Reveal>
+            <Reveal index={3} className="hero-cta">
+              <Link href="/contact" className="btn btn-gold">
+                Talk to our gold desk
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+              <Link href="/process" className="btn btn-ghost-light">
+                See how it works
+              </Link>
+            </Reveal>
+            <Reveal index={4} className="scroll-cue">
+              <i aria-hidden="true" />
+              Scroll: from pit to bar
+            </Reveal>
+          </div>
+        }
+      />
 
-      {/* PIT TO BAR */}
-      <section className="sec">
-        <div className="container pour-wrap">
-          <Reveal className="pour-head">
-            <span className="eyebrow">How your gold is made</span>
-            <h2 className="display">
-              From pit
-              <br />
-              <span className="molten">to bar.</span>
-            </h2>
-            <p>
-              Five controlled stages, one accountable company. Scroll to follow the
-              gold.
-            </p>
-            <Link href="/process" className="text-link">
-              The full process →
-            </Link>
-          </Reveal>
-          <PitToBar stages={STAGES} />
+      {/* STATS */}
+      <div className="stats-band">
+        <div className="container hero-stats">
+          <div>
+            <b>5+</b>
+            <span>Leaching projects in Kenya, Tanzania and Uganda</span>
+          </div>
+          <div>
+            <b>85–92%</b>
+            <span>Gold recovery with carbon-in-leach, vs 40–60% with mercury</span>
+          </div>
+          <div>
+            <b>5</b>
+            <span>Countries in our verified sourcing network</span>
+          </div>
+          <div>
+            <b>KYC</b>
+            <span>OECD-aligned due diligence on every counterparty</span>
+          </div>
         </div>
-      </section>
+      </div>
 
-      {/* STATEMENT */}
-      <section className="statement">
-        <Image src="/assets/open-pit.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
-        <div className="container">
-          <Reveal>
-            <p className="display statement-text">
-              The world has enough gold.
-              <br />
-              <span className="molten">It lacks gold it can trust.</span>
-            </p>
-          </Reveal>
-          <Reveal index={1}>
-            <p className="statement-sub">
-              Price discovery and liquidity are world-class. Provenance, certified
-              processing and safe settlement in African gold are not. That gap is
-              where Base Aurum works.
-            </p>
-          </Reveal>
+      {/* MARQUEE */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...MARQUEE, ...MARQUEE].map((m, i) => (
+            <span key={i}>{m}</span>
+          ))}
         </div>
-      </section>
+      </div>
 
       {/* WHAT WE DO */}
       <section className="sec">
@@ -144,54 +168,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FOOTPRINT */}
-      <section className="sec alt">
-        <div className="container split">
-          <Reveal className="prose">
-            <span className="eyebrow">Our footprint</span>
-            <h2 className="display">Rooted in Migori. Built for East Africa.</h2>
-            <p>
-              Base Aurum began in Nyatike, Migori County, one of Kenya&apos;s richest
-              informal gold zones. Today we run over five leaching projects: two
-              completed in Kenya and three in development in Tanzania and Uganda.
+      {/* THESIS */}
+      <section className="statement">
+        <Image src="/assets/open-pit.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
+        <div className="container">
+          <Reveal>
+            <span className="eyebrow">The gold gap</span>
+          </Reveal>
+          <Reveal index={1}>
+            <p className="display statement-text" style={{ marginTop: 24 }}>
+              The world has enough gold. <span className="gold-text">It lacks gold it can trust.</span>
             </p>
-            <ul className="sites">
-              <li>
-                <b>Nyatike (Osiri), Kenya</b>
-                <span className="badge done">Completed</span>
-              </li>
-              <li>
-                <b>Rakwaro, Rongo, Kenya</b>
-                <span className="badge done">Completed</span>
-              </li>
-              <li>
-                <b>Geita, Tanzania</b>
-                <span className="badge dev">In development</span>
-              </li>
-              <li>
-                <b>Karamoja, Uganda</b>
-                <span className="badge dev">In development</span>
-              </li>
-              <li>
-                <b>A further regional site</b>
-                <span className="badge dev">In development</span>
-              </li>
-            </ul>
-            <Link href="/about" className="text-link">
-              Meet the sites →
-            </Link>
           </Reveal>
-          <Reveal index={1} className="bento">
-            <div className="b-a">
-              <Image src="/assets/miners-belt.jpg" alt="Miners across the Migori gold belt" fill sizes="(max-width: 980px) 50vw, 25vw" style={{ objectFit: "cover" }} />
-            </div>
-            <div className="b-b">
-              <VideoLoop clip={CLIPS.goldMontage} className="fill" />
-            </div>
-            <div className="b-c">
-              <Image src="/assets/open-pit.jpg" alt="Open-pit artisanal gold workings in Nyatike" fill sizes="(max-width: 980px) 50vw, 25vw" style={{ objectFit: "cover" }} />
-            </div>
+          <Reveal index={2}>
+            <p className="statement-sub">
+              Price discovery and liquidity are world-class. Provenance, certified processing and
+              safe settlement in African gold are not. Base Aurum turns informal ore into
+              certified, traceable gold that reaches legitimate markets at a fair price.
+            </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* FOOTPRINT */}
+      <section className="sec sec-sand map-sec">
+        <div className="container">
+          <FootprintMap />
+          <div className="net-strip">
+            {NETWORK.map((n, i) => (
+              <Reveal key={n.country} index={i} className="net">
+                <div className="flag">{n.country}</div>
+                <div className="rg">{n.regions}</div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="fine-print" style={{ textAlign: "left", margin: "22px 0 0" }}>
+            All sourcing is subject to KYC and OECD due diligence for high-risk and
+            conflict-affected areas.
+          </p>
         </div>
       </section>
 
@@ -202,8 +216,8 @@ export default function HomePage() {
             <span className="eyebrow">Why investors work with us</span>
             <h2 className="display">Proof at every step.</h2>
             <p>
-              In a market known for fake gold and advance-fee fraud, compliance is not
-              overhead. It is the product.
+              In a market known for fake gold and advance-fee fraud, compliance is not overhead.
+              It is the product.
             </p>
           </Reveal>
           <div className="proof">
@@ -224,9 +238,7 @@ export default function HomePage() {
           <Reveal>
             <span className="eyebrow">Buyers · Investors · Miners</span>
             <h2 className="display">
-              Let&apos;s talk
-              <br />
-              <span className="molten">gold.</span>
+              Let&apos;s talk <span className="gold-text">gold.</span>
             </h2>
           </Reveal>
           <Reveal index={1} className="cta-lines">
@@ -236,7 +248,7 @@ export default function HomePage() {
           <Reveal index={2}>
             <Link href="/contact" className="btn btn-gold">
               Send an enquiry
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
