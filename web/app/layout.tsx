@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Inter } from "next/font/google";
+import { Anton, Caveat, Hanken_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -16,6 +16,21 @@ const hanken = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-display",
+  display: "swap",
+});
+
+// Condensed poster type for the big scroll moments, and a hand for notes.
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-mega",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-hand",
   display: "swap",
 });
 
@@ -60,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${hanken.variable} ${inter.variable}`}>
+    <html lang="en" className={`${hanken.variable} ${inter.variable} ${anton.variable} ${caveat.variable}`}>
       <body>
         <script
           type="application/ld+json"

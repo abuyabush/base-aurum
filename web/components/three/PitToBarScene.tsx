@@ -140,7 +140,8 @@ function Bar({ progress }: { progress: Progress }) {
     const vis = 1 - smooth(0.05, 0.14, p) + smooth(0.86, 0.95, p);
     const g = group.current!;
     g.visible = vis > 0.002;
-    const s = Math.max(vis, 0.001);
+    // The bar is the hero: shown large up top, a touch smaller at the finale.
+    const s = Math.max(vis, 0.001) * (p < 0.5 ? 1.32 : 1.2);
     g.scale.set(s, s, s);
     // Hero: a slow turn. Finale: a calmer, hero-angle settle.
     const spin = p < 0.5 ? t * 0.35 : -0.5 + Math.sin(t * 0.4) * 0.25;
@@ -406,9 +407,9 @@ function Rig({ progress, children }: { progress: Progress; children: React.React
     const narrow = viewport.aspect < 0.9;
     const g = group.current!;
     const intoJourney = smooth(0.06, 0.16, p);
-    const x = narrow ? 0 : lerp(1.6, 1.1, intoJourney);
-    const y = narrow ? lerp(-1.75, 0.55, intoJourney) : 0.15;
-    const s = narrow ? 0.62 : Math.min(1, Math.max(0.72, viewport.aspect / 1.75));
+    const x = narrow ? 0 : lerp(1.75, 1.1, intoJourney);
+    const y = narrow ? lerp(1.35, 0.55, intoJourney) : 0.05;
+    const s = narrow ? Math.min(0.72, Math.max(0.42, viewport.aspect * 1.05)) : Math.min(1, Math.max(0.72, viewport.aspect / 1.75));
     g.position.x = lerp(g.position.x, x, 0.08);
     g.position.y = lerp(g.position.y, y, 0.08);
     g.scale.setScalar(lerp(g.scale.x, s, 0.08));

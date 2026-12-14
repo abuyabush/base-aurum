@@ -3,6 +3,9 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PitToBar, { type Step } from "@/components/PitToBar";
 import FootprintMap from "@/components/FootprintMap";
+import PourScroll from "@/components/PourScroll";
+import VideoLoop from "@/components/VideoLoop";
+import { CLIPS, MOLTEN_POUR_LOOP_END } from "@/content/media";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
 
 const STEPS: Step[] = [
@@ -137,6 +140,9 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* ONE POUR: scroll-scrubbed melt and pour */}
+      <PourScroll />
+
       {/* MARQUEE */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
@@ -165,6 +171,31 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* AT THE FACE: full-bleed field footage */}
+      <section className="field-band">
+        <VideoLoop clip={CLIPS.excavator} className="fill" />
+        <div className="container">
+          <Reveal>
+            <span className="hand">at the face</span>
+          </Reveal>
+          <Reveal index={1}>
+            <h2 className="mega">
+              <span className="line"><span>Hard rock.</span></span>
+              <span className="line"><span><em>Honest gold.</em></span></span>
+            </h2>
+          </Reveal>
+          <Reveal index={2} className="fb-row">
+            <p>
+              We start where the gold starts: at the face, with licensed and artisanal miners
+              who sell to us at transparent, spot-linked rates.
+            </p>
+            <Link href="/about" className="btn btn-ghost-light">
+              Meet the sites
+            </Link>
+          </Reveal>
         </div>
       </section>
 
@@ -209,6 +240,34 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FROM THE FIELD: footage + existing photography */}
+      <section className="sec">
+        <div className="container">
+          <Reveal className="sec-head left">
+            <span className="eyebrow">From the field</span>
+            <h2 className="display">Real sites. Real people. Real gold.</h2>
+            <p>Unstaged footage and photographs from the Migori gold belt and our leaching sites.</p>
+          </Reveal>
+          <div className="field-grid">
+            <Reveal className="fg-video">
+              <VideoLoop clip={CLIPS.goldMontage} className="fill" />
+            </Reveal>
+            <Reveal index={1} className="fg-wide">
+              <Image src="/assets/miners-belt.jpg" alt="Miners across the Migori gold belt" fill sizes="(max-width: 980px) 100vw, 60vw" style={{ objectFit: "cover" }} />
+              <span className="cap">The Migori gold belt</span>
+            </Reveal>
+            <Reveal index={2}>
+              <Image src="/assets/ore-sorting.jpg" alt="Miners sorting gold-bearing ore before processing" fill sizes="(max-width: 980px) 50vw, 30vw" style={{ objectFit: "cover" }} />
+              <span className="cap">Sorting ore</span>
+            </Reveal>
+            <Reveal index={3}>
+              <Image src="/assets/gold-trade.jpg" alt="Gold being traded and sorted in the Migori belt" fill sizes="(max-width: 980px) 50vw, 30vw" style={{ objectFit: "cover" }} />
+              <span className="cap">Weighing and trade</span>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* TRUST */}
       <section className="sec">
         <div className="container">
@@ -233,12 +292,14 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="cta-big">
+      <section className="cta-big has-video">
+        <VideoLoop clip={CLIPS.moltenPour} className="fill" loopEnd={MOLTEN_POUR_LOOP_END} />
         <div className="container">
           <Reveal>
             <span className="eyebrow">Buyers · Investors · Miners</span>
-            <h2 className="display">
-              Let&apos;s talk <span className="gold-text">gold.</span>
+            <h2 className="mega">
+              <span className="line"><span>Let&apos;s talk</span></span>
+              <span className="line"><span><em>gold.</em></span></span>
             </h2>
           </Reveal>
           <Reveal index={1} className="cta-lines">

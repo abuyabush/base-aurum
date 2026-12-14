@@ -11,10 +11,13 @@ export default function VideoLoop({
   clip,
   className = "",
   caption,
+  loopEnd,
 }: {
   clip: Clip;
   className?: string;
   caption?: string;
+  /** Loop only the first N seconds of the clip. */
+  loopEnd?: number;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -35,8 +38,15 @@ export default function VideoLoop({
       { rootMargin: "200px 0px", threshold: 0.01 }
     );
     io.observe(video);
-    return () => io.disconnect();
-  }, []);
+    const onTime = () => {
+      if (loopEnd && video.currentTime >= loopEnd) video.currentTime = 0;
+    };
+    video.addEventListener("timeupdate", onTime);
+    return () => {
+      io.disconnect();
+      video.removeEventListener("timeupdate", onTime);
+    };
+  }, [loopEnd]);
 
   return (
     <figure className={`clip ${className}`.trim()}>

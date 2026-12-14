@@ -93,7 +93,7 @@ export default function PitToBar({ hero, steps }: { hero: ReactNode; steps: Step
           ))}
         </ol>
 
-        <ol className="ptb-progress" aria-hidden="true">
+        <ol className={`ptb-progress${step >= 0 ? " shown" : ""}`} aria-hidden="true">
           {steps.map((s, i) => (
             <li key={s.n} className={i === step ? "on" : ""}>
               {s.title}
