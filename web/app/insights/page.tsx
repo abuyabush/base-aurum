@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Closing from "@/components/Closing";
-import VideoFacade from "@/components/VideoFacade";
-import VideoLoop from "@/components/VideoLoop";
-import { CLIPS } from "@/content/media";
 import { getAllArticles } from "@/lib/articles";
-import { VIDEOS } from "@/content/videos";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -49,9 +44,7 @@ export default function InsightsPage() {
               {articles.map((a) => (
                 <li key={a.slug}>
                   <Link href={`/insights/${a.slug}`}>
-                    <span className="fig2">
-                      {a.cover && <Image src={a.cover} alt="" fill sizes="280px" style={{ objectFit: "cover" }} />}
-                    </span>
+                    <span className="n">{String(articles.indexOf(a) + 1).padStart(2, "0")}</span>
                     <div>
                       <span className="meta">
                         {fmt(a.date)}
@@ -71,7 +64,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      {/* FILMS */}
+      {/* FILMS: each film lives on one page; this is the index */}
       <section className="s2">
         <div className="wrap">
           <div className="s2-head">
@@ -81,30 +74,31 @@ export default function InsightsPage() {
                 From our <em>sites.</em>
               </h2>
             </div>
-            <p>
-              See what a Base Aurum leaching site looks like.{" "}
-              <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
-                Visit the channel ↗
+            <p>Short films from our leaching sites, and more on our YouTube channel.</p>
+          </div>
+          <ul className="rows2 no-tag film-index">
+            <li>
+              <Link href="/about#film">
+                <h3>How a leaching site looks</h3>
+                <p>A short tour of a working site · on About</p>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/process#film">
+                <h3>One of our leaching sites</h3>
+                <p>A closer look at a Base Aurum site · on Process</p>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </li>
+            <li>
+              <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+                <h3>All films</h3>
+                <p>The Base Aurum channel · on YouTube</p>
+                <span aria-hidden="true">↗</span>
               </a>
-            </p>
-          </div>
-          <div className="films2">
-            {VIDEOS.map((v) => (
-              <VideoFacade key={v.id} id={v.id} title={v.title} desc={v.desc} />
-            ))}
-          </div>
-          <div className="mosaic2" style={{ marginTop: 24, gridTemplateRows: "360px" }}>
-            <div>
-              <VideoLoop clip={CLIPS.excavator} className="fill" caption="Open-pit operations" />
-            </div>
-            <div>
-              <VideoLoop clip={CLIPS.goldMontage} className="fill" caption="Gold from the field" />
-            </div>
-            <div>
-              <Image src="/assets/miners-belt.jpg" alt="Miners across the Migori gold belt" fill sizes="30vw" style={{ objectFit: "cover" }} />
-              <span className="cap">The Migori belt</span>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </section>
 

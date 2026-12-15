@@ -70,7 +70,7 @@ export default async function ArticlePage({
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/miners-reef.jpg` },
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/media/brand/ba-monogram-dark.png` },
     },
     image: `${SITE_URL}${meta.cover}`,
     mainEntityOfPage: `${SITE_URL}/insights/${meta.slug}`,

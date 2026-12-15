@@ -4,6 +4,7 @@ import "./globals.css";
 import "./v2.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { ConversationProvider } from "@/components/Conversation";
 import {
   SITE_URL,
   SITE_NAME,
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     title: "Base Aurum | African Gold. Global Confidence.",
     description:
       "Gold processing, gold trading and verified connections between East African mineral producers and international markets.",
-    images: [{ url: "/media/molten-pour.jpg" }],
+    images: [{ url: "/media/pour-hero.jpg" }],
   },
 };
 
@@ -82,9 +83,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <ConversationProvider>
         <Nav />
         {children}
         <Footer />
+        </ConversationProvider>
       </body>
     </html>
   );

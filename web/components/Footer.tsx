@@ -20,15 +20,17 @@ export default function Footer() {
             <b>Company</b>
             <Link href="/about">About</Link>
             <Link href="/process">Process</Link>
+            <Link href="/process#how-we-work">How we work</Link>
             <Link href="/opportunity">Opportunity</Link>
-            <Link href="/insights">Insights</Link>
+            <Link href="/about#sites">Our sites</Link>
+            <Link href="/insights">Our blogs</Link>
           </div>
           <div className="f2-col">
             <b>Services</b>
-            <Link href="/services#buyers">Gold buyers</Link>
-            <Link href="/services#suppliers">Miners &amp; suppliers</Link>
-            <Link href="/services#investors">Investors &amp; partners</Link>
-            <Link href="/services#trading">Trading quotations</Link>
+            <Link href="/services/buyers">Gold buyers</Link>
+            <Link href="/services/suppliers">Miners &amp; suppliers</Link>
+            <Link href="/services/investors">Investors &amp; partners</Link>
+            <Link href="/services/trading">Trading quotations</Link>
           </div>
           <div className="f2-col">
             <b>Contact</b>

@@ -5,8 +5,6 @@ import Closing from "@/components/Closing";
 import Contours from "@/components/Contours";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
-import VideoLoop from "@/components/VideoLoop";
-import { CLIPS } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "About",
@@ -164,7 +162,7 @@ export default function AboutPage() {
       </section>
 
       {/* FOOTPRINT */}
-      <section className="s2">
+      <section className="s2" id="sites">
         <div className="wrap">
           <div className="s2-head">
             <div className="v2-head">
@@ -289,7 +287,7 @@ export default function AboutPage() {
       </section>
 
       {/* FILM */}
-      <section className="s2">
+      <section className="s2" id="film">
         <div className="wrap">
           <div className="s2-head">
             <div className="v2-head">
@@ -299,9 +297,8 @@ export default function AboutPage() {
               </h2>
             </div>
           </div>
-          <div className="films2 with-clip">
-            <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour" />
-            <VideoLoop clip={CLIPS.excavator} className="tall" caption="Open-pit operations" />
+          <div className="films2 one">
+            <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour of a working leaching site." />
           </div>
         </div>
       </section>

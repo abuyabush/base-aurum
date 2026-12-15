@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import GoldObject from "@/components/GoldObject";
+import HeroPour from "@/components/HeroPour";
+import VideoLoop from "@/components/VideoLoop";
+import { StartConversation } from "@/components/Conversation";
+import { CLIPS } from "@/content/media";
 import Contours from "@/components/Contours";
 import { JOURNEYS } from "@/content/services";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -47,31 +50,20 @@ export default function HomePage() {
       {/* 1 · WORDMARK HERO */}
       <section className="h1-hero">
         <div className="wrap">
-          <div className="h1-meta">
-            <span>Gold processing · Gold trading · Mineral sourcing</span>
-            <span>Nairobi, Kenya — East Africa</span>
-          </div>
           <div className="h1-stage">
             <h1 className="h1-word">
               <span className="w1">Base</span>
+              <HeroPour />
               <span className="w2">Aurum</span>
               <span className="sr-only"> — African Gold. Global Confidence.</span>
             </h1>
-            <GoldObject kind="bar" className="h1-bar" />
           </div>
           <div className="h1-foot">
             <p className="h1-lede">
               We are an <em>African gold</em> company connecting mineral producers with trusted
               global markets.
             </p>
-            <div className="h1-links">
-              <Link href="/services">Services</Link>
-              <Link href="/process">How we work</Link>
-              <Link href="/about">Our sites</Link>
-            </div>
-            <Link href="/contact" className="pill pill-dark">
-              Start a conversation ↗
-            </Link>
+            <StartConversation />
           </div>
         </div>
       </section>
@@ -106,7 +98,7 @@ export default function HomePage() {
         <Contours />
         <div className="wrap">
           <Reveal className="h3-card">
-            <Image src="/assets/open-pit.jpg" alt="An open-pit gold working in Migori County, Kenya" fill sizes="100vw" style={{ objectFit: "cover" }} />
+            <VideoLoop clip={CLIPS.excavator} className="fill" />
             <h2>
               A reliable path
               <br />
@@ -155,13 +147,10 @@ export default function HomePage() {
           <ol className="svc-rows">
             {JOURNEYS.map((j) => (
               <li key={j.id}>
-                <Link href={`/services#${j.id}`}>
+                <Link href={`/services/${j.id}`}>
                   <span className="n">{j.n}</span>
                   <span className="t">{j.audience}</span>
                   <span className="d">{j.summary}</span>
-                  <span className="thumb">
-                    <Image src={j.img} alt="" fill sizes="220px" style={{ objectFit: "cover" }} />
-                  </span>
                   <span className="a">↗</span>
                 </Link>
               </li>
@@ -226,9 +215,7 @@ export default function HomePage() {
             Let&apos;s talk <em>gold.</em>
           </h2>
           <div className="h7-actions">
-            <Link href="/contact" className="pill pill-gold">
-              Start a conversation ↗
-            </Link>
+            <StartConversation className="pill pill-gold" />
             <a href={`mailto:${CONTACT_EMAIL}`} className="gold-link">
               {CONTACT_EMAIL}
             </a>

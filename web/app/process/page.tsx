@@ -5,8 +5,6 @@ import Closing from "@/components/Closing";
 import Contours from "@/components/Contours";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
-import VideoLoop from "@/components/VideoLoop";
-import { CLIPS } from "@/content/media";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -142,14 +140,14 @@ export default function ProcessPage() {
             </ul>
           </Reveal>
           <Reveal index={1} className="fig2">
-            <Image src="/assets/ore-handling.jpg" alt="Bagged ore being moved for processing" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
-            <span className="cap">Ore on its way to processing</span>
+            <Image src="/media/field-pan.jpg" alt="Gold concentrate in a pan, ready for testing" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <span className="cap">Concentrate, ready for testing</span>
           </Reveal>
         </div>
       </section>
 
       {/* TRADE CHAIN */}
-      <section className="s2">
+      <section className="s2" id="how-we-work">
         <div className="wrap h5-grid">
           <div className="v2-head">
             <span className="label">The trade chain</span>
@@ -186,28 +184,27 @@ export default function ProcessPage() {
               </h2>
             </div>
           </div>
-          <div className="mosaic2">
-            <div className="tall">
-              <VideoLoop clip={CLIPS.goldMontage} className="fill" />
-            </div>
+          <div className="mosaic2 three">
             <Reveal>
-              <Image src="/assets/open-pit.jpg" alt="Open-pit artisanal gold workings" fill sizes="40vw" style={{ objectFit: "cover" }} />
-              <span className="cap">Open-pit workings, Nyatike</span>
+              <Image src="/media/field-sluice.jpg" alt="Gold caught in the riffles of a washing table" fill sizes="40vw" style={{ objectFit: "cover" }} />
+              <span className="cap">Gold on the washing table</span>
             </Reveal>
             <Reveal index={1} className="tall">
-              <Image src="/assets/miners-reef.jpg" alt="Miners at the reef" fill sizes="30vw" style={{ objectFit: "cover" }} />
-              <span className="cap">Working the reef</span>
+              <Image src="/media/field-shaft.jpg" alt="Miners working a shaft, with a ladder and water pump" fill sizes="30vw" style={{ objectFit: "cover" }} />
+              <span className="cap">Working the shaft</span>
             </Reveal>
-            <Reveal index={2}>
-              <Image src="/assets/gold-trade.jpg" alt="The local gold trade" fill sizes="40vw" style={{ objectFit: "cover" }} />
-              <span className="cap">The local gold trade</span>
+            <Reveal index={2} className="mosaic2-note">
+              <p>
+                Every lot starts in the ground and ends in a <em>written report.</em>
+              </p>
+              <span className="cap">Base Aurum</span>
             </Reveal>
           </div>
         </div>
       </section>
 
       {/* WATCH */}
-      <section className="s2">
+      <section className="s2" id="film">
         <div className="wrap">
           <div className="s2-head">
             <div className="v2-head">
@@ -223,8 +220,7 @@ export default function ProcessPage() {
               </a>
             </p>
           </div>
-          <div className="films2">
-            <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="Inside a working gold leaching site." />
+          <div className="films2 one">
             <VideoFacade id="OStsnxKRjTg" title="One of our leaching sites" desc="A closer look at a Base Aurum site." />
           </div>
         </div>

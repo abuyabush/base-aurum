@@ -28,8 +28,8 @@ export const JOURNEYS: Journey[] = [
     title: "Verified gold supply from East Africa.",
     summary:
       "For refiners, jewellers, traders and institutions that need gold they can trace and check before they pay.",
-    img: "/assets/gold-trade.jpg",
-    alt: "Gold being weighed at a trading point in the Migori gold belt",
+    img: "/media/field-nuggets.jpg",
+    alt: "Gold nuggets held in an open hand",
     offers: [
       {
         title: "Sourcing information",
@@ -60,8 +60,8 @@ export const JOURNEYS: Journey[] = [
     ],
     cta: "Start a buyer enquiry",
     links: [
-      { href: "/process", label: "How verification works" },
-      { href: "/about", label: "Our sourcing network" },
+      { href: "/process#how-we-work", label: "How verification works" },
+      { href: "/about#sites", label: "Our sites and network" },
     ],
   },
   {
@@ -72,8 +72,8 @@ export const JOURNEYS: Journey[] = [
     title: "A fair, transparent buyer for your gold and ore.",
     summary:
       "For licensed and artisanal miners, cooperatives and mineral suppliers who want to sell or process through a documented channel.",
-    img: "/assets/miners-reef.jpg",
-    alt: "Miners working a gold-bearing reef",
+    img: "/media/field-crew.jpg",
+    alt: "A site crew feeding ore through a crusher onto a washing channel",
     offers: [
       {
         title: "Gold supply enquiries",
@@ -115,8 +115,8 @@ export const JOURNEYS: Journey[] = [
     title: "Build long-term value in African gold.",
     summary:
       "For investors, finance partners, technical providers and strategic partners who want to work with us.",
-    img: "/assets/open-pit.jpg",
-    alt: "An open-pit gold working in western Kenya",
+    img: "/media/field-nugget-hand.jpg",
+    alt: "A large gold nugget held up to the light",
     offers: [
       {
         title: "Corporate profile",
@@ -158,8 +158,8 @@ export const JOURNEYS: Journey[] = [
     title: "Commodity information and quotations.",
     summary:
       "For trading clients who need product details, specifications, availability and a price before they commit.",
-    img: "/assets/ore-handling.jpg",
-    alt: "Bagged ore being moved for processing",
+    img: "/media/field-flakes.jpg",
+    alt: "Fine gold recovered on a dark mat",
     offers: [
       {
         title: "Commodity information",
@@ -188,6 +188,6 @@ export const JOURNEYS: Journey[] = [
       "Your company details",
     ],
     cta: "Request a quotation",
-    links: [{ href: "/process", label: "How a transaction works" }],
+    links: [{ href: "/process#how-we-work", label: "How a transaction works" }],
   },
 ];

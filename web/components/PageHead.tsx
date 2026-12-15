@@ -17,7 +17,7 @@ export default function PageHead({
   imageAlt = "",
   caption,
 }: {
-  crumb: string;
+  crumb: ReactNode;
   index: string;
   title: ReactNode;
   lead: string;

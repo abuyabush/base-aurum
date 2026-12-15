@@ -53,8 +53,8 @@ export default function OpportunityPage() {
           </>
         }
         lead="Base Aurum aims to close a structural value gap in African gold, starting in Kenya's Migori belt: ready supply, a reopened regulatory window and little formal processing."
-        image="/assets/open-pit.jpg"
-        imageAlt="An open-pit gold working in Migori County, Kenya"
+        image="/media/field-vein.jpg"
+        imageAlt="Native gold in rock, where the value starts"
         caption={
           <>
             The metal is crowded.
