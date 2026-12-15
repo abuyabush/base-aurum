@@ -643,3 +643,12 @@ html.cv-lock,html.cv-lock body{overflow:hidden;}
   .facts2 b{font-size:clamp(2.3rem,11vw,3rem);}
   .c2-info dd{font-size:1.45rem;}
 }
+/* home field card: frame the excavator, which sits in the top 40% of the
+   portrait clip, instead of the ground in the middle */
+.h3-card{aspect-ratio:16/9;max-height:82svh;width:100%;}
+.h3-card .clip video{object-position:50% 9%;}
+@media (max-width:900px){
+  .h3-card{aspect-ratio:4/5;max-height:none;}
+  /* zoom in and shift right so the excavator sits in the middle */
+  .h3-card .clip video{position:absolute;top:0;left:-60%;width:160%;height:auto;max-width:none;object-fit:fill;}
+}
