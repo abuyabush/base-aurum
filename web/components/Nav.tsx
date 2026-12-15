@@ -1,59 +1,64 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import BrandMark from "./BrandMark";
 import { NAV_LINKS } from "@/lib/site";
 
 export default function Nav() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > (isHome ? 30 : 10));
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
 
   return (
-    <header
-      className={`nav ${isHome ? "home-nav" : ""} ${scrolled || !isHome ? "scrolled" : ""}`}
-    >
-      <div className="container nav-inner">
-        <Link className="brand" href="/" aria-label="Base Aurum home">
-          <BrandMark />
+    <header className={`n2${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <div className="n2-inner">
+        <Link className="n2-brand" href="/" aria-label="Base Aurum home">
+          <img src="/brand/ba-monogram-dark.svg" alt="" width={30} height={30} />
+          <span>
+            Base Aurum
+            <small>African gold company</small>
+          </span>
         </Link>
-        <nav className={`nav-links ${open ? "open" : ""}`}>
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-            >
+        <nav className="n2-links" aria-label="Main">
+          {NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
+            <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>
               {link.label}
             </Link>
           ))}
-          <Link href="/contact" className="btn btn-gold nav-cta-desk">
-            Get in touch
-          </Link>
         </nav>
-        <button
-          className="nav-toggle"
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          </svg>
+        <Link href="/contact" className="pill pill-dark n2-cta">
+          Get in touch
+        </Link>
+        <button className="n2-toggle" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <span />
+          <span />
         </button>
+      </div>
+      <div className="n2-sheet" hidden={!open}>
+        {NAV_LINKS.map((link, i) => (
+          <Link key={link.href} href={link.href} style={{ transitionDelay: `${i * 40}ms` }}>
+            <i>0{i + 1}</i>
+            {link.label}
+          </Link>
+        ))}
+        <Link href="/contact" className="pill pill-dark">
+          Get in touch ↗
+        </Link>
       </div>
     </header>
   );
