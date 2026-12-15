@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Process",
   alternates: { canonical: "/process" },
   description:
-    "How Base Aurum turns ore into certified gold: carbon-in-leach processing at 85–92% recovery, a certified assay laboratory, and a verified pit-to-buyer trade chain.",
+    "How Base Aurum turns ore into tested, traceable gold: carbon-in-leach processing in place of mercury, assay testing and a verified pit-to-buyer trade chain.",
 };
 
 const FLOW = [
@@ -22,7 +22,7 @@ const FLOW = [
   { no: 4, title: "Carbon adsorption", body: "Granular activated carbon adsorbs the dissolved gold directly from the leach solution." },
   { no: 5, title: "Electrowinning", body: "Gold is stripped from the loaded carbon and recovered onto cathodes (Zadra / AARL elution)." },
   { no: 6, title: "Smelting", body: "The recovered gold is induction-smelted into doré bars, ready for assay, sale or onward refining." },
-  { no: 7, title: "Detox & recycling", body: "NEMA-compliant cyanide detoxification (INCO SO₂/air) and water recycling close the loop — a zero-discharge operation.", tag: "NEMA-compliant" },
+  { no: 7, title: "Detox & recycling", body: "Cyanide detoxification (INCO SO₂/air) and water recycling close the loop, so process water is treated rather than released.", tag: "Detox & reuse" },
 ];
 
 // The trading workflow, in the order a transaction moves through it.
@@ -32,7 +32,7 @@ const CHAIN = [
   { title: "Assessment & assay", body: "The gold or ore is weighed and assayed for purity." },
   { title: "Provenance & documents", body: "Source, chain of custody and export papers are checked." },
   { title: "Commercial agreement", body: "Price, terms, payment and delivery agreed in writing." },
-  { title: "Settlement & delivery", body: "Funds release against verified delivery. No advance fees." },
+  { title: "Settlement & delivery", body: "Funds release against verified delivery. No advance fees; escrow where agreed." },
 ];
 
 const GALLERY = [
@@ -50,7 +50,7 @@ export default function ProcessPage() {
         crumb="Process"
         eyebrow="How it works"
         title="From mineral resource to verified value."
-        lead="We use a modern carbon-in-leach (CIL) process — the globally accepted alternative to mercury — recovering 85–92% of contained gold under NEMA-compliant conditions, with a certified assay lab at the centre of it all."
+        lead="We use a modern carbon-in-leach (CIL) process — the globally accepted alternative to mercury — which typically recovers far more of the gold, with assay testing at the centre of it all."
       />
 
       {/* PROCESS FLOW */}
@@ -91,16 +91,16 @@ export default function ProcessPage() {
           </Reveal>
           <div className="compare">
             <Reveal className="box good">
-              <div className="pct">85–92%</div>
+              <div className="pct">Higher</div>
               <h4>Carbon-in-leach (our method)</h4>
               <p>
-                High recovery under controlled, NEMA-compliant conditions, with
+                Typically higher recovery under controlled conditions, with
                 cyanide detoxified and water recycled before anything leaves the
                 site.
               </p>
             </Reveal>
             <Reveal index={1} className="box bad">
-              <div className="pct">40–60%</div>
+              <div className="pct">Lower</div>
               <h4>Mercury amalgamation</h4>
               <p>
                 Low recovery and serious, well-documented contamination risk to
@@ -115,17 +115,17 @@ export default function ProcessPage() {
       <section className="sec">
         <div className="container split">
           <Reveal className="prose">
-            <span className="eyebrow">Certified testing</span>
-            <h3>An assay laboratory the market can trust.</h3>
+            <span className="eyebrow">Testing</span>
+            <h3>Testing the market can rely on.</h3>
             <p>
-              No certified lab currently operates within Nyatike Constituency. Ours
-              issues <strong>formal, stamped certificates</strong> — the trust
-              infrastructure the corridor has always lacked.
+              Formal testing has long been hard to find in Nyatike Constituency. We
+              test on site and give <strong>written results</strong> — the trust
+              infrastructure the corridor has lacked.
             </p>
             <p>
               We offer fire assay, atomic-absorption spectroscopy (AAS) and density
-              testing, with turnaround from one to 48 hours depending on method.
-              Certified results let miners prove what their gold is really worth —
+              testing, with turnaround depending on method.
+              Clear results let miners prove what their gold is really worth —
               and let buyers act with confidence.
             </p>
             <ul className="spec-list">
@@ -136,7 +136,7 @@ export default function ProcessPage() {
                 <strong>AAS &amp; density testing</strong> — fast, precise verification.
               </li>
               <li>
-                <strong>KEBS-certified reporting</strong> — stamped certificates buyers accept.
+                <strong>Written reports</strong> — results recorded with each lot.
               </li>
             </ul>
           </Reveal>
@@ -154,9 +154,9 @@ export default function ProcessPage() {
             <span className="eyebrow">The trade chain</span>
             <h2>How a transaction works</h2>
             <p>
-              Beyond processing, every deal we broker moves through five connected
-              checkpoints — so the advance-fee scam simply cannot happen, and each
-              transaction leaves an audit-ready record.
+              Beyond processing, every deal we broker moves through six connected
+              checkpoints, designed to shut out advance-fee scams and leave a clear
+              record of each transaction.
             </p>
           </Reveal>
           <div className="chain">

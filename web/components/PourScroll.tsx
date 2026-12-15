@@ -52,7 +52,7 @@ const CHAPTERS = [
   {
     n: "03",
     mega: ["Poured,", "not promised."],
-    body: "The bar is quenched, cleaned and weighed, then fire-assayed in our lab before any buyer sees a price.",
+    body: "The bar is quenched, cleaned and weighed, then assayed before any buyer sees a price.",
   },
 ];
 const CHAPTER_AT = [0, 0.27, 0.55];
@@ -242,12 +242,12 @@ export default function PourScroll() {
             <span className="ps-n">04</span>
             <h3>The Base Aurum doré bar</h3>
             <p>
-              Recovered with carbon-in-leach, smelted in a single pour, fire-assayed and sold
+              Recovered with carbon-in-leach, smelted in a single pour, assayed and sold
               with a full chain-of-custody record.
             </p>
             <ul className="ps-tags">
-              <li>Fire-assayed</li>
-              <li>Escrow-settled</li>
+              <li>Assayed</li>
+              <li>Verified delivery</li>
               <li>Full provenance</li>
             </ul>
             <div className="ps-row">

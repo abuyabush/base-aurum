@@ -25,17 +25,17 @@ const STEPS: Step[] = [
   {
     n: "03",
     title: "Leach",
-    body: "Carbon-in-leach recovers 85–92% of the gold, against 40–60% for mercury, with cyanide detoxified and water recycled under NEMA rules.",
+    body: "Carbon-in-leach replaces mercury and typically recovers more of the gold, with cyanide detoxified and water recycled.",
   },
   {
     n: "04",
     title: "Carbon & smelt",
-    body: "Gold loaded on carbon is stripped, electrowon and smelted into doré, then fire-assayed in our lab.",
+    body: "Gold loaded on carbon is stripped, electrowon and smelted into doré, then assayed for purity.",
   },
   {
     n: "05",
-    title: "Certified bar",
-    body: "A stamped, assayed bar with a full provenance record, settled through escrow so funds move only on verified delivery.",
+    title: "Assayed bar",
+    body: "An assayed bar with a provenance record, settled on agreed terms so funds move against verified delivery.",
   },
 ];
 
@@ -87,7 +87,7 @@ const PRINCIPLES = [
 
 const STANDARDS = [
   { title: "Verification", body: "Counterparties are identified and checked before any transaction proceeds." },
-  { title: "Assaying", body: "Gold is fire-assayed and the result is recorded on an assay certificate." },
+  { title: "Assaying", body: "Gold is assayed for purity and the result is recorded with the lot." },
   { title: "Documentation", body: "Each lot carries its records: source, weights, assay results and permits." },
   { title: "Traceability", body: "A chain-of-custody record follows the gold from site to buyer." },
   { title: "Compliance", body: "We operate within Kenyan mining and environmental rules, and those of each country we work in." },

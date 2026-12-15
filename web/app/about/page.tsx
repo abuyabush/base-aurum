@@ -24,12 +24,12 @@ const NETWORK = [
 ];
 
 const COMMITMENTS = [
-  { title: "Full NEMA EIA", body: "Environmental approval before a single tonne is processed." },
-  { title: "Cyanide detoxification", body: "INCO process; tailings held to safe, monitored levels." },
-  { title: "Zero-discharge policy", body: "No untreated chemical waste released to the environment." },
-  { title: "Community water monitoring", body: "Quarterly testing of local water sources, results shared." },
-  { title: "70%+ local employment", body: "Osiri and Nyatike residents given hiring priority." },
-  { title: "Community development fund", body: "A share of annual net profit allocated to local projects." },
+  { title: "Environmental compliance", body: "Working within NEMA requirements for every site we run." },
+  { title: "Cyanide detoxification", body: "INCO process, with tailings monitored." },
+  { title: "Water recycling", body: "Process water is recycled and treated rather than released." },
+  { title: "Water monitoring", body: "We aim to test local water sources regularly and share the results." },
+  { title: "Local hiring first", body: "Osiri and Nyatike residents are given hiring priority." },
+  { title: "Community investment", body: "We intend to support local projects as our sites grow." },
 ];
 
 const CheckIcon = () => (
@@ -74,7 +74,7 @@ export default function AboutPage() {
             <p>
               Most of that gold is still recovered with rudimentary crushing and
               mercury, then sold raw to middlemen far below its real value. We
-              professionalise that chain: proper processing, certified testing,
+              professionalise that chain: proper processing, reliable testing,
               transparent rates and traceable provenance — so legitimate gold reaches
               premium markets, and the miners who produce it gain fair access to them.
             </p>
@@ -95,8 +95,8 @@ export default function AboutPage() {
         stats={[
           { n: "~258,000", l: "Artisanal & small-scale miners in Migori County" },
           { n: "~40%", l: "Of Migori livelihoods linked to mining" },
-          { n: "500+", l: "Miners selling gold daily near our Osiri site" },
-          { n: "85–92%", l: "Gold recovery with carbon-in-leach processing" },
+          { n: "2", l: "Completed sites in Migori County" },
+          { n: "3", l: "Projects in development" },
         ]}
       />
 
@@ -146,18 +146,17 @@ export default function AboutPage() {
           </Reveal>
           <Reveal index={1} className="prose">
             <span className="eyebrow">What makes us different</span>
-            <h3>We turn informal supply into certified, traceable gold.</h3>
+            <h3>We turn informal supply into tested, traceable gold.</h3>
             <p>
-              Within roughly 45 kilometres of our sites there is{" "}
-              <strong>no certified processing or testing infrastructure</strong>.
-              Miners have nowhere to prove what their gold is worth — so they sell
+              Around our sites there is{" "}
+              <strong>little formal processing or testing infrastructure</strong>.
+              Miners have few ways to prove what their gold is worth — so they sell
               low, and buyers stay wary.
             </p>
             <p>
               Base Aurum changes the economics at both ends: modern carbon-in-leach
-              recovery of 85–92% (versus 40–60% for mercury), a certified assay lab
-              issuing stamped certificates, and escrow-coordinated deals where money
-              only moves on verified delivery. Kenya&apos;s 2024 reopening of mining
+              processing in place of mercury, assay testing on site, and deals
+              structured so money moves against verified delivery. Kenya&apos;s 2024 reopening of mining
               licences opened a narrow first-mover window — and we are building
               inside it.
             </p>
@@ -192,16 +191,16 @@ export default function AboutPage() {
               <p>
                 Our flagship leaching and ore-testing site, at the heart of the Migori
                 Greenstone Belt and surrounded by an active artisanal mining community
-                with no certified competitor nearby.
+                with little formal processing nearby.
               </p>
               <ul className="facts">
                 <li>
                   <span className="k">Capability</span>
-                  <span>Carbon-in-leach plant plus a certified assay laboratory.</span>
+                  <span>Carbon-in-leach plant with on-site ore testing.</span>
                 </li>
                 <li>
                   <span className="k">Catchment</span>
-                  <span>500+ active miners selling gold daily; no certified processing within 45km.</span>
+                  <span>Artisanal miners across the Nyatike area.</span>
                 </li>
                 <li>
                   <span className="k">Status</span>
@@ -222,7 +221,7 @@ export default function AboutPage() {
               </h3>
               <p>
                 A completed leaching operation processing gold-bearing ore from the
-                surrounding belt to modern recovery and environmental standards.
+                surrounding belt with modern recovery methods.
               </p>
               <ul className="facts">
                 <li>
@@ -358,7 +357,7 @@ export default function AboutPage() {
             <span className="eyebrow">Environment &amp; community</span>
             <h2>Cleaner chemistry, shared value</h2>
             <p>
-              Replacing mercury with managed, compliant processing — and making sure
+              Replacing mercury with managed processing — and making sure
               the communities that host us benefit.
             </p>
           </Reveal>
