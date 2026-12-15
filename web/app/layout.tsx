@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 import "./v2.css";
 import Nav from "@/components/Nav";
@@ -13,11 +13,12 @@ import {
   YOUTUBE_CHANNEL_URL,
 } from "@/lib/site";
 
-// Brand type: Cormorant Garamond for headings, Manrope for everything else.
-const serif = Cormorant_Garamond({
+// Brand type: Bodoni Moda (a high-contrast Didone, with a large optical size
+// for hairline serifs at display sizes) for headings, Manrope for the rest.
+const serif = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
   variable: "--font-display",
   display: "swap",
 });

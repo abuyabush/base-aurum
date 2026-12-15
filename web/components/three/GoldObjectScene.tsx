@@ -6,7 +6,7 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 
 export type GoldKind = "bar" | "ore";
 
@@ -22,59 +22,105 @@ if (typeof window !== "undefined") {
   );
 }
 
-function stampTexture() {
-  const c = document.createElement("canvas");
-  c.width = 1024;
-  c.height = 448;
-  const g = c.getContext("2d")!;
-  g.fillStyle = "#000";
-  g.fillRect(0, 0, c.width, c.height);
-  g.strokeStyle = "#fff";
-  g.fillStyle = "#fff";
-  g.lineWidth = 10;
-  g.strokeRect(34, 34, c.width - 68, c.height - 68);
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.font = "600 112px Georgia, 'Times New Roman', serif";
-  g.fillText("BASE AURUM", c.width / 2, 178);
-  g.font = "500 54px 'Helvetica Neue', Arial, sans-serif";
-  g.fillText("FINE GOLD  ·  Au", c.width / 2, 286);
-  const t = new THREE.CanvasTexture(c);
-  t.anisotropy = 8;
-  return t;
+/* ---------------- cast bar ---------------- */
+
+// A poured ingot: a tapered block (wider at the base, like a casting
+// mould) with a narrow chamfer around the top face.
+function castBarGeometry() {
+  const rings: [number, number, number][] = [
+    // [width, depth, y]
+    [2.72, 1.26, -0.3],
+    [2.3, 0.88, 0.268],
+    [2.22, 0.8, 0.3],
+  ];
+  const corners = (w: number, d: number, y: number) => [
+    new THREE.Vector3(-w / 2, y, -d / 2),
+    new THREE.Vector3(w / 2, y, -d / 2),
+    new THREE.Vector3(w / 2, y, d / 2),
+    new THREE.Vector3(-w / 2, y, d / 2),
+  ];
+  const r = rings.map(([w, d, y]) => corners(w, d, y));
+  const pos: number[] = [];
+  const quad = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3) => {
+    pos.push(...a.toArray(), ...b.toArray(), ...c.toArray(), ...a.toArray(), ...c.toArray(), ...d.toArray());
+  };
+  for (let k = 0; k < r.length - 1; k++) {
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4;
+      quad(r[k][i], r[k + 1][i], r[k + 1][j], r[k][j]);
+    }
+  }
+  const top = r[r.length - 1];
+  quad(top[0], top[3], top[2], top[1]);
+  const bot = r[0];
+  quad(bot[0], bot[1], bot[2], bot[3]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
 }
+
+// The stamp is pressed into the metal: a bump map for relief and a colour
+// map that darkens the recesses slightly, as polishing does on real bars.
+function stampMaps() {
+  const draw = (bg: string, fg: string) => {
+    const c = document.createElement("canvas");
+    c.width = 1400;
+    c.height = 500;
+    const g = c.getContext("2d")!;
+    g.fillStyle = bg;
+    g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = fg;
+    g.fillStyle = fg;
+    g.lineWidth = 7;
+    g.strokeRect(40, 40, c.width - 80, c.height - 80);
+    g.lineWidth = 2;
+    g.strokeRect(58, 58, c.width - 116, c.height - 116);
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.font = "500 132px 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif";
+    g.fillText("BASE AURUM", c.width / 2, 200);
+    g.font = "600 46px 'Helvetica Neue', Arial, sans-serif";
+    g.fillText("FINE GOLD   999.9   NAIROBI", c.width / 2, 318);
+    g.font = "500 34px 'Helvetica Neue', Arial, sans-serif";
+    g.fillText("1 KG", c.width / 2, 388);
+    const t = new THREE.CanvasTexture(c);
+    t.anisotropy = 8;
+    return t;
+  };
+  const bump = draw("#ffffff", "#000000");
+  const color = draw("#ffffff", "#c9a16a");
+  color.colorSpace = THREE.SRGBColorSpace;
+  return { bump, color };
+}
+
+const GOLD = { color: "#ffd98c", metalness: 1, roughness: 0.13, envMapIntensity: 1 };
 
 function Bar() {
   const group = useRef<THREE.Group>(null);
-  const stamp = useMemo(stampTexture, []);
+  const geo = useMemo(castBarGeometry, []);
+  const maps = useMemo(stampMaps, []);
   useFrame((state, dt) => {
     const g = group.current!;
     const t = state.clock.elapsedTime;
-    const ty = -0.35 + Math.sin(t * 0.35) * 0.16 + pointer.x * 0.3;
-    const tx = 0.5 + pointer.y * 0.16;
-    g.rotation.y += (ty - g.rotation.y) * Math.min(1, dt * 2.5);
-    g.rotation.x += (tx - g.rotation.x) * Math.min(1, dt * 2.5);
-    g.rotation.z = -0.5;
-    g.position.y = Math.sin(t * 0.9) * 0.05;
+    const ty = -0.28 + Math.sin(t * 0.3) * 0.12 + pointer.x * 0.22;
+    const tx = 0.92 + pointer.y * 0.1;
+    const k = Math.min(1, dt * 2.2);
+    g.rotation.y += (ty - g.rotation.y) * k;
+    g.rotation.x += (tx - g.rotation.x) * k;
+    g.position.y = Math.sin(t * 0.8) * 0.04;
   });
   return (
-    <group ref={group} scale={1.35}>
-      <RoundedBox args={[2.6, 0.62, 1.2]} radius={0.09} smoothness={5}>
-        <meshStandardMaterial color="#f0b84a" metalness={1} roughness={0.2} envMapIntensity={1.7} />
-      </RoundedBox>
-      <mesh position={[0, 0.311, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[2.2, 0.96]} />
-        <meshStandardMaterial
-          color="#7a5414"
-          metalness={1}
-          roughness={0.45}
-          alphaMap={stamp}
-          transparent
-          depthWrite={false}
-          polygonOffset
-          polygonOffsetFactor={-2}
-        />
-      </mesh>
+    <group rotation={[0, 0, -0.52]}>
+      <group ref={group} scale={1.05}>
+        <mesh geometry={geo}>
+          <meshPhysicalMaterial {...GOLD} />
+        </mesh>
+        <mesh position={[0, 0.3015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[2.1, 0.75]} />
+          <meshPhysicalMaterial {...GOLD} map={maps.color} bumpMap={maps.bump} bumpScale={2.2} roughness={0.22} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -140,19 +186,28 @@ export default function GoldObjectScene({ kind, active }: { kind: GoldKind; acti
     <Canvas
       dpr={[1, 1.75]}
       frameloop={active ? "always" : "never"}
-      camera={{ position: [0, 0, 6], fov: 34 }}
-      gl={{ antialias: true, alpha: true }}
+      camera={{ position: [0, 0, 7], fov: 32 }}
+      gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping }}
       aria-hidden="true"
     >
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[3, 5, 4]} intensity={1.8} color="#fff3dc" />
-      <directionalLight position={[-4, -2, 2]} intensity={0.5} color="#c9b48a" />
-      <Environment resolution={256} frames={1}>
-        <color attach="background" args={["#cdbb93"]} />
-        <Lightformer form="rect" intensity={3.2} color="#fff6e4" position={[0, 4, 3]} scale={[8, 2, 1]} />
-        <Lightformer form="rect" intensity={1.6} color="#f3c46c" position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
-        <Lightformer form="rect" intensity={0.8} color="#2a2620" position={[5, 0, -2]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
-        <Lightformer form="circle" intensity={2.4} color="#ffffff" position={[2, 3, -4]} scale={2} />
+      <ambientLight intensity={0.1} />
+      {/* A dark studio. The face turned toward us mostly mirrors what is
+          overhead, so the ceiling is a warm medium glow with one thin bright
+          strip: a rich gold body with a single crisp highlight, and deep
+          bronze on the sides. */}
+      <Environment resolution={512} frames={1}>
+        <color attach="background" args={["#1a1208"]} />
+        {/* overhead: a big soft box plus close bands, so reflections shift
+            across the flat top face the way they do on polished metal */}
+        <Lightformer form="rect" intensity={0.5} color="#efe4d1" position={[0, 7, 0]} rotation-x={Math.PI / 2} scale={[16, 16, 1]} />
+        <Lightformer form="rect" intensity={3.2} color="#fff6e6" position={[0, 3, 1.6]} rotation-x={Math.PI / 2} scale={[14, 0.9, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#fbefdc" position={[0, 3, -0.6]} rotation-x={Math.PI / 2} scale={[14, 0.5, 1]} />
+        <Lightformer form="rect" intensity={6} color="#ffffff" position={[-2.4, 3, 0.4]} rotation-x={Math.PI / 2} scale={[0.25, 14, 1]} />
+        {/* front, key, fill and a warm floor bounce for the walls */}
+        <Lightformer form="rect" intensity={0.5} color="#d8c7ab" position={[0, 0, 8]} scale={[14, 8, 1]} />
+        <Lightformer form="rect" intensity={3} color="#fff6ea" position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[0.5, 8, 1]} />
+        <Lightformer form="rect" intensity={1.1} color="#efe3cf" position={[6, 0, 1]} rotation-y={-Math.PI / 2} scale={[4, 6, 1]} />
+        <Lightformer form="rect" intensity={1.4} color="#e8c48a" position={[0, -3, 3]} rotation-x={-Math.PI / 2.6} scale={[14, 3, 1]} />
       </Environment>
       {kind === "bar" ? <Bar /> : <Ore />}
     </Canvas>
