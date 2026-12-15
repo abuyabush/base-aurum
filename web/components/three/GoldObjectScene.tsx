@@ -7,6 +7,7 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 export type GoldKind = "bar" | "ore";
 
@@ -125,60 +126,151 @@ function Bar() {
   );
 }
 
-const hash3 = (x: number, y: number, z: number) => {
-  const h = Math.sin(Math.round(x * 997) * 12.9898 + Math.round(y * 997) * 78.233 + Math.round(z * 997) * 37.719) * 43758.5453;
+/* ---------------- ore specimen ---------------- */
+
+// Gold-bearing quartz, as it comes out of the Migori reefs: milky quartz
+// broken along flat fracture faces, stained with iron oxide, with raised
+// veins and nuggets of native gold.
+
+function rng(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const lattice = (x: number, y: number, z: number) => {
+  const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
   return h - Math.floor(h);
 };
 
-function oreGeometry() {
-  const g = new THREE.IcosahedronGeometry(1, 4);
-  const pos = g.attributes.position as THREE.BufferAttribute;
-  const v = new THREE.Vector3();
-  for (let i = 0; i < pos.count; i++) {
-    v.fromBufferAttribute(pos, i);
-    const n = hash3(v.x * 3, v.y * 3, v.z * 3);
-    const d =
-      1 +
-      (n - 0.5) * 0.12 +
-      0.16 * Math.sin(v.x * 3.1 + 1.3) * Math.cos(v.z * 2.7) +
-      0.1 * Math.sin(v.y * 5.3 + v.x * 2.1);
-    v.set(v.x * 1.15, v.y * 0.86, v.z);
-    v.multiplyScalar(d);
-    pos.setXYZ(i, v.x, v.y, v.z);
+function noise3(x: number, y: number, z: number) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const xf = x - xi, yf = y - yi, zf = z - zi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+  const l = (a: number, b: number, t: number) => a + (b - a) * t;
+  const c = (i: number, j: number, k: number) => lattice(xi + i, yi + j, zi + k);
+  return l(
+    l(l(c(0, 0, 0), c(1, 0, 0), u), l(c(0, 1, 0), c(1, 1, 0), u), v),
+    l(l(c(0, 0, 1), c(1, 0, 1), u), l(c(0, 1, 1), c(1, 1, 1), u), v),
+    w
+  );
+}
+
+function fbm(x: number, y: number, z: number, oct = 4) {
+  let a = 0.5, f = 1, sum = 0, norm = 0;
+  for (let o = 0; o < oct; o++) {
+    sum += a * noise3(x * f, y * f, z * f);
+    norm += a;
+    a *= 0.5;
+    f *= 2.03;
   }
-  g.computeVertexNormals();
-  // Dark rock with veins of gold.
+  return sum / norm;
+}
+
+const smooth = (e0: number, e1: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+};
+
+function oreGeometry() {
+  let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, 70);
+  g.deleteAttribute("normal");
+  g.deleteAttribute("uv");
+  g = mergeVertices(g);
+  const pos = g.attributes.position as THREE.BufferAttribute;
+
+  // Fracture planes: flat broken faces are what make a rock read as rock.
+  const rand = rng(7);
+  const planes = Array.from({ length: 9 }, () => {
+    const n = new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1).normalize();
+    return { n, o: 0.62 + rand() * 0.22 };
+  });
+
   const colors = new Float32Array(pos.count * 3);
-  const rock = new THREE.Color();
-  const gold = new THREE.Color("#d8a640");
+  const goldness = new Float32Array(pos.count);
+  const v = new THREE.Vector3();
+  const quartz = new THREE.Color();
+  const rust = new THREE.Color("#8d5a2b");
+  const gold = new THREE.Color("#ffcf73");
+  const c = new THREE.Color();
+
   for (let i = 0; i < pos.count; i++) {
     v.fromBufferAttribute(pos, i);
-    const vein = Math.abs(Math.sin(v.x * 4.2 + v.y * 6.1 + Math.sin(v.z * 3.3) * 1.6));
-    const fleck = hash3(v.x * 7, v.y * 7, v.z * 7) > 0.93;
-    if (vein < 0.12 || fleck) gold.toArray(colors, i * 3);
-    else {
-      rock.setHSL(0.08, 0.1, 0.13 + hash3(v.z, v.x, v.y) * 0.07);
-      rock.toArray(colors, i * 3);
+    const d = v.clone();
+    // overall lumpy, slightly flattened shape
+    v.multiplyScalar(0.86 + 0.32 * fbm(d.x * 1.3 + 5, d.y * 1.3, d.z * 1.3, 3));
+    v.set(v.x * 1.18, v.y * 0.84, v.z * 0.98);
+    for (const p of planes) {
+      const k = v.dot(p.n) - p.o;
+      if (k > 0) v.addScaledVector(p.n, -k * 0.94);
     }
+
+    // gold: thin veins along a warped noise isoline, plus a few nuggets
+    const wx = d.x * 2.1 + fbm(d.y * 3, d.z * 3, d.x * 3) * 1.4;
+    const vein = 1 - smooth(0.018, 0.06, Math.abs(fbm(wx, d.y * 2.1, d.z * 2.1, 3) - 0.5));
+    const nug = smooth(0.74, 0.8, fbm(d.x * 4 + 11, d.y * 4, d.z * 4, 2));
+    const au = Math.min(1, vein * smooth(0.35, 0.6, fbm(d.x * 1.5 + 3, d.y * 1.5, d.z * 1.5, 2)) + nug);
+
+    // surface grain, with gold standing slightly proud of the quartz
+    const grain = fbm(d.x * 9, d.y * 9, d.z * 9, 4);
+    v.multiplyScalar(1 + (grain - 0.5) * 0.05 + au * 0.018);
+    pos.setXYZ(i, v.x, v.y, v.z);
+
+    // milky quartz with grey translucency and iron-oxide staining
+    const milk = fbm(d.x * 3 + 20, d.y * 3, d.z * 3, 4);
+    quartz.setRGB(0.42 + milk * 0.36, 0.41 + milk * 0.35, 0.4 + milk * 0.33);
+    const stain = smooth(0.44, 0.66, fbm(d.x * 2.4 + 40, d.y * 2.4, d.z * 2.4, 4));
+    c.copy(quartz).lerp(rust, stain * 0.9);
+    // a little darkness right beside the gold, where sulphides sit
+    c.multiplyScalar(1 - 0.35 * smooth(0, 1, vein) * (1 - au));
+    c.lerp(gold, au);
+    c.toArray(colors, i * 3);
+    goldness[i] = au;
   }
   g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  return g.toNonIndexed();
+  g.setAttribute("aGold", new THREE.BufferAttribute(goldness, 1));
+  g.computeVertexNormals();
+  return g;
+}
+
+// One material, two behaviours: quartz is a slightly glossy stone, the gold
+// is polished metal. A per-vertex "aGold" value blends between them.
+function oreMaterial() {
+  const m = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    metalness: 0,
+    roughness: 0.48,
+    clearcoat: 0.3,
+    clearcoatRoughness: 0.35,
+    envMapIntensity: 1,
+  });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float aGold;\nvarying float vGold;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGold = aGold;");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vGold;")
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.2, vGold);")
+      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 1.0, vGold);");
+  };
+  return m;
 }
 
 function Ore() {
   const mesh = useRef<THREE.Mesh>(null);
   const geo = useMemo(oreGeometry, []);
+  const mat = useMemo(oreMaterial, []);
   useFrame((state, dt) => {
     const m = mesh.current!;
-    m.rotation.y += dt * 0.25;
-    m.rotation.x += ((0.3 + pointer.y * 0.25) - m.rotation.x) * Math.min(1, dt * 2);
-    m.position.y = Math.sin(state.clock.elapsedTime * 0.8) * 0.06;
+    m.rotation.y += dt * 0.22;
+    m.rotation.x += ((0.25 + pointer.y * 0.25) - m.rotation.x) * Math.min(1, dt * 2);
+    m.position.y = Math.sin(state.clock.elapsedTime * 0.8) * 0.05;
   });
-  return (
-    <mesh ref={mesh} geometry={geo} scale={1.25}>
-      <meshStandardMaterial vertexColors flatShading metalness={0.75} roughness={0.38} envMapIntensity={1.3} />
-    </mesh>
-  );
+  return <mesh ref={mesh} geometry={geo} material={mat} scale={1.45} />;
 }
 
 export default function GoldObjectScene({ kind, active }: { kind: GoldKind; active: boolean }) {
@@ -191,6 +283,13 @@ export default function GoldObjectScene({ kind, active }: { kind: GoldKind; acti
       aria-hidden="true"
     >
       <ambientLight intensity={0.1} />
+      {kind === "ore" && (
+        <>
+          <hemisphereLight args={["#fff7ea", "#3a2e22", 0.55]} />
+          <directionalLight position={[3, 4, 4]} intensity={2.1} color="#fff2dc" />
+          <directionalLight position={[-4, 1, -2]} intensity={0.5} color="#d9c6a6" />
+        </>
+      )}
       {/* A dark studio. The face turned toward us mostly mirrors what is
           overhead, so the ceiling is a warm medium glow with one thin bright
           strip: a rich gold body with a single crisp highlight, and deep
