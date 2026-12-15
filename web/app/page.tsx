@@ -98,32 +98,36 @@ const STANDARDS = [
 // The four enquiry routes from the brand brief (section 17).
 const AUDIENCES = [
   {
-    title: "Gold buyers",
-    body: "Refiners, jewellers and traders looking for verified, documented gold supply.",
+    title: "International gold buyers",
+    body: "Sourcing information, verification procedures and direct commercial enquiries.",
     type: "buyer",
+    id: "buyers",
     img: "/assets/gold-trade.jpg",
     alt: "Gold being weighed at a local trading point",
   },
   {
-    title: "Mineral producers",
-    body: "Licensed and artisanal miners and cooperatives who want a fair, transparent buyer.",
+    title: "Miners & suppliers",
+    body: "A dedicated route for gold supply and mineral sourcing enquiries.",
     type: "supplier",
+    id: "suppliers",
     img: "/assets/miners-reef.jpg",
     alt: "Miners working a gold-bearing reef",
   },
   {
-    title: "Processing clients",
-    body: "Ore owners who need crushing, leaching and testing without mercury.",
-    type: "processing",
-    img: "/assets/ore-sorting.jpg",
-    alt: "Ore being sorted before processing",
-  },
-  {
     title: "Investors & partners",
-    body: "Investors, finance and technical partners interested in responsible gold.",
+    body: "Corporate profile, business opportunity information and partnership enquiries.",
     type: "investor",
+    id: "investors",
     img: "/assets/open-pit.jpg",
     alt: "An open-pit gold working in western Kenya",
+  },
+  {
+    title: "Mineral trading clients",
+    body: "Commodity information, specifications, availability and quotation requests.",
+    type: "trading",
+    id: "trading",
+    img: "/assets/ore-sorting.jpg",
+    alt: "Ore being sorted before processing",
   },
 ];
 
@@ -284,18 +288,21 @@ export default function HomePage() {
           <Reveal className="sec-head center">
             <span className="eyebrow">Who we work with</span>
             <h2 className="display">One company. Four ways in.</h2>
-            <p>Choose the route that fits you and we will pick up the conversation from there.</p>
+            <p>Four services, each with its own enquiry route.</p>
+            <Link href="/services" className="text-link">
+              See the full service catalogue
+            </Link>
           </Reveal>
           <div className="aud">
             {AUDIENCES.map((a, i) => (
               <Reveal key={a.type} index={i}>
-                <Link href={`/contact?type=${a.type}`} className="aud-card">
+                <Link href={`/services#${a.id}`} className="aud-card">
                   <div className="ph">
                     <Image src={a.img} alt={a.alt} fill sizes="(max-width: 980px) 100vw, 25vw" style={{ objectFit: "cover" }} />
                   </div>
                   <h3>{a.title}</h3>
                   <p>{a.body}</p>
-                  <span className="more">Start an enquiry</span>
+                  <span className="more">View service</span>
                 </Link>
               </Reveal>
             ))}

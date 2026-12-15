@@ -24,16 +24,18 @@ export default function Footer() {
           <div className="foot-col">
             <b>Company</b>
             <Link href="/about">About</Link>
+            <Link href="/services">Services</Link>
             <Link href="/process">Process</Link>
             <Link href="/opportunity">Opportunity</Link>
             <Link href="/insights">Insights</Link>
           </div>
           <div className="foot-col">
             <b>Business</b>
-            <Link href="/process">Gold processing</Link>
-            <Link href="/opportunity">Gold trading</Link>
-            <Link href="/about">Miners &amp; markets</Link>
-            <Link href="/contact">Partnerships</Link>
+            <Link href="/services">Service catalogue</Link>
+            <Link href="/services#buyers">Gold buyers</Link>
+            <Link href="/services#suppliers">Miners &amp; suppliers</Link>
+            <Link href="/services#investors">Investors &amp; partners</Link>
+            <Link href="/services#trading">Trading quotations</Link>
           </div>
           <div className="foot-col">
             <b>Contact</b>

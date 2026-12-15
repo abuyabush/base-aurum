@@ -5,13 +5,25 @@ import { CONTACT_EMAIL } from "@/lib/site";
 import Reveal from "./Reveal";
 
 export const ENQUIRY_TYPES = [
-  { value: "buyer", label: "Gold buyer" },
-  { value: "supplier", label: "Mineral supplier" },
+  { value: "buyer", label: "International gold buyer" },
+  { value: "supplier", label: "Miner or supplier" },
+  { value: "trading", label: "Mineral trading: quotation request" },
   { value: "investor", label: "Investor" },
   { value: "processing", label: "Processing enquiry" },
   { value: "partnership", label: "Strategic partnership" },
   { value: "general", label: "General enquiry" },
 ];
+
+// What to put in the message for each enquiry type (shown as the placeholder).
+const HINTS: Record<string, string> = {
+  buyer: "Your company, country, the volume you are looking for, preferred form and delivery location.",
+  supplier: "Your location, licence or permit details, type of material (gold, ore or concentrate) and approximate quantity.",
+  trading: "Product and specification, quantity, delivery schedule, delivery location and terms.",
+  investor: "Your organisation, your role, and the kind of investment or information you are interested in.",
+  processing: "Where the ore is, approximate quantity, and anything you already know about its grade.",
+  partnership: "Your organisation and the kind of partnership you have in mind.",
+  general: "How can we help?",
+};
 
 type Errors = Partial<Record<"name" | "email" | "type" | "message", string>>;
 
@@ -25,8 +37,12 @@ export default function ContactForm() {
   // Links such as /contact?type=partnership preselect the enquiry type.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("type");
-    if (t && typeRef.current && ENQUIRY_TYPES.some((x) => x.value === t)) typeRef.current.value = t;
+    if (t && typeRef.current && ENQUIRY_TYPES.some((x) => x.value === t)) {
+      typeRef.current.value = t;
+      setType(t);
+    }
   }, []);
+  const [type, setType] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
@@ -125,7 +141,7 @@ export default function ContactForm() {
           </div>
           <div>
             <label htmlFor="type">Enquiry type *</label>
-            <select ref={typeRef} id="type" name="type" defaultValue="" aria-invalid={!!errors.type} aria-describedby={errors.type ? "type-err" : undefined}>
+            <select ref={typeRef} id="type" name="type" defaultValue="" onChange={(e) => setType(e.target.value)} aria-invalid={!!errors.type} aria-describedby={errors.type ? "type-err" : undefined}>
               <option value="" disabled>
                 Select one…
               </option>
@@ -140,7 +156,7 @@ export default function ContactForm() {
         </div>
         <div className="field">
           <label htmlFor="message">Message *</label>
-          <textarea id="message" name="message" aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} />
+          <textarea id="message" name="message" placeholder={HINTS[type] ?? "Choose an enquiry type, then tell us what you need."} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} />
           {err("message")}
         </div>
         <button type="submit" className="btn btn-clay">

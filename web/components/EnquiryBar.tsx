@@ -8,6 +8,7 @@ import { useState } from "react";
 const ROUTES = [
   { v: "buyer", l: "I want to buy gold" },
   { v: "supplier", l: "I produce or supply gold" },
+  { v: "trading", l: "I need a trading quotation" },
   { v: "processing", l: "I need ore processed" },
   { v: "investor", l: "I want to invest" },
   { v: "partnership", l: "I'm a strategic partner" },

@@ -12,6 +12,7 @@ export const YOUTUBE_CHANNEL_URL =
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
   { href: "/process", label: "Process" },
   { href: "/opportunity", label: "Opportunity" },
   { href: "/insights", label: "Insights" },
