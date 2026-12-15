@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     title: "Base Aurum | African Gold. Global Confidence.",
     description:
       "Gold processing, gold trading and verified connections between East African mineral producers and international markets.",
-    images: [{ url: "/media/pour-hero.jpg" }],
+    images: [{ url: "/media/pour-hero-hd.jpg" }],
   },
 };
 

@@ -1,11 +1,13 @@
 // Self-hosted field footage (public/media). Each clip is muted, compressed
 // H.264 with a poster frame, so it costs nothing until it scrolls into view.
-export type Clip = { src: string; poster: string; label: string };
+// `small` is an optional lighter file for phones and tablets.
+export type Clip = { src: string; small?: string; poster: string; label: string };
 
 export const CLIPS = {
   excavator: {
-    src: "/media/open-pit-excavator.mp4",
-    poster: "/media/open-pit-excavator.jpg",
+    src: "/media/excavator-hd.mp4",
+    small: "/media/excavator-lite.mp4",
+    poster: "/media/excavator-hd.jpg",
     label: "Excavator working an open-pit gold face",
   },
   goldMontage: {

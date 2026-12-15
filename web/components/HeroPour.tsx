@@ -20,7 +20,7 @@ export default function HeroPour() {
   }, []);
   return (
     <span className="h1-pour" aria-hidden="true">
-      <video ref={ref} src="/media/pour-hero.mp4" poster="/media/pour-hero.jpg" muted loop playsInline preload="auto" />
+      <video ref={ref} src="/media/pour-hero-hd.mp4" poster="/media/pour-hero-hd.jpg" muted loop playsInline preload="auto" />
     </span>
   );
 }

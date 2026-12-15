@@ -52,14 +52,16 @@ export default function VideoLoop({
     <figure className={`clip ${className}`.trim()}>
       <video
         ref={ref}
-        src={clip.src}
         poster={clip.poster}
         muted
         loop
         playsInline
         preload="none"
         aria-label={clip.label}
-      />
+      >
+        {clip.small && <source src={clip.small} type="video/mp4" media="(max-width: 900px)" />}
+        <source src={clip.src} type="video/mp4" />
+      </video>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
