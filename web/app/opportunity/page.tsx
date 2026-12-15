@@ -30,11 +30,14 @@ const REVENUE = [
   { title: "Gold purchase & resale", body: "Buy processed gold at transparent, spot-linked rates; resell to licensed dealers and exporters.", icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v10M9.5 9.5c0-1.2 1.1-1.8 2.5-1.8s2.5.7 2.5 1.9c0 2.4-5 1.4-5 3.8 0 1.2 1.1 1.9 2.5 1.9s2.5-.6 2.5-1.8" /></> },
 ];
 
+// Partner types named in the brand brief. Each links to the matching enquiry type.
 const PARTNERS = [
-  { title: "Investors", body: "Equity partners to fund the facility build-out and commissioning. Full financial models, legal documentation and site access are shared under a signed NDA." },
-  { title: "Design-partner buyers", body: "Refiners and jewellers who want verified, traceable, ethically-processed gold and are willing to pilot verified sourcing with us." },
-  { title: "Pilot sellers", body: "Licensed Kenyan exporters and mining cooperatives seeking a fair, transparent processing and buying partner." },
-  { title: "Finance partners", body: "DFIs and impact funds interested in backing responsible, mercury-free gold processing and ASM finance." },
+  { title: "Mineral producers", type: "supplier", body: "Licensed miners and cooperatives looking for a fair, transparent buyer and processing partner." },
+  { title: "Gold buyers", type: "buyer", body: "Refiners, jewellers and traders who want verified, traceable, mercury-free gold." },
+  { title: "Processing partners", type: "processing", body: "Operators and ore owners who want to work with us on processing capacity." },
+  { title: "Investors", type: "investor", body: "Equity and finance partners. Detailed information is shared under a signed NDA." },
+  { title: "Technical service providers", type: "partnership", body: "Equipment, laboratory, engineering and environmental specialists." },
+  { title: "Strategic commercial partners", type: "partnership", body: "Companies that share our standards and want to build long-term value in African gold." },
 ];
 
 export default function OpportunityPage() {
@@ -187,22 +190,24 @@ export default function OpportunityPage() {
             <span className="eyebrow">Work with us</span>
             <h2>Who we&apos;re looking to partner with</h2>
             <p>
-              The land is secured, the market already exists, and the regulatory
-              window is open — what&apos;s required now is construction capital and
-              the right partners.
+              We welcome conversations with partners who share our standards. Pick the
+              route that fits you.
             </p>
           </Reveal>
-          <div className="cards two">
+          <div className="cards three">
             {PARTNERS.map((p, i) => (
-              <Reveal key={p.title} index={i} className="card">
+              <Reveal key={p.title} index={i % 3} className="card">
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
+                <Link href={`/contact?type=${p.type}`} className="text-link">
+                  Enquire
+                </Link>
               </Reveal>
             ))}
           </div>
           <Reveal className="actions">
             <Link href="/contact" className="btn btn-clay">
-              Request the confidential briefing
+              Request investor information
             </Link>
           </Reveal>
           <Reveal className="fine-print">

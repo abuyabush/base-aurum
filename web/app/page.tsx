@@ -6,6 +6,7 @@ import PitToBar, { type Step } from "@/components/PitToBar";
 import FootprintMap from "@/components/FootprintMap";
 import PourScroll from "@/components/PourScroll";
 import VideoLoop from "@/components/VideoLoop";
+import EnquiryBar from "@/components/EnquiryBar";
 import { CLIPS } from "@/content/media";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
 
@@ -94,6 +95,74 @@ const STANDARDS = [
   { title: "Due diligence", body: "Terms, payment and delivery are agreed in writing. We never ask for advance fees." },
 ];
 
+// The four enquiry routes from the brand brief (section 17).
+const AUDIENCES = [
+  {
+    title: "Gold buyers",
+    body: "Refiners, jewellers and traders looking for verified, documented gold supply.",
+    type: "buyer",
+    img: "/assets/gold-trade.jpg",
+    alt: "Gold being weighed at a local trading point",
+  },
+  {
+    title: "Mineral producers",
+    body: "Licensed and artisanal miners and cooperatives who want a fair, transparent buyer.",
+    type: "supplier",
+    img: "/assets/miners-reef.jpg",
+    alt: "Miners working a gold-bearing reef",
+  },
+  {
+    title: "Processing clients",
+    body: "Ore owners who need crushing, leaching and testing without mercury.",
+    type: "processing",
+    img: "/assets/ore-sorting.jpg",
+    alt: "Ore being sorted before processing",
+  },
+  {
+    title: "Investors & partners",
+    body: "Investors, finance and technical partners interested in responsible gold.",
+    type: "investor",
+    img: "/assets/open-pit.jpg",
+    alt: "An open-pit gold working in western Kenya",
+  },
+];
+
+const HOW = [
+  { title: "Tell us what you need", body: "Send an enquiry: what you want to buy, sell, process or invest in, and roughly how much." },
+  { title: "Both sides are verified", body: "We check identity, permits, licences and tax status before any deal moves forward." },
+  { title: "The gold is tested", body: "Gold or ore is weighed and assayed so everyone works from the same numbers." },
+  { title: "Paperwork is checked", body: "Source, chain of custody and export documents are reviewed before terms are set." },
+  { title: "Terms go in writing", body: "Price, payment and delivery are agreed in a written contract." },
+  { title: "Settle and deliver", body: "Funds are released against verified delivery. We never ask for advance fees." },
+];
+
+const FAQ = [
+  {
+    q: "Where is Base Aurum based?",
+    a: "Our head office is in Nairobi, Kenya. Our two completed leaching sites are in Migori County, Kenya, and three more projects are in development in Tanzania and Uganda.",
+  },
+  {
+    q: "Are the sites in Tanzania and Uganda operating?",
+    a: "Not yet. They are in development. We say clearly on this site which projects are completed and which are still being built.",
+  },
+  {
+    q: "Do you ask for advance fees?",
+    a: "No. Funds move against verified delivery on written terms. If anyone asks you for an advance fee in Base Aurum's name, please contact us directly.",
+  },
+  {
+    q: "Who do you buy gold and ore from?",
+    a: "Licensed and artisanal miners and cooperatives who pass our identity and due-diligence checks.",
+  },
+  {
+    q: "Can I bring my own ore for processing?",
+    a: "Yes. Send a processing enquiry with the location and approximate quantity, and we will tell you what is possible.",
+  },
+  {
+    q: "How do I start?",
+    a: "Use the contact form and choose the type of enquiry. We reply by email or phone.",
+  },
+];
+
 const NETWORK = [
   { country: "Kenya", regions: "Migori, Kakamega" },
   { country: "Tanzania", regions: "Geita, Kahama, Tarime, Chunya" },
@@ -128,12 +197,10 @@ export default function HomePage() {
               </p>
             </Reveal>
             <Reveal index={3} className="hero-cta">
-              <a href="#business" className="btn btn-gold">
+              <EnquiryBar />
+              <a href="#business" className="text-link hero-link">
                 Explore our business
               </a>
-              <Link href="/contact" className="btn btn-ghost-light">
-                Partner with us
-              </Link>
             </Reveal>
             <Reveal index={4} className="scroll-cue">
               <i aria-hidden="true" />
@@ -211,6 +278,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* WHO WE WORK WITH: a route in for each audience */}
+      <section className="sec aud-sec">
+        <div className="container">
+          <Reveal className="sec-head center">
+            <span className="eyebrow">Who we work with</span>
+            <h2 className="display">One company. Four ways in.</h2>
+            <p>Choose the route that fits you and we will pick up the conversation from there.</p>
+          </Reveal>
+          <div className="aud">
+            {AUDIENCES.map((a, i) => (
+              <Reveal key={a.type} index={i}>
+                <Link href={`/contact?type=${a.type}`} className="aud-card">
+                  <div className="ph">
+                    <Image src={a.img} alt={a.alt} fill sizes="(max-width: 980px) 100vw, 25vw" style={{ objectFit: "cover" }} />
+                  </div>
+                  <h3>{a.title}</h3>
+                  <p>{a.body}</p>
+                  <span className="more">Start an enquiry</span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* THE POUR: scroll-scrubbed melt and pour */}
       <PourScroll />
 
@@ -230,6 +322,31 @@ export default function HomePage() {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* HOW TO WORK WITH US */}
+      <section className="sec how-sec">
+        <div className="container how">
+          <Reveal className="how-head">
+            <span className="eyebrow">How it works</span>
+            <h2 className="display">How to work with Base Aurum</h2>
+            <p>Every deal follows the same six steps, so you always know where it stands.</p>
+            <Link href="/contact" className="btn btn-gold">
+              Start a conversation
+            </Link>
+          </Reveal>
+          <Reveal index={1} className="acc">
+            {HOW.map((h, i) => (
+              <details key={h.title} name="how" open={i === 0}>
+                <summary>
+                  <span className="n">0{i + 1}</span>
+                  {h.title}
+                </summary>
+                <p>{h.body}</p>
+              </details>
+            ))}
+          </Reveal>
         </div>
       </section>
 
@@ -323,6 +440,24 @@ export default function HomePage() {
               <span className="cap">Sorting ore</span>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="sec faq-sec">
+        <div className="container faq">
+          <Reveal className="sec-head center">
+            <span className="eyebrow">Questions</span>
+            <h2 className="display">Frequently asked questions</h2>
+          </Reveal>
+          <Reveal className="acc">
+            {FAQ.map((f) => (
+              <details key={f.q} name="faq">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </Reveal>
         </div>
       </section>
 
