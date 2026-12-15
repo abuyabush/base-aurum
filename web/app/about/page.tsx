@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import PageHero from "@/components/PageHero";
-import StatStrip from "@/components/StatStrip";
+import PageHead from "@/components/PageHead";
+import Closing from "@/components/Closing";
+import Contours from "@/components/Contours";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
 import VideoLoop from "@/components/VideoLoop";
@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   title: "About",
   alternates: { canonical: "/about" },
   description:
-    "Base Aurum is a diversified gold company headquartered in Nairobi, operating across East Africa — completed leaching sites at Nyatike and Rakwaro in Migori County, Kenya, and new sites in development in Geita (Tanzania) and Karamoja (Uganda).",
+    "Base Aurum is a gold company headquartered in Nairobi, Kenya, with completed leaching sites at Nyatike and Rakwaro in Migori County and projects in development in Tanzania and Uganda.",
 };
 
 const NETWORK = [
-  { flag: "Kenya", rg: "Migori — Nyatike & Rongo — and the Kakamega goldfields.", tg: "Home base · sites" },
-  { flag: "Tanzania", rg: "Geita and the Lake Victoria Goldfields — Kahama, Tarime and Chunya.", tg: "Mines · site" },
-  { flag: "Uganda", rg: "Karamoja, Mubende and Busia gold regions.", tg: "Mines · site" },
+  { flag: "Kenya", rg: "Migori (Nyatike and Rongo) and the Kakamega goldfields.", tg: "Home base · sites" },
+  { flag: "Tanzania", rg: "Geita and the Lake Victoria Goldfields: Kahama, Tarime and Chunya.", tg: "Sourcing · site in development" },
+  { flag: "Uganda", rg: "Karamoja, Mubende and Busia gold regions.", tg: "Sourcing · site in development" },
   { flag: "DR Congo", rg: "Ituri and South Kivu goldfields.", tg: "Sourcing" },
   { flag: "Sudan", rg: "Nile State and Nubian Desert goldfields.", tg: "Sourcing" },
 ];
@@ -32,360 +32,312 @@ const COMMITMENTS = [
   { title: "Community investment", body: "We intend to support local projects as our sites grow." },
 ];
 
-const CheckIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-    <path d="M9 12l2 2 4-4" />
-    <circle cx="12" cy="12" r="9" />
-  </svg>
-);
+const VALUES = ["Integrity", "Accountability", "Excellence", "Transparency", "Responsible operations", "Long-term partnerships"];
 
 export default function AboutPage() {
   return (
-    <div>
-      <PageHero
-        image="/assets/miners-reef.jpg"
+    <div className="v2">
+      <PageHead
         crumb="About"
-        eyebrow="Who we are"
-        title="An African company with a global outlook."
+        index="01 — Who we are"
+        title={
+          <>
+            An African company with a <em>global outlook.</em>
+          </>
+        }
         lead="Base Aurum is a gold company headquartered in Nairobi, Kenya. We process gold-bearing ore, trade gold through verified transactions and connect East African mineral producers with international markets."
+        image="/assets/miners-reef.jpg"
+        imageAlt="Artisanal miners working a gold reef in the Migori belt"
+        caption={
+          <>
+            Migori Greenstone Belt
+            <br />
+            Kenya
+          </>
+        }
       />
 
       {/* STORY */}
-      <section className="sec">
-        <div className="container split wide-text">
-          <Reveal className="prose">
-            <span className="eyebrow">Our story</span>
-            <h3>On the inside of a market the world finds opaque.</h3>
+      <section className="s2">
+        <div className="wrap split2 top">
+          <div className="v2-head">
+            <span className="label">Our story</span>
+            <h2>
+              Inside a market the world finds <em>opaque.</em>
+            </h2>
+          </div>
+          <Reveal className="prose2">
             <p>
-              Gold is one of the oldest and most liquid markets on earth — yet the{" "}
-              <strong>trade</strong> in African gold still runs largely on paper,
-              handshakes and blind faith. Fake-gold and advance-fee fraud keep
-              legitimate buyers away, while honest African producers are treated as
+              Gold is one of the oldest and most liquid markets on earth, yet the <strong>trade</strong>{" "}
+              in African gold still runs largely on paper, handshakes and blind faith. Fake-gold and
+              advance-fee fraud keep legitimate buyers away, while honest producers are treated as
               guilty until proven innocent.
             </p>
             <p>
-              Base Aurum exists to close that gap. We began in{" "}
-              <strong>Nyatike, Migori County</strong> — one of Kenya&apos;s richest
-              informal gold zones, where artisanal mining supports livelihoods for
-              nearly 40% of the county&apos;s population and an estimated{" "}
-              <strong>258,000 people</strong> mine directly or indirectly — and from
-              that base we have grown across East Africa.
+              Base Aurum exists to close that gap. We began in <strong>Nyatike, Migori County</strong>,
+              one of Kenya&apos;s richest informal gold zones, where artisanal mining supports
+              livelihoods for nearly 40% of the county&apos;s population and an estimated{" "}
+              <strong>258,000 people</strong> mine directly or indirectly.
             </p>
             <p>
-              Most of that gold is still recovered with rudimentary crushing and
-              mercury, then sold raw to middlemen far below its real value. We
-              professionalise that chain: proper processing, reliable testing,
-              transparent rates and traceable provenance — so legitimate gold reaches
-              premium markets, and the miners who produce it gain fair access to them.
+              Most of that gold is still recovered with rudimentary crushing and mercury, then sold
+              raw to middlemen far below its value. We professionalise that chain: proper processing,
+              reliable testing, transparent rates and traceable provenance.
             </p>
           </Reveal>
-          <Reveal index={1} className="figure tall framed">
-            <Image
-              src="/assets/miners-reef.jpg"
-              alt="Artisanal miners working a gold reef underground in the Migori belt"
-              width={640}
-              height={800}
-            />
-            <span className="cap">Artisanal miners at the reef — Migori Greenstone Belt, Kenya</span>
-          </Reveal>
+        </div>
+        <div className="wrap" style={{ marginTop: 100 }}>
+          <div className="facts2">
+            <div>
+              <b>~258k</b>
+              <span>Artisanal and small-scale miners in Migori County</span>
+            </div>
+            <div>
+              <b>~40%</b>
+              <span>Of Migori livelihoods linked to mining</span>
+            </div>
+            <div>
+              <b>2</b>
+              <span>Completed sites in Migori County</span>
+            </div>
+            <div>
+              <b>3</b>
+              <span>Projects in development</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <StatStrip
-        stats={[
-          { n: "~258,000", l: "Artisanal & small-scale miners in Migori County" },
-          { n: "~40%", l: "Of Migori livelihoods linked to mining" },
-          { n: "2", l: "Completed sites in Migori County" },
-          { n: "3", l: "Projects in development" },
-        ]}
-      />
-
-      {/* MISSION */}
-
-      {/* VISION, MISSION, VALUES */}
-      <section className="approach">
-        <div className="container">
-          <div className="vm-grid">
+      {/* VISION · MISSION · VALUES */}
+      <section className="s2 s2-dark">
+        <Contours />
+        <div className="wrap">
+          <div className="pairs2">
             <Reveal>
-              <span className="eyebrow">Our vision</span>
-              <p className="vm-text">
+              <span className="label">Our vision</span>
+              <p className="big-quote">
                 To build trusted connections between African mineral resources and international
                 markets through responsible operations and enduring commercial relationships.
               </p>
             </Reveal>
             <Reveal index={1}>
-              <span className="eyebrow">Our mission</span>
-              <p className="vm-text">
-                To develop commercially sound mineral operations, strengthen mineral supply
-                relationships and promote transparent, professional participation in the African
-                gold sector.
+              <span className="label">Our mission</span>
+              <p className="big-quote">
+                To develop commercially sound mineral operations, strengthen supply relationships and
+                promote transparent, professional participation in the African gold sector.
               </p>
             </Reveal>
           </div>
-          <Reveal index={2} className="values">
-            <span className="eyebrow">Our values</span>
-            <ul>
-              {["Integrity", "Accountability", "Excellence", "Transparency", "Responsible operations", "Long-term partnerships"].map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
-          </Reveal>
+          <div className="values2">
+            <span className="label">Our values</span>
+            {VALUES.map((v) => (
+              <span key={v}>{v}</span>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="sec sec-sand">
-        <div className="container split">
-          <Reveal className="figure wide">
-            <Image
-              src="/assets/gold-trade.jpg"
-              alt="Local gold trading and sorting under a shelter in the Migori belt"
-              width={800}
-              height={500}
-            />
-            <span className="cap">The local gold trade — where trust is won or lost</span>
+      {/* DIFFERENCE */}
+      <section className="s2">
+        <div className="wrap split2">
+          <Reveal className="fig2 wide">
+            <Image src="/assets/gold-trade.jpg" alt="Gold being traded under a shelter in the Migori belt" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <span className="cap">The local gold trade</span>
           </Reveal>
-          <Reveal index={1} className="prose">
-            <span className="eyebrow">What makes us different</span>
-            <h3>We turn informal supply into tested, traceable gold.</h3>
+          <Reveal index={1} className="prose2">
+            <div className="v2-head">
+              <span className="label">What makes us different</span>
+              <h2>
+                Informal supply, made <em>tested and traceable.</em>
+              </h2>
+            </div>
             <p>
-              Around our sites there is{" "}
-              <strong>little formal processing or testing infrastructure</strong>.
-              Miners have few ways to prove what their gold is worth — so they sell
-              low, and buyers stay wary.
+              Around our sites there is <strong>little formal processing or testing</strong>. Miners
+              have few ways to prove what their gold is worth, so they sell low and buyers stay wary.
             </p>
             <p>
-              Base Aurum changes the economics at both ends: modern carbon-in-leach
-              processing in place of mercury, assay testing on site, and deals
-              structured so money moves against verified delivery. Kenya&apos;s 2024 reopening of mining
-              licences opened a narrow first-mover window — and we are building
-              inside it.
+              We change the economics at both ends: carbon-in-leach processing in place of mercury,
+              assay testing on site, and deals structured so money moves against verified delivery.
             </p>
           </Reveal>
         </div>
       </section>
 
       {/* FOOTPRINT */}
-      <section className="sec">
-        <div className="container">
-          <Reveal className="sec-head center">
-            <span className="eyebrow">Our footprint</span>
-            <h2>Two completed sites. Three in development.</h2>
-            <p>
-              Headquartered in Nairobi, Base Aurum runs leaching and processing sites
-              across the region — two completed in Kenya&apos;s Migori County, and
-              three more in development in Tanzania and Uganda.
-            </p>
-          </Reveal>
-
-          <p className="tier-label">Completed · Kenya</p>
-
-          <Reveal className="site-card">
-            <div className="ph">
-              <Image src="/assets/ore-handling.jpg" alt="Ore handling at the Nyatike (Osiri) site" fill style={{ objectFit: "cover" }} />
+      <section className="s2">
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">Our footprint</span>
+              <h2>
+                Two completed sites. <em>Three in development.</em>
+              </h2>
             </div>
-            <div className="body">
+            <p>
+              Headquartered in Nairobi. Two leaching sites are completed in Kenya&apos;s Migori County;
+              three more are in development in Tanzania and Uganda and are not yet operating.
+            </p>
+          </div>
+
+          <p className="tier2">Completed · Kenya</p>
+          <div className="sites2">
+            <Reveal className="site2">
+              <div className="fig2">
+                <Image src="/assets/ore-handling.jpg" alt="Ore handling at the Nyatike (Osiri) site" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+              </div>
+              <span className="st">Completed</span>
+              <h3>Nyatike (Osiri)</h3>
               <span className="loc">Osiri · Nyatike, Migori County, Kenya</span>
-              <h3>
-                Nyatike (Osiri) Facility <span className="badge done">Completed</span>
-              </h3>
               <p>
-                Our flagship leaching and ore-testing site, at the heart of the Migori
-                Greenstone Belt and surrounded by an active artisanal mining community
-                with little formal processing nearby.
+                Our flagship leaching and ore-testing site, at the heart of the Migori Greenstone Belt.
               </p>
-              <ul className="facts">
-                <li>
-                  <span className="k">Capability</span>
-                  <span>Carbon-in-leach plant with on-site ore testing.</span>
-                </li>
-                <li>
-                  <span className="k">Catchment</span>
-                  <span>Artisanal miners across the Nyatike area.</span>
-                </li>
-                <li>
-                  <span className="k">Status</span>
-                  <span>Completed and operational.</span>
-                </li>
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal className="site-card flip">
-            <div className="ph">
-              <Image src="/assets/miners-belt.jpg" alt="Gold belt near the Rakwaro site, Rongo, Migori" fill style={{ objectFit: "cover" }} />
-            </div>
-            <div className="body">
-              <span className="loc">Rakwaro · Rongo Constituency, Migori County, Kenya</span>
-              <h3>
-                Rakwaro Site <span className="badge done">Completed</span>
-              </h3>
-              <p>
-                A completed leaching operation processing gold-bearing ore from the
-                surrounding belt with modern recovery methods.
-              </p>
-              <ul className="facts">
-                <li>
-                  <span className="k">Capability</span>
-                  <span>Leaching plant with ore crushing, milling and settling ponds.</span>
-                </li>
-                <li>
-                  <span className="k">Water</span>
-                  <span>Borehole and solar-powered system, reducing reliance on surface water.</span>
-                </li>
-                <li>
-                  <span className="k">Status</span>
-                  <span>Completed and operational.</span>
-                </li>
-              </ul>
-            </div>
-          </Reveal>
-
-          <p className="tier-label later">
-            In development · Tanzania &amp; Uganda
-          </p>
-          <div className="cards">
-            <Reveal className="card">
-              <div className="ic">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z" />
-                  <circle cx="12" cy="11" r="2.4" />
-                </svg>
-              </div>
-              <span className="kicker">
-                Geita, Tanzania
-              </span>
-              <h3>
-                Geita Site <span className="badge dev">In development</span>
-              </h3>
-              <p>
-                A new processing site in the Geita region — part of Tanzania&apos;s
-                Lake Victoria Goldfields, one of Africa&apos;s most productive gold
-                belts.
-              </p>
-            </Reveal>
-            <Reveal index={1} className="card">
-              <div className="ic">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <path d="M4 20h16M6 20V10l6-4 6 4v10M9.5 20v-4h5v4" />
-                </svg>
-              </div>
-              <span className="kicker">
-                Karamoja, Uganda
-              </span>
-              <h3>
-                Karamoja Site <span className="badge dev">In development</span>
-              </h3>
-              <p>
-                A leaching and processing site in Karamoja, north-eastern
-                Uganda&apos;s fast-growing artisanal gold region.
-              </p>
-            </Reveal>
-            <Reveal index={2} className="card">
-              <div className="ic">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 8v8M8 12h8" />
-                </svg>
-              </div>
-              <span className="kicker">
-                Tanzania &amp; Uganda
-              </span>
-              <h3>
-                A further site <span className="badge dev">In development</span>
-              </h3>
-              <p>
-                A third regional site is in planning as our processing network
-                expands deeper into Tanzania and Uganda.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SOURCING NETWORK */}
-      <section className="sec sec-sand">
-        <div className="container">
-          <Reveal className="sec-head center">
-            <span className="eyebrow">Our network</span>
-            <h2>Connected to mines across five countries</h2>
-            <p>
-              Through a vetted network across East Africa and beyond, we connect
-              verified buyers to responsibly-sourced gold — every counterparty
-              subject to KYC and OECD-aligned due diligence.
-            </p>
-          </Reveal>
-          <div className="network">
-            {NETWORK.map((n, i) => (
-              <Reveal key={n.flag} index={i} className="net">
-                <div className="flag">{n.flag}</div>
-                <div className="rg">{n.rg}</div>
-                <span className="tg">{n.tg}</span>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="fine-print">
-            Every counterparty and consignment in our network is subject to identity
-            verification and responsible-sourcing due diligence, in line with OECD
-            guidance for mineral supply chains from high-risk and conflict-affected
-            areas.
-          </Reveal>
-        </div>
-      </section>
-
-      {/* SITE FILM */}
-      <section className="sec">
-        <div className="container">
-          <Reveal className="sec-head center">
-            <span className="eyebrow">See for yourself</span>
-            <h2>A look inside a Base Aurum site</h2>
-          </Reveal>
-          <div className="film-pair">
-            <Reveal className="video">
-              <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour" />
-            </Reveal>
-            <Reveal index={1}>
-              <VideoLoop clip={CLIPS.excavator} className="tall" caption="Open-pit operations" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ENVIRONMENT & SOCIAL */}
-      <section className="sec sec-sand">
-        <div className="container">
-          <Reveal className="sec-head left">
-            <span className="eyebrow">Environment &amp; community</span>
-            <h2>Cleaner chemistry, shared value</h2>
-            <p>
-              Replacing mercury with managed processing — and making sure
-              the communities that host us benefit.
-            </p>
-          </Reveal>
-          <div className="commit">
-            {COMMITMENTS.map((c, i) => (
-              <Reveal key={c.title} index={i} className="ci">
-                <CheckIcon />
+              <dl>
                 <div>
-                  <b>{c.title}</b>
-                  <span>{c.body}</span>
+                  <dt>Capability</dt>
+                  <dd>Carbon-in-leach plant with on-site ore testing</dd>
                 </div>
+                <div>
+                  <dt>Catchment</dt>
+                  <dd>Artisanal miners across the Nyatike area</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>Completed and operational</dd>
+                </div>
+              </dl>
+            </Reveal>
+            <Reveal index={1} className="site2">
+              <div className="fig2">
+                <Image src="/assets/miners-belt.jpg" alt="The gold belt near the Rakwaro site, Rongo" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+              </div>
+              <span className="st">Completed</span>
+              <h3>Rakwaro</h3>
+              <span className="loc">Rakwaro · Rongo Constituency, Migori County, Kenya</span>
+              <p>A leaching operation processing gold-bearing ore from the surrounding belt.</p>
+              <dl>
+                <div>
+                  <dt>Capability</dt>
+                  <dd>Leaching plant with crushing, milling and settling ponds</dd>
+                </div>
+                <div>
+                  <dt>Water</dt>
+                  <dd>Borehole and solar-powered system</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>Completed and operational</dd>
+                </div>
+              </dl>
+            </Reveal>
+          </div>
+
+          <p className="tier2 later">In development · Not yet operating</p>
+          <ol className="rows2">
+            <li>
+              <span className="n">03</span>
+              <h3>Geita site</h3>
+              <p>A processing site in Tanzania&apos;s Geita region, part of the Lake Victoria Goldfields.</p>
+              <span className="tag">Geita, Tanzania</span>
+            </li>
+            <li>
+              <span className="n">04</span>
+              <h3>Karamoja site</h3>
+              <p>A leaching and processing site in north-eastern Uganda&apos;s artisanal gold region.</p>
+              <span className="tag">Karamoja, Uganda</span>
+            </li>
+            <li>
+              <span className="n">05</span>
+              <h3>A further site</h3>
+              <p>A third regional site in planning as the processing network grows.</p>
+              <span className="tag">Tanzania &amp; Uganda</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      {/* NETWORK */}
+      <section className="s2">
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">Our network</span>
+              <h2>
+                Sourcing across <em>five countries.</em>
+              </h2>
+            </div>
+            <p>
+              We connect verified buyers to responsibly sourced gold. Sourcing regions are where we buy
+              from vetted suppliers; they are not Base Aurum facilities.
+            </p>
+          </div>
+          <ol className="rows2">
+            {NETWORK.map((n, i) => (
+              <li key={n.flag}>
+                <span className="n">0{i + 1}</span>
+                <h3>{n.flag}</h3>
+                <p>{n.rg}</p>
+                <span className="tag">{n.tg}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="fine2">
+            Every counterparty and consignment is subject to identity verification and
+            responsible-sourcing due diligence, in line with OECD guidance for mineral supply chains
+            from high-risk and conflict-affected areas.
+          </p>
+        </div>
+      </section>
+
+      {/* FILM */}
+      <section className="s2">
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">See for yourself</span>
+              <h2>
+                Inside a Base Aurum <em>site.</em>
+              </h2>
+            </div>
+          </div>
+          <div className="films2 with-clip">
+            <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="A short tour" />
+            <VideoLoop clip={CLIPS.excavator} className="tall" caption="Open-pit operations" />
+          </div>
+        </div>
+      </section>
+
+      {/* ENVIRONMENT */}
+      <section className="s2">
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">Environment &amp; community</span>
+              <h2>
+                Cleaner chemistry, <em>shared value.</em>
+              </h2>
+            </div>
+            <p>Replacing mercury with managed processing, and making sure host communities benefit.</p>
+          </div>
+          <div className="cols2">
+            {COMMITMENTS.map((c, i) => (
+              <Reveal key={c.title} index={i % 3}>
+                <i>0{i + 1}</i>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="sec-tight cta-band cta-cream">
-        <Reveal className="container">
-          <span className="eyebrow gold">Work with us</span>
-          <h2>Let&apos;s build the system of record for African gold.</h2>
-          <p>Buyers, miners, cooperatives and partners — we&apos;d like to hear from you.</p>
-          <Link href="/contact" className="btn btn-clay">
-            Get in touch
-          </Link>
-        </Reveal>
-      </section>
+      <Closing
+        label="Buyers · Miners · Cooperatives · Partners"
+        title={
+          <>
+            Work with <em>us.</em>
+          </>
+        }
+      />
     </div>
   );
 }

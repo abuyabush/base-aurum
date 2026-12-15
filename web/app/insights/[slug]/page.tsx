@@ -78,46 +78,50 @@ export default async function ArticlePage({
   };
 
   return (
-    <div>
+    <div className="v2">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <article>
-        <header className="article-head">
-          <div className="container">
-            <Reveal className="crumb">
-              <Link href="/">Home</Link> · <Link href="/insights">Insights</Link> · Article
-            </Reveal>
-            <Reveal index={1} className="article-tags">
-              {meta.tags.join(" · ")}
-            </Reveal>
-            <Reveal index={2}>
+        <header className="art2-head">
+          <div className="wrap">
+            <div className="ph2-meta">
+              <span>
+                <Link href="/">Home</Link> / <Link href="/insights">Insights</Link> / Article
+              </span>
+              <span>{meta.tags.join(" · ")}</span>
+            </div>
+            <Reveal>
               <h1>{meta.title}</h1>
             </Reveal>
-            <Reveal index={3} className="article-byline">
-              By {meta.author} · {byline} · 4 min read
+            <div className="art2-by">
+              <span>By {meta.author}</span>
+              <span>{byline}</span>
+              <span>4 min read</span>
+            </div>
+            <Reveal className="art2-cover">
+              <Image
+                src={meta.cover}
+                alt="Open-pit artisanal gold workings in the Migori belt, Kenya"
+                fill
+                priority
+                sizes="100vw"
+                style={{ objectFit: "cover" }}
+              />
             </Reveal>
           </div>
         </header>
 
-        <Reveal className="article-cover">
-          <div className="container">
-            <Image
-              src={meta.cover}
-              alt="Open-pit artisanal gold workings in the Migori belt, Kenya"
-              width={960}
-              height={460}
-            />
-          </div>
-        </Reveal>
-
-        <div className="light">
-        <div className="container">
-          <Reveal className="article-body">
+        <div className="wrap">
+          <div className="art2-body">
             <ArticleBody />
-          </Reveal>
-        </div>
+          </div>
+          <p className="fine2" style={{ margin: "0 auto 90px", maxWidth: 720 }}>
+            <Link href="/insights" style={{ textDecoration: "underline" }}>
+              ← All insights
+            </Link>
+          </p>
         </div>
       </article>
     </div>

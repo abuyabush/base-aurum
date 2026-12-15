@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import PageHead from "@/components/PageHead";
+import Closing from "@/components/Closing";
+import Contours from "@/components/Contours";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
 import VideoLoop from "@/components/VideoLoop";
@@ -16,16 +17,15 @@ export const metadata: Metadata = {
 };
 
 const FLOW = [
-  { no: 1, title: "Ore acquisition", body: "Gold-bearing ore is purchased from local artisanal miners at transparent, spot-linked rates — giving producers a fair, reliable buyer." },
-  { no: 2, title: "Crushing & milling", body: "Ore is crushed and milled into a fine powder — jaw crusher then ball mill — to expose the gold particles for recovery." },
-  { no: 3, title: "Leaching (CIL)", body: "The milled ore enters a 6–8 tank carbon-in-leach cascade for 24–48 hours, where the gold dissolves into solution.", tag: "Carbon-in-leach" },
-  { no: 4, title: "Carbon adsorption", body: "Granular activated carbon adsorbs the dissolved gold directly from the leach solution." },
-  { no: 5, title: "Electrowinning", body: "Gold is stripped from the loaded carbon and recovered onto cathodes (Zadra / AARL elution)." },
-  { no: 6, title: "Smelting", body: "The recovered gold is induction-smelted into doré bars, ready for assay, sale or onward refining." },
-  { no: 7, title: "Detox & recycling", body: "Cyanide detoxification (INCO SO₂/air) and water recycling close the loop, so process water is treated rather than released.", tag: "Detox & reuse" },
+  { title: "Ore acquisition", body: "Gold-bearing ore is bought from local artisanal miners at transparent rates linked to the international gold price.", tag: "Sourcing" },
+  { title: "Crushing & milling", body: "Ore is crushed and milled into a fine powder, jaw crusher then ball mill, to expose the gold.", tag: "Preparation" },
+  { title: "Leaching (CIL)", body: "Milled ore moves through a carbon-in-leach tank cascade, where the gold dissolves into solution.", tag: "Carbon-in-leach" },
+  { title: "Carbon adsorption", body: "Activated carbon adsorbs the dissolved gold directly from the leach solution.", tag: "Recovery" },
+  { title: "Electrowinning", body: "Gold is stripped from the loaded carbon and recovered onto cathodes.", tag: "Recovery" },
+  { title: "Smelting", body: "Recovered gold is smelted into doré bars, ready for assay, sale or onward refining.", tag: "Doré" },
+  { title: "Detox & recycling", body: "Cyanide is detoxified (INCO SO₂/air) and process water recycled rather than released.", tag: "Detox & reuse" },
 ];
 
-// The trading workflow, in the order a transaction moves through it.
 const CHAIN = [
   { title: "Initial enquiry", body: "You tell us what you want to buy, sell or process." },
   { title: "Counterparty verification", body: "KYC/KYB on both sides: identity, permits, licences, tax." },
@@ -35,201 +35,210 @@ const CHAIN = [
   { title: "Settlement & delivery", body: "Funds release against verified delivery. No advance fees; escrow where agreed." },
 ];
 
-const GALLERY = [
-  { src: "/assets/open-pit.jpg", alt: "Open-pit artisanal gold workings", cap: "Open-pit workings, Nyatike", span: true },
-  { src: "/assets/miners-reef.jpg", alt: "Miners at the reef underground", cap: "Working the reef", span: false },
-  { src: "/assets/miners-belt.jpg", alt: "Miners across the Migori gold belt", cap: "The Migori belt", span: false },
-  { src: "/assets/gold-trade.jpg", alt: "Local gold trade under a shelter", cap: "The local gold trade", span: true },
-];
-
 export default function ProcessPage() {
   return (
-    <div>
-      <PageHero
-        image="/assets/ore-sorting.jpg"
+    <div className="v2">
+      <PageHead
         crumb="Process"
-        eyebrow="How it works"
-        title="From mineral resource to verified value."
-        lead="We use a modern carbon-in-leach (CIL) process — the globally accepted alternative to mercury — which typically recovers far more of the gold, with assay testing at the centre of it all."
+        index="03 — How it works"
+        title={
+          <>
+            From mineral resource to <em>verified value.</em>
+          </>
+        }
+        lead="Carbon-in-leach processing in place of mercury, assay testing at the centre, and a trade chain where every step is checked and written down."
+        image="/assets/ore-sorting.jpg"
+        imageAlt="Miners sorting gold-bearing ore in the Migori belt"
+        caption={
+          <>
+            Value starts with
+            <br />
+            accurate testing
+          </>
+        }
       />
 
-      {/* PROCESS FLOW */}
-      <section className="sec">
-        <div className="container">
-          <Reveal className="sec-head left">
-            <span className="eyebrow">The leaching process</span>
-            <h2>Seven steps, fully controlled</h2>
-          </Reveal>
-          <div className="flow">
-            {FLOW.map((step, i) => (
-              <Reveal key={step.no} index={i} className="flow-step">
-                <div className="no">{step.no}</div>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>
-                    {step.body}
-                    {step.tag && <span className="tag">{step.tag}</span>}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+      {/* LEACHING FLOW */}
+      <section className="s2">
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">The leaching process</span>
+              <h2>
+                Seven steps, <em>fully controlled.</em>
+              </h2>
+            </div>
+            <p>From raw ore to a doré bar, with the chemistry contained and the water reused.</p>
           </div>
+          <ol className="rows2">
+            {FLOW.map((s, i) => (
+              <li key={s.title}>
+                <span className="n">0{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                <span className="tag">{s.tag}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* CIL VS MERCURY */}
-      <section className="sec sec-sand">
-        <div className="container">
-          <Reveal className="sec-head center">
-            <span className="eyebrow">Why carbon-in-leach</span>
-            <h2>More gold, far less harm</h2>
+      <section className="s2 s2-dark">
+        <Contours />
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">Why carbon-in-leach</span>
+              <h2>
+                More gold, <em>far less harm.</em>
+              </h2>
+            </div>
             <p>
-              Mercury amalgamation — still used by most artisanal operators in
-              Nyatike — leaves most of the gold behind and contaminates people and
-              water. CIL is the better answer on every measure.
+              Mercury amalgamation, still used by most artisanal operators in Nyatike, leaves much of
+              the gold behind and contaminates people and water.
             </p>
-          </Reveal>
-          <div className="compare">
-            <Reveal className="box good">
-              <div className="pct">Higher</div>
-              <h4>Carbon-in-leach (our method)</h4>
-              <p>
-                Typically higher recovery under controlled conditions, with
-                cyanide detoxified and water recycled before anything leaves the
-                site.
-              </p>
+          </div>
+          <div className="vs2">
+            <Reveal>
+              <b>Higher</b>
+              <h3>Carbon-in-leach (our method)</h3>
+              <p>Typically higher recovery under controlled conditions, with cyanide detoxified and water recycled.</p>
             </Reveal>
-            <Reveal index={1} className="box bad">
-              <div className="pct">Lower</div>
-              <h4>Mercury amalgamation</h4>
-              <p>
-                Low recovery and serious, well-documented contamination risk to
-                people and to water sources such as the River Kuja.
-              </p>
+            <Reveal index={1}>
+              <b>Lower</b>
+              <h3>Mercury amalgamation</h3>
+              <p>Lower recovery and well-documented contamination risk to people and rivers such as the Kuja.</p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ASSAY LAB */}
-      <section className="sec">
-        <div className="container split">
-          <Reveal className="prose">
-            <span className="eyebrow">Testing</span>
-            <h3>Testing the market can rely on.</h3>
+      {/* TESTING */}
+      <section className="s2">
+        <div className="wrap split2">
+          <Reveal className="prose2">
+            <div className="v2-head">
+              <span className="label">Testing</span>
+              <h2>
+                Testing the market <em>can rely on.</em>
+              </h2>
+            </div>
             <p>
-              Formal testing has long been hard to find in Nyatike Constituency. We
-              test on site and give <strong>written results</strong> — the trust
-              infrastructure the corridor has lacked.
+              Formal testing has long been hard to find in Nyatike Constituency. We test on site and
+              give <strong>written results</strong>, so miners can prove what their gold is worth and
+              buyers can act with confidence.
             </p>
-            <p>
-              We offer fire assay, atomic-absorption spectroscopy (AAS) and density
-              testing, with turnaround depending on method.
-              Clear results let miners prove what their gold is really worth —
-              and let buyers act with confidence.
-            </p>
-            <ul className="spec-list">
+            <ul className="ticks">
               <li>
-                <strong>Fire assay</strong> — the industry benchmark for gold content.
+                <b>Fire assay</b>: the industry benchmark for gold content
               </li>
               <li>
-                <strong>AAS &amp; density testing</strong> — fast, precise verification.
+                <b>AAS and density testing</b>: fast verification
               </li>
               <li>
-                <strong>Written reports</strong> — results recorded with each lot.
+                <b>Written reports</b>: results recorded with each lot
               </li>
             </ul>
           </Reveal>
-          <Reveal index={1} className="figure wide framed">
-            <Image src="/assets/ore-sorting.jpg" alt="Miners sorting and processing gold-bearing ore in the Migori belt" width={800} height={500} />
-            <span className="cap">Sorting ore before processing — value starts with accurate testing</span>
+          <Reveal index={1} className="fig2">
+            <Image src="/assets/ore-handling.jpg" alt="Bagged ore being moved for processing" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+            <span className="cap">Ore on its way to processing</span>
           </Reveal>
         </div>
       </section>
 
-      {/* PIT TO BUYER CHAIN */}
-      <section className="sec sec-sand">
-        <div className="container">
-          <Reveal className="sec-head center">
-            <span className="eyebrow">The trade chain</span>
-            <h2>How a transaction works</h2>
+      {/* TRADE CHAIN */}
+      <section className="s2">
+        <div className="wrap h5-grid">
+          <div className="v2-head">
+            <span className="label">The trade chain</span>
+            <h2>
+              How a transaction <em>works.</em>
+            </h2>
             <p>
-              Beyond processing, every deal we broker moves through six connected
-              checkpoints, designed to shut out advance-fee scams and leave a clear
-              record of each transaction.
+              Every deal moves through six checkpoints, designed to shut out advance-fee scams and
+              leave a clear record of each transaction.
             </p>
-          </Reveal>
-          <div className="chain">
-            {CHAIN.map((node, i) => (
-              <Reveal key={node.title} index={i} className="node">
-                <div className="circle">{i + 1}</div>
-                <h4>{node.title}</h4>
-                <p>{node.body}</p>
-              </Reveal>
+          </div>
+          <div className="acc2">
+            {CHAIN.map((c, i) => (
+              <details key={c.title} name="chain" open={i === 0}>
+                <summary>
+                  <i>0{i + 1}</i>
+                  {c.title}
+                </summary>
+                <p>{c.body}</p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* GALLERY */}
-      <section className="sec">
-        <div className="container">
-          <Reveal className="sec-head center">
-            <span className="eyebrow">On the ground</span>
-            <h2>Where the gold comes from</h2>
-          </Reveal>
-          <div className="gallery">
-            <Reveal className="g tall-clip">
+      {/* ON THE GROUND */}
+      <section className="s2">
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">On the ground</span>
+              <h2>
+                Where the gold <em>comes from.</em>
+              </h2>
+            </div>
+          </div>
+          <div className="mosaic2">
+            <div className="tall">
               <VideoLoop clip={CLIPS.goldMontage} className="fill" />
+            </div>
+            <Reveal>
+              <Image src="/assets/open-pit.jpg" alt="Open-pit artisanal gold workings" fill sizes="40vw" style={{ objectFit: "cover" }} />
+              <span className="cap">Open-pit workings, Nyatike</span>
             </Reveal>
-            {GALLERY.map((g, i) => (
-              <Reveal key={g.src} index={i} className={`g${g.span ? " span2" : ""}`}>
-                <Image src={g.src} alt={g.alt} fill style={{ objectFit: "cover" }} />
-                <span className="cap">{g.cap}</span>
-              </Reveal>
-            ))}
+            <Reveal index={1} className="tall">
+              <Image src="/assets/miners-reef.jpg" alt="Miners at the reef" fill sizes="30vw" style={{ objectFit: "cover" }} />
+              <span className="cap">Working the reef</span>
+            </Reveal>
+            <Reveal index={2}>
+              <Image src="/assets/gold-trade.jpg" alt="The local gold trade" fill sizes="40vw" style={{ objectFit: "cover" }} />
+              <span className="cap">The local gold trade</span>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* WATCH */}
-      <section className="sec sec-sand" id="watch">
-        <div className="container">
-          <Reveal className="sec-head center">
-            <span className="eyebrow">Watch</span>
-            <h2>Inside our operations</h2>
+      <section className="s2">
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">Watch</span>
+              <h2>
+                Inside our <em>operations.</em>
+              </h2>
+            </div>
             <p>
-              Short films from our YouTube channel — see what a Base Aurum leaching
-              site and laboratory actually look like.
+              Short films from our YouTube channel.{" "}
+              <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
+                Visit the channel ↗
+              </a>
             </p>
-          </Reveal>
-          <div className="videos two">
-            <Reveal>
-              <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="Inside a working gold leaching site." />
-            </Reveal>
-            <Reveal index={1}>
-              <VideoFacade id="OStsnxKRjTg" title="One of our leaching sites" desc="A closer look at a Base Aurum site." />
-            </Reveal>
           </div>
-          <Reveal className="actions">
-            <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener" className="btn btn-outline">
-              Visit our YouTube channel
-            </a>
-          </Reveal>
+          <div className="films2">
+            <VideoFacade id="yAouzZpWYPU" title="How a leaching site looks" desc="Inside a working gold leaching site." />
+            <VideoFacade id="OStsnxKRjTg" title="One of our leaching sites" desc="A closer look at a Base Aurum site." />
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="sec-tight cta-band cta-cream">
-        <Reveal className="container">
-          <span className="eyebrow gold">Bring us your ore — or your order</span>
-          <h2>Process with confidence. Buy with proof.</h2>
-          <p>Miners, traders and buyers: talk to us about processing, testing and verified supply.</p>
-          <Link href="/contact" className="btn btn-clay">
-            Get in touch
-          </Link>
-        </Reveal>
-      </section>
+      <Closing
+        long
+        label="Bring us your ore, or your order"
+        title={
+          <>
+            Process with confidence. <em>Buy with proof.</em>
+          </>
+        }
+      />
     </div>
   );
 }
