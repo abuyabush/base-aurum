@@ -29,12 +29,14 @@ export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE_HREF.replace("+", "")
 export const TAWK_EMBED = "";
 
 /**
- * Where live-chat messages are emailed. The site has no server, so a free
- * relay (FormSubmit) turns each chat into an email to CONTACT_EMAIL. The very
- * first message triggers a one-time "Activate" email from FormSubmit to that
- * inbox: click it once and every later chat arrives as a normal email.
+ * Live-chat messages are emailed to the inbox that owns this key. The site
+ * has no server, so a free relay (Web3Forms) turns each chat into an email.
+ * Get a key at https://web3forms.com (enter the company email; the key
+ * arrives there) and paste it here. It is safe to publish: it can only send
+ * to that one inbox.
  */
-export const CHAT_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+export const WEB3FORMS_KEY = "";
+export const CHAT_EMAIL_ENDPOINT = "https://api.web3forms.com/submit";
 
 export type MenuItem = { href: string; label: string; note?: string };
 export type MenuGroup = { label: string; items: MenuItem[] };

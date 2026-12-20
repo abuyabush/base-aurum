@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { CHAT_EMAIL_ENDPOINT, CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WHATSAPP_URL } from "@/lib/site";
+import { CHAT_EMAIL_ENDPOINT, CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WEB3FORMS_KEY, WHATSAPP_URL } from "@/lib/site";
 
 /*
  * "Start a conversation": one panel, opened from any start button on the
@@ -273,14 +273,16 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
       .map((m) => `${m.from === "us" ? "Base Aurum" : d.name || "Visitor"}: ${m.text}`)
       .join("\n");
     try {
+      if (!WEB3FORMS_KEY) throw new Error("chat email not set up");
       const res = await fetch(CHAT_EMAIL_ENDPOINT, {
         method: "POST",
+        signal: AbortSignal.timeout(20000),
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: `Website chat: ${d.topic} from ${d.name}`,
-          _template: "table",
-          _captcha: "false",
-          ...(isEmail ? { _replyto: d.contact } : {}),
+          access_key: WEB3FORMS_KEY,
+          subject: `Website chat: ${d.topic} from ${d.name}`,
+          from_name: "Base Aurum website chat",
+          ...(isEmail ? { replyto: d.contact } : {}),
           Name: d.name,
           [isEmail ? "Email" : "Phone / WhatsApp"]: d.contact,
           Topic: d.topic,
@@ -290,7 +292,7 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
         }),
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) === "false") throw new Error(out.message || res.statusText);
+      if (!res.ok || out.success !== true) throw new Error(out.message || res.statusText);
       setStep("done");
       say({
         from: "us",
