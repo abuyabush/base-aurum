@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WHATSAPP_URL } from "@/lib/site";
+import { CHAT_EMAIL_ENDPOINT, CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WHATSAPP_URL } from "@/lib/site";
 
 /*
  * "Start a conversation": one panel, opened from any start button on the
  * site, that offers email, WhatsApp and live chat.
  *
  * Live chat: if TAWK_EMBED (lib/site.ts) is set, the staffed Tawk.to chat
- * opens. Otherwise a built-in chat panel takes the visitor's question and
- * hands the conversation to WhatsApp, where the team replies.
+ * opens. Otherwise a built-in chat panel takes the visitor's question, name
+ * and reply address, and emails the conversation to the team (see
+ * CHAT_EMAIL_ENDPOINT in lib/site.ts).
  */
 
 type Ctx = { open: () => void };
@@ -240,48 +241,105 @@ function Panel({
   );
 }
 
+type Step = "topic" | "details" | "name" | "contact" | "sending" | "done" | "failed";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^\+?[\d\s()-]{7,}$/;
+
 function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([
     { from: "us", text: "Hello, and welcome to Base Aurum. What can we help you with today?" },
   ]);
-  const [topic, setTopic] = useState<string | null>(null);
+  const [step, setStep] = useState<Step>("topic");
   const [draft, setDraft] = useState("");
-  const [sent, setSent] = useState(false);
+  const [trap, setTrap] = useState(""); // honeypot: humans never see it
+  const data = useRef({ topic: "", details: [] as string[], name: "", contact: "" });
   const list = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
-  }, [msgs]);
+  }, [msgs, step]);
 
-  const pick = (t: string) => {
-    setTopic(t);
-    setMsgs((m) => [
-      ...m,
-      { from: "you", text: t },
-      {
+  const say = (...m: Msg[]) => setMsgs((x) => [...x, ...m]);
+
+  const deliver = async () => {
+    const d = data.current;
+    setStep("sending");
+    if (trap) return; // bot: never send, never confirm
+    const isEmail = EMAIL_RE.test(d.contact);
+    const transcript = msgs
+      .concat({ from: "you", text: d.contact })
+      .map((m) => `${m.from === "us" ? "Base Aurum" : d.name || "Visitor"}: ${m.text}`)
+      .join("\n");
+    try {
+      const res = await fetch(CHAT_EMAIL_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `Website chat: ${d.topic} from ${d.name}`,
+          _template: "table",
+          _captcha: "false",
+          ...(isEmail ? { _replyto: d.contact } : {}),
+          Name: d.name,
+          [isEmail ? "Email" : "Phone / WhatsApp"]: d.contact,
+          Topic: d.topic,
+          Message: d.details.join("\n"),
+          Page: window.location.href,
+          Conversation: transcript,
+        }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) === "false") throw new Error(out.message || res.statusText);
+      setStep("done");
+      say({
         from: "us",
-        text: "Thank you. Tell us a little more: what you have or need, roughly how much, and where you are.",
-      },
-    ]);
+        text: `Thank you, ${d.name.split(" ")[0]}. Your message is with our team, and we will reply to ${d.contact} within one working day.`,
+      });
+    } catch {
+      setStep("failed");
+      say({ from: "us", text: "Sorry, your message didn't go through. Please send it by email or WhatsApp below; your words are already filled in." });
+    }
   };
 
-  const send = () => {
-    const text = draft.trim();
+  const answer = (raw: string) => {
+    const text = raw.trim();
     if (!text) return;
+    const d = data.current;
     setDraft("");
-    setSent(true);
-    setMsgs((m) => [
-      ...m,
-      { from: "you", text },
-      {
-        from: "us",
-        text: "Got it. Our team answers on WhatsApp, so your message reaches a real person. Tap below to send it.",
-      },
-    ]);
+    if (step === "topic") {
+      d.topic = text;
+      say({ from: "you", text }, { from: "us", text: "Thank you. Tell us a little more: what you have or need, roughly how much, and where you are." });
+      setStep("details");
+    } else if (step === "details") {
+      d.details.push(text);
+      say({ from: "you", text }, { from: "us", text: "Got it. What is your name?" });
+      setStep("name");
+    } else if (step === "name") {
+      d.name = text;
+      say({ from: "you", text }, { from: "us", text: `Thanks, ${text.split(" ")[0]}. What email address or WhatsApp number should we reply to?` });
+      setStep("contact");
+    } else if (step === "contact") {
+      if (!EMAIL_RE.test(text) && !PHONE_RE.test(text)) {
+        say({ from: "you", text }, { from: "us", text: "That doesn't look like an email address or phone number. Could you check it?" });
+        return;
+      }
+      d.contact = text;
+      say({ from: "you", text });
+      void deliver();
+    }
+    setTimeout(() => input.current?.focus(), 0);
   };
 
-  const youSaid = msgs.filter((m) => m.from === "you").map((m) => m.text);
-  const waText = `Hello Base Aurum.\n${youSaid.join("\n")}`;
+  const d = data.current;
+  const summary = `Hello Base Aurum.\nTopic: ${d.topic}\n${d.details.join("\n")}\nName: ${d.name}\nReply to: ${d.contact}`;
+  const placeholder: Partial<Record<Step, string>> = {
+    topic: "Or type your question…",
+    details: "Type your message…",
+    name: "Your name",
+    contact: "Email or WhatsApp number",
+  };
+  const typing = step === "topic" || step === "details" || step === "name" || step === "contact";
 
   return (
     <div className="cv-chat">
@@ -293,7 +351,7 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
           <span className="cv-dot" aria-hidden="true" />
           <span>
             <b id="cv-title">Base Aurum</b>
-            <small>Live chat · replies on WhatsApp</small>
+            <small>Live chat · we reply by email or WhatsApp</small>
           </span>
         </div>
         <button className="cv-x" onClick={onClose} aria-label="Close">
@@ -306,39 +364,67 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
             {m.text}
           </p>
         ))}
-        {!topic && (
+        {step === "topic" && (
           <div className="cv-chips">
             {TOPICS.map((t) => (
-              <button key={t} type="button" onClick={() => pick(t)}>
+              <button key={t} type="button" onClick={() => answer(t)}>
                 {t}
               </button>
             ))}
           </div>
         )}
-        {sent && (
-          <a className="pill pill-dark cv-wa" href={`${WHATSAPP_URL}?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer">
-            Continue on WhatsApp ↗
+        {step === "sending" && (
+          <p className="cv-msg us cv-typing" aria-label="Sending">
+            <span />
+            <span />
+            <span />
+          </p>
+        )}
+        {step === "failed" && (
+          <div className="cv-chips">
+            <a className="pill pill-dark" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Website chat: ${d.topic}`)}&body=${encodeURIComponent(summary)}`}>
+              Send by email ↗
+            </a>
+            <a className="pill pill-dark" href={`${WHATSAPP_URL}?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener noreferrer">
+              Send on WhatsApp ↗
+            </a>
+          </div>
+        )}
+        {step === "done" && (
+          <a className="cv-alt" href={`${WHATSAPP_URL}?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener noreferrer">
+            In a hurry? Continue on WhatsApp ↗
           </a>
         )}
       </div>
-      <form
-        className="cv-input"
-        onSubmit={(e) => {
-          e.preventDefault();
-          send();
-        }}
-      >
-        <input
-          data-autofocus
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          placeholder={topic ? "Type your message…" : "Or type your question…"}
-          aria-label="Your message"
-        />
-        <button type="submit" aria-label="Send" disabled={!draft.trim()}>
-          ↑
+      {typing ? (
+        <form
+          className="cv-input"
+          onSubmit={(e) => {
+            e.preventDefault();
+            answer(draft);
+          }}
+        >
+          <input
+            ref={input}
+            data-autofocus
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder={placeholder[step]}
+            aria-label="Your message"
+            inputMode={step === "contact" ? "email" : undefined}
+            autoComplete={step === "name" ? "name" : step === "contact" ? "email" : "off"}
+            maxLength={2000}
+          />
+          <input className="cv-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} name="website" />
+          <button type="submit" aria-label="Send" disabled={!draft.trim()}>
+            ↑
+          </button>
+        </form>
+      ) : (
+        <button type="button" className="cv-done" onClick={onClose}>
+          Close chat
         </button>
-      </form>
+      )}
     </div>
   );
 }

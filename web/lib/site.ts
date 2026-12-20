@@ -28,6 +28,14 @@ export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE_HREF.replace("+", "")
  */
 export const TAWK_EMBED = "";
 
+/**
+ * Where live-chat messages are emailed. The site has no server, so a free
+ * relay (FormSubmit) turns each chat into an email to CONTACT_EMAIL. The very
+ * first message triggers a one-time "Activate" email from FormSubmit to that
+ * inbox: click it once and every later chat arrives as a normal email.
+ */
+export const CHAT_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
 export type MenuItem = { href: string; label: string; note?: string };
 export type MenuGroup = { label: string; items: MenuItem[] };
 
