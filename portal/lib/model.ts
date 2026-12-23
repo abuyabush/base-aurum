@@ -2,6 +2,11 @@
 // we record, what they can submit, and the stages of deals and jobs.
 // Change wording or fields here; the forms and pages follow.
 
+/** The public website, which also holds the full terms and policies. */
+export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100";
+/** The version people agree to when they apply. Match LEGAL_VERSION in web/lib/legal.ts. */
+export const TERMS_VERSION = "Draft 1, 23 December 2026";
+
 export type Field = {
   key: string;
   label: string;
@@ -67,7 +72,7 @@ export const TYPES: Record<MemberType, TypeInfo> = {
   site: {
     label: "Processing-site owner",
     plural: "Processing sites",
-    line: "Owners of leaching or processing plants who want to receive clients or offer spare capacity.",
+    line: "Owners of leaching or processing plants who want to add them to our network and receive more clients.",
     profile: [
       ...COMPANY,
       { key: "role", label: "Are you the owner or the operator?", options: ["Owner", "Operator", "Owner and operator"], required: true },

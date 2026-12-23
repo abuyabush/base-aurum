@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, PORTAL_URL, YOUTUBE_CHANNEL_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, PORTAL_URL, SHOW_LEGAL, YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
             <Link href="/process">Process</Link>
             <Link href="/process#how-we-work">How we work</Link>
             <Link href="/opportunity">Opportunity</Link>
-            <Link href="/about#sites">Our sites</Link>
+            <Link href="/about#sites">Our plants</Link>
             <Link href="/insights">Our blogs</Link>
           </div>
           <div className="f2-col">
@@ -49,8 +49,14 @@ export default function Footer() {
           <p>
             Gold processing and trading are regulated activities and carry commodity-price,
             operational and counterparty risk. Information on this site is general and is not
-            investment, legal or financial advice. Projects described as in development are not
-            operating facilities.
+            investment, legal or financial advice. Partner plants belong to
+            their owners, and availability is confirmed individually.
+            {SHOW_LEGAL && (
+              <>
+                {" "}
+                <Link href="/legal">Terms and policies</Link>
+              </>
+            )}
           </p>
           <span>© 2026 Base Aurum · Nairobi, Kenya</span>
         </div>

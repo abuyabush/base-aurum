@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Door from "@/components/Door";
+import { SITE } from "@/lib/model";
 
 export const metadata: Metadata = { title: "Privacy notice" };
 
@@ -22,6 +23,9 @@ export default function Page() {
           We keep records for as long as they are needed for these purposes and to meet legal duties. You can ask to see,
           correct or delete your information at any time by sending us a message or writing to{" "}
           <a href="mailto:baseaurumafrica@gmail.com">baseaurumafrica@gmail.com</a>. Some records must be kept by law.
+        </p>
+        <p>
+          This is a short summary. The full details are in our <a href={`${SITE}/legal/privacy`}>privacy policy</a>.
         </p>
       </div>
     </Door>

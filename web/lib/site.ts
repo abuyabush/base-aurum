@@ -48,6 +48,13 @@ export const PORTAL_URL =
 export const applyUrl = (type: string) =>
   PORTAL_URL ? `${PORTAL_URL}/apply/${type === "technical" ? "service" : type}` : `/contact?type=${type}`;
 
+/**
+ * The legal pages are drafts for a lawyer to review. Until this is true they
+ * show only on a development copy; the public site says they are on the way.
+ */
+export const LEGAL_READY = false;
+export const SHOW_LEGAL = LEGAL_READY || process.env.NODE_ENV === "development";
+
 export type MenuItem = { href: string; label: string; note?: string };
 export type MenuGroup = { label: string; items: MenuItem[] };
 
@@ -56,7 +63,7 @@ export const MENU: MenuGroup[] = [
   {
     label: "Services",
     items: [
-      { href: "/services/operations", label: "Gold Operations & Processing", note: "Leaching, ore processing, assay" },
+      { href: "/services/operations", label: "Gold Operations & Processing", note: "Plants to rent, processing, assay" },
       { href: "/services/trade", label: "International Gold Trade", note: "Suppliers, refiners and buyers" },
       { href: "/services/network", label: "Mining & Site Network", note: "Mines, ore owners, facilities" },
       { href: "/services/investment", label: "Investment & Project Partnerships", note: "Capital for assessed projects" },
@@ -70,7 +77,7 @@ export const MENU: MenuGroup[] = [
       { href: "/process#how-we-work", label: "How we work", note: "Suitable checks, clear terms" },
       { href: "/services/network#join", label: "Join the network", note: "Six partner categories" },
       { href: "/about", label: "About us", note: "Who we are and what we stand for" },
-      { href: "/about#sites", label: "Our sites", note: "Completed and in development" },
+      { href: "/about#sites", label: "Our plants", note: "Migori, and partners in the region" },
     ],
   },
   {

@@ -8,7 +8,7 @@ import { checkPassword, checkTotp, hashPassword, hashToken } from "@/lib/crypto.
 import { DEMO, now, one, run, tx } from "@/lib/db";
 import { isEmail, text, weakPassword } from "@/lib/form";
 import { sendMail } from "@/lib/mail";
-import { isType, TYPES } from "@/lib/model";
+import { isType, TERMS_VERSION, TYPES } from "@/lib/model";
 import { audit, notifyStaff } from "@/lib/records";
 import type { FormState, User } from "@/lib/types";
 
@@ -25,7 +25,7 @@ export async function apply(_: FormState, f: FormData): Promise<FormState> {
   if (v.about.length < 10) return { error: "Please tell us a little about what you do." };
   const weak = weakPassword(password, v.email);
   if (weak) return { error: weak };
-  if (f.get("agree") !== "yes") return { error: "Please confirm that you have read the privacy notice." };
+  if (f.get("agree") !== "yes") return { error: "Please confirm that you accept the terms and have read the privacy notice." };
   if (!allow(`apply:${await clientIp()}`, 10, 60)) return { error: TOO_MANY };
 
   const pass = await hashPassword(password);
@@ -43,7 +43,7 @@ export async function apply(_: FormState, f: FormData): Promise<FormState> {
     run("INSERT INTO users(email,name,role,member_id,pass,created_at) VALUES(?,?,'member',?,?,?)", v.email, v.contact, m.id, pass, now());
     return m.id;
   });
-  await audit(null, "Applied", `member:${memberId}`, `${v.name}, ${TYPES[type].label}`);
+  await audit(null, "Applied", `member:${memberId}`, `${v.name}, ${TYPES[type].label}. Accepted the terms: ${TERMS_VERSION}`);
   notifyStaff(`New application: ${v.name}`, `/admin/members/${memberId}`);
   if (process.env.STAFF_EMAIL)
     await sendMail(process.env.STAFF_EMAIL, "New Base Aurum network application", `A new application has arrived (${TYPES[type].label}). Sign in to the portal to review it.`);

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllArticles } from "@/lib/articles";
-import { SITE_URL } from "@/lib/site";
+import { legalPages } from "@/lib/legal";
+import { LEGAL_READY, SITE_URL } from "@/lib/site";
 import { SERVICES } from "@/content/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,5 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...articleRoutes];
+  const legalRoutes: MetadataRoute.Sitemap = LEGAL_READY
+    ? legalPages().map((p) => ({ url: `${SITE_URL}/legal/${p.slug}`, changeFrequency: "yearly", priority: 0.3 }))
+    : [];
+
+  return [...staticRoutes, ...serviceRoutes, ...articleRoutes, ...legalRoutes];
 }

@@ -39,7 +39,7 @@ export default function Shell({ user, member, children }: { user: User; member?:
     <div className="shell">
       {DEMO && (
         <p className="demo">
-          Demonstration. Every name and record here is made up. <Link href="/login">Look around as someone else</Link>
+          Demonstration. Every name and record here is made up. <Link href="/demo">Look around as someone else</Link>
         </p>
       )}
       <aside className="side">

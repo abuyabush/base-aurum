@@ -28,8 +28,16 @@ const FAQ = [
     a: "We work across gold processing, mineral sourcing, commercial coordination and strategic partnerships. Our head office is in Nairobi, Kenya.",
   },
   {
-    q: "Where are your sites?",
-    a: "We have two completed leaching sites in Migori County, Kenya. Projects in Tanzania and Uganda are in development and not yet operating.",
+    q: "Can I rent a leaching plant?",
+    a: "Yes. We own two plants in Migori County, Kenya, and rent them to clients in turn. When one client finishes, the plant becomes available to the next. Contact us with your timing and we will confirm when one is free.",
+  },
+  {
+    q: "I need a plant in Tanzania or Uganda. Can you help?",
+    a: "Yes. We work with partner plants there and can look for one that suits you. These plants belong to their owners, and each arrangement is agreed individually.",
+  },
+  {
+    q: "I own a plant. Can I add it to your network?",
+    a: "Yes. Apply as a processing-site owner. Once we have assessed your application, we can contact you when a client needs a plant like yours. It remains your plant.",
   },
   {
     q: "How can I join your partner network?",
@@ -122,11 +130,11 @@ export default function HomePage() {
             <div className="h3-facts">
               <Reveal index={0}>
                 <b>2</b>
-                <span>Completed sites in Kenya</span>
+                <span>Leaching plants of our own in Kenya, for clients to rent</span>
               </Reveal>
               <Reveal index={1}>
                 <b>3</b>
-                <span>Projects in development</span>
+                <span>Countries where we can help you find a plant</span>
               </Reveal>
               <Reveal index={2}>
                 <b>5</b>

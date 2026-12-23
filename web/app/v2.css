@@ -730,4 +730,16 @@ html.cv-lock,html.cv-lock body{overflow:hidden;}
 .n3-in:hover{text-decoration:underline;text-underline-offset:4px;}
 .n3-ends{display:flex;gap:20px;align-items:center;}
 @media (max-width:1000px){.n3-in{display:none;}}
-.s2-head a.u{text-decoration:underline;text-underline-offset:4px;color:var(--ob);}
+.s2-head a.u,.site2 a.u,.f2-base a{text-decoration:underline;text-underline-offset:4px;color:var(--ob);}
+
+/* terms and policies */
+.art2-head.legal2 h1{font-size:clamp(2.6rem,5vw,4.8rem);max-width:18ch;margin-bottom:0;}
+.art2-body.legal2{padding-top:50px;}
+.art2-body.legal2 h2{font-size:1.7rem;margin:44px 0 12px;}
+.art2-body.legal2 p,.art2-body.legal2 li{font-size:1.02rem;line-height:1.75;}
+.art2-body.legal2 p{margin-bottom:16px;}
+.art2-body.legal2 li{margin-bottom:6px;}
+.art2-body.legal2 ul{list-style:disc;}
+.art2-body.legal2 li::marker{color:var(--cg-d);}
+.legal2-draft{border:1px solid var(--cg);border-radius:14px;padding:16px 20px;background:rgba(198,166,107,.1);}
+.rows2 h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;}

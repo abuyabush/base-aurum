@@ -5,8 +5,12 @@
 // Keep wording factual. Every "scope" line says whether it is something we do,
 // something we coordinate with partners, or something we are developing.
 // Never promise stock, prices, returns, payment terms or delivery.
+//
+// Plants: the two in Migori are ours and are rented to clients in turn. We do
+// not leach full time as a company. Plants in Tanzania and Uganda belong to
+// partners; we help clients find one. Availability is always confirmed.
 
-export type Scope = "What we do" | "With partners" | "In development" | "After approval";
+export type Scope = "What we do" | "Our plants" | "With partners" | "In development" | "After approval";
 
 export type Service = {
   id: string;
@@ -36,18 +40,18 @@ export const SERVICES: Service[] = [
     type: "processing",
     n: "01",
     name: "Gold Operations & Processing",
-    line: "The physical side of our business: ore processing, leaching, recovery, assay and operational services.",
+    line: "Leaching plants to rent, ore processing, recovery, assay and operational services.",
     title: "Gold operations, from ore to recovery.",
     summary:
-      "This is where Base Aurum began. We develop and take part in ore processing and leaching operations, and work with mine owners, ore suppliers and operators who need a capable partner on the ground.",
+      "This is where Base Aurum began. We own two leaching plants in Migori County, Kenya, and rent them to clients who have ore to process. When one client finishes, the plant becomes available to the next. If you need a plant somewhere else, we can look for one through our network.",
     img: "/media/field-crew.jpg",
     alt: "A site crew feeding ore through a crusher onto a washing channel",
-    forWho: ["Mine owners and operators", "Ore owners and suppliers", "Processing-site operators"],
+    forWho: ["Ore owners who need a plant", "Mine owners and operators", "Plant owners who want more clients"],
     scope: [
       {
-        title: "Ore processing and leaching",
-        body: "Recovering gold from ore through leaching, starting from our base in Migori County, Kenya.",
-        status: "What we do",
+        title: "Leaching plants to rent",
+        body: "Two plants in Migori County, Kenya, used by clients in turn. Tell us about your ore and timing, and we will confirm when a plant is free.",
+        status: "Our plants",
       },
       {
         title: "Assay and operational services",
@@ -55,15 +59,18 @@ export const SERVICES: Service[] = [
         status: "With partners",
       },
       {
-        title: "New processing sites",
-        body: "Planning and coordinating further sites in the region. These are not yet operating.",
-        status: "In development",
+        title: "Plants in Tanzania and Uganda",
+        body: "We can help you find a suitable leaching plant through partners in our network. These plants belong to their owners.",
+        status: "With partners",
       },
     ],
-    topics: ["Having ore processed", "Operating a site together", "Developing a new processing site"],
-    feeds: { to: "trade", text: "Recovered gold can move on to buyers through our trade work." },
-    cta: "Discuss processing",
-    links: [{ href: "/process", label: "How processing works" }],
+    topics: ["Renting a plant in Migori", "Finding a plant in Tanzania or Uganda", "Adding your own plant to our network"],
+    feeds: { to: "trade", text: "Clients who recover gold can ask about buyers through our trade work." },
+    cta: "Ask about a plant",
+    links: [
+      { href: "/about#sites", label: "See our plants" },
+      { href: "/process", label: "How processing works" },
+    ],
   },
   {
     id: "trade",
@@ -114,7 +121,7 @@ export const SERVICES: Service[] = [
     line: "A private network of mines, ore owners, leaching facilities, processing sites and mining operators.",
     title: "A private network of mines and sites.",
     summary:
-      "Base Aurum is developing a curated network of mineral producers, mine owners, gold suppliers, processing-site owners and operators. We welcome enquiries from suitable parties interested in operational collaboration, sourcing relationships and commercial opportunities.",
+      "Base Aurum is developing a curated network of mineral producers, mine owners, gold suppliers, processing-site owners and operators. Plant owners are welcome to add their plants, so that together we can serve more clients in more places.",
     img: "/media/field-shaft.jpg",
     alt: "Miners working a shaft, with a ladder and water pump",
     forWho: ["Mine owners and mining groups", "Ore owners and gold holders", "Leaching and processing-site owners"],
@@ -123,6 +130,11 @@ export const SERVICES: Service[] = [
         title: "Assessing each applicant",
         body: "We speak with every prospective partner and review the information relevant to them.",
         status: "What we do",
+      },
+      {
+        title: "More plants, more clients",
+        body: "Owners can add a plant to our network. When a client needs one that fits, we get in touch. The plant stays yours.",
+        status: "With partners",
       },
       {
         title: "Introductions",
@@ -135,10 +147,10 @@ export const SERVICES: Service[] = [
         status: "After approval",
       },
     ],
-    topics: ["Joining the network", "Offering spare processing capacity", "Finding an operating or commercial partner"],
-    feeds: { to: "operations", text: "Members bring the ore, sites and capacity that our operations work with." },
+    topics: ["Joining the network", "Adding your plant to our network", "Finding an operating or commercial partner"],
+    feeds: { to: "operations", text: "Members bring the ore, and the plants that give clients more places to process it." },
     cta: "Choose your category",
-    links: [{ href: "/about#sites", label: "Our sites and regions" }],
+    links: [{ href: "/about#sites", label: "Our plants and regions" }],
   },
   {
     id: "investment",
@@ -164,8 +176,8 @@ export const SERVICES: Service[] = [
         status: "With partners",
       },
       {
-        title: "Regional projects",
-        body: "Projects being developed beyond our completed sites in Kenya.",
+        title: "Growing the plant network",
+        body: "Improving plants and adding new ones, so that more clients can be served.",
         status: "In development",
       },
     ],
@@ -229,7 +241,7 @@ export const MEMBERS: { type: string; name: string; body: string; img: string; a
   {
     type: "site",
     name: "Leaching and processing-site owners",
-    body: "Owners of existing plants who want to receive clients or offer spare capacity.",
+    body: "Owners of existing plants who want to add them to our network and receive more clients.",
     img: "/assets/ore-handling.jpg",
     alt: "Ore being handled at a processing site",
   },

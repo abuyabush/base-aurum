@@ -5,7 +5,7 @@ import { apply } from "@/actions/account";
 import Door from "@/components/Door";
 import Form from "@/components/Form";
 import { Input } from "@/components/ui";
-import { isType, TYPES } from "@/lib/model";
+import { isType, SITE, TYPES } from "@/lib/model";
 
 export const metadata: Metadata = { title: "Apply to join" };
 
@@ -54,8 +54,12 @@ export default async function Page({ params }: { params: Promise<{ type: string 
             I have read the{" "}
             <Link href="/privacy" target="_blank">
               privacy notice
-            </Link>{" "}
-            and the information I give is true.
+            </Link>
+            , I accept the{" "}
+            <a href={`${SITE}/legal/network-terms`} target="_blank" rel="noopener">
+              membership terms
+            </a>
+            , and the information I give is true.
           </span>
         </label>
       </Form>

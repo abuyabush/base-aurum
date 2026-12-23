@@ -3,33 +3,36 @@ import Image from "next/image";
 import PageHead from "@/components/PageHead";
 import Closing from "@/components/Closing";
 import Contours from "@/components/Contours";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
+import { applyUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   alternates: { canonical: "/about" },
   description:
-    "Base Aurum is a gold company headquartered in Nairobi, Kenya, with completed leaching sites at Nyatike and Rakwaro in Migori County and projects in development in Tanzania and Uganda.",
+    "Base Aurum is a gold company headquartered in Nairobi, Kenya, with two leaching plants for rent in Migori County and partner plants in Tanzania and Uganda.",
 };
 
 const READING = [
-  { title: "Base Aurum sites", body: "Sites we have completed and are directly involved in. Both are in Migori County, Kenya." },
-  { title: "Projects in development", body: "Planned sites that are not yet operating." },
-  { title: "Partner network", body: "Independent mines, suppliers and facilities. They belong to their owners, not to us." },
-  { title: "Sourcing regions", body: "Areas where commercial relationships exist or are being explored. They are not our facilities." },
+  { title: "Tell us what you need", body: "The ore you have, the country, and roughly when you want to start." },
+  { title: "We confirm a plant", body: "One of ours in Migori if it is free, or a partner plant that suits you." },
+  { title: "You use it", body: "The arrangement is agreed in writing before work starts, and covers your period of use." },
+  { title: "The next client follows", body: "When you finish, the plant is handed back and becomes available again." },
 ];
 
 const REGIONS = [
-  { flag: "Kenya", rg: "Migori County and the Kakamega goldfields.", tg: "Head office and sites" },
-  { flag: "Tanzania", rg: "Geita and the Lake Victoria Goldfields.", tg: "Project in development" },
-  { flag: "Uganda", rg: "Karamoja, Mubende and Busia gold regions.", tg: "Project in development" },
-  { flag: "Central Africa and Sudan", rg: "Regions of commercial interest, approached with additional due diligence.", tg: "Region of interest" },
+  { flag: "Kenya", rg: "Migori County and the Kakamega goldfields.", tg: "Head office and our plants" },
+  { flag: "Tanzania", rg: "Geita and the Lake Victoria Goldfields.", tg: "Partner plants" },
+  { flag: "Uganda", rg: "Karamoja, Mubende and Busia gold regions.", tg: "Partner plants" },
+  { flag: "South Sudan", rg: "A region of commercial interest, approached with additional due diligence.", tg: "Region of interest" },
+  { flag: "DR Congo", rg: "A region of commercial interest, approached with additional due diligence.", tg: "Region of interest" },
 ];
 
 const COMMITMENTS = [
   { title: "Environmental rules", body: "We aim to meet the environmental requirements that apply wherever we work." },
-  { title: "Careful chemistry", body: "Treating process residues is part of how a responsible leaching site should run." },
+  { title: "Careful chemistry", body: "Treating process residues is part of how a responsible leaching plant should run." },
   { title: "Water", body: "We aim to reuse process water and to monitor local water sources." },
   { title: "Alternatives to mercury", body: "We support recovery methods that reduce mercury use in artisanal mining." },
   { title: "Local jobs", body: "We intend to give people from host communities priority when hiring." },
@@ -154,12 +157,12 @@ export default function AboutPage() {
             <div className="v2-head">
               <span className="label">Our footprint</span>
               <h2>
-                Two completed sites. <em>Three in development.</em>
+                Two plants of our own. <em>More through partners.</em>
               </h2>
             </div>
             <p>
-              Headquartered in Nairobi. Two leaching sites are completed in Kenya&apos;s Migori County;
-              three more are in development in Tanzania and Uganda and are not yet operating.
+              We own two leaching plants in Kenya&apos;s Migori County and rent them to clients in turn.
+              If you need a plant in Tanzania or Uganda, we can help you find one through our network.
             </p>
           </div>
 
@@ -173,77 +176,93 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <p className="tier2">Base Aurum sites · Kenya</p>
+          <p className="tier2">Our plants · Kenya</p>
           <div className="sites2">
             <Reveal className="site2">
               <div className="fig2">
-                <Image src="/assets/ore-handling.jpg" alt="Ore handling at the Nyatike (Osiri) site" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+                <Image src="/assets/ore-handling.jpg" alt="Miners bagging ore in the Migori gold belt" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+                <span className="cap">The surrounding gold belt</span>
               </div>
-              <span className="st">Completed</span>
+              <span className="st">For rent</span>
               <h3>Nyatike (Osiri)</h3>
               <span className="loc">Osiri · Nyatike, Migori County, Kenya</span>
               <p>
-                Our first leaching site, in the heart of the Migori Greenstone Belt.
+                Our first leaching plant, in the heart of the Migori Greenstone Belt.
               </p>
               <dl>
                 <div>
-                  <dt>Capability</dt>
-                  <dd>Gold-bearing ore processing and leaching</dd>
+                  <dt>Used for</dt>
+                  <dd>Processing and leaching gold-bearing ore</dd>
                 </div>
                 <div>
-                  <dt>Catchment</dt>
-                  <dd>Artisanal miners across the Nyatike area</dd>
+                  <dt>How it works</dt>
+                  <dd>Rented to clients in turn</dd>
                 </div>
                 <div>
-                  <dt>Status</dt>
-                  <dd>Completed</dd>
+                  <dt>Availability</dt>
+                  <dd>
+                    <Link className="u" href="/contact?type=processing">
+                      Ask when it is next free
+                    </Link>
+                  </dd>
                 </div>
               </dl>
             </Reveal>
             <Reveal index={1} className="site2">
               <div className="fig2">
-                <Image src="/assets/miners-belt.jpg" alt="The gold belt near the Rakwaro site, Rongo" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+                <Image src="/assets/miners-belt.jpg" alt="Miners at work in the Migori gold belt" fill sizes="(max-width: 980px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+                <span className="cap">The surrounding gold belt</span>
               </div>
-              <span className="st">Completed</span>
+              <span className="st">For rent</span>
               <h3>Rakwaro</h3>
               <span className="loc">Rakwaro · Rongo Constituency, Migori County, Kenya</span>
-              <p>A leaching site for gold-bearing ore from the surrounding belt.</p>
+              <p>Our second leaching plant, for gold-bearing ore from the surrounding belt.</p>
               <dl>
                 <div>
-                  <dt>Capability</dt>
-                  <dd>Gold-bearing ore processing and leaching</dd>
+                  <dt>Used for</dt>
+                  <dd>Processing and leaching gold-bearing ore</dd>
                 </div>
                 <div>
-                  <dt>Catchment</dt>
-                  <dd>Miners and ore suppliers in the Rongo area</dd>
+                  <dt>How it works</dt>
+                  <dd>Rented to clients in turn</dd>
                 </div>
                 <div>
-                  <dt>Status</dt>
-                  <dd>Completed</dd>
+                  <dt>Availability</dt>
+                  <dd>
+                    <Link className="u" href="/contact?type=processing">
+                      Ask when it is next free
+                    </Link>
+                  </dd>
                 </div>
               </dl>
             </Reveal>
           </div>
 
-          <p className="tier2 later">Projects in development · Not yet operating</p>
+          <p className="tier2 later">Through our network · Plants owned by our partners</p>
           <ol className="rows2">
             <li>
+              <span className="n">01</span>
+              <h3>Tanzania</h3>
+              <p>Need a leaching plant in Tanzania? We can look for a suitable one among our partners.</p>
+              <Link href="/contact?type=processing" className="tag">
+                Find a plant ↗
+              </Link>
+            </li>
+            <li>
+              <span className="n">02</span>
+              <h3>Uganda</h3>
+              <p>The same in Uganda: tell us what you need, and we will confirm what is available.</p>
+              <Link href="/contact?type=processing" className="tag">
+                Find a plant ↗
+              </Link>
+            </li>
+            <li>
               <span className="n">03</span>
-              <h3>Geita site</h3>
-              <p>A processing site in Tanzania&apos;s Geita region, part of the Lake Victoria Goldfields.</p>
-              <span className="tag">Geita, Tanzania</span>
-            </li>
-            <li>
-              <span className="n">04</span>
-              <h3>Karamoja site</h3>
-              <p>A leaching and processing site in north-eastern Uganda&apos;s artisanal gold region.</p>
-              <span className="tag">Karamoja, Uganda</span>
-            </li>
-            <li>
-              <span className="n">05</span>
-              <h3>A further site</h3>
-              <p>A third regional site in planning as the processing network grows.</p>
-              <span className="tag">Tanzania &amp; Uganda</span>
+              <h3>Your plant</h3>
+              <p>Own a plant? Add it to our network, so that together we can serve more clients. It remains yours.</p>
+              <Link href={applyUrl("site")} className="tag">
+                Add your plant ↗
+              </Link>
             </li>
           </ol>
         </div>
@@ -289,7 +308,7 @@ export default function AboutPage() {
             <div className="v2-head">
               <span className="label">See for yourself</span>
               <h2>
-                Inside a Base Aurum <em>site.</em>
+                Inside a leaching <em>plant.</em>
               </h2>
             </div>
           </div>
@@ -309,7 +328,7 @@ export default function AboutPage() {
                 Responsible work, <em>shared value.</em>
               </h2>
             </div>
-            <p>What we are working towards at our sites and in the communities around them.</p>
+            <p>What we are working towards at our plants and in the communities around them.</p>
           </div>
           <div className="cols2">
             {COMMITMENTS.map((c, i) => (

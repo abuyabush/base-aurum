@@ -115,7 +115,8 @@ try {
     await sees("at least 12");
     await send("Save password", { password: secret.admin, again: secret.admin });
     await at("/login");
-    await hides("Look around the demonstration");
+    await hides("demonstration copy");
+    assert.equal((await fetch(BASE + "/demo")).status, 404);
     await open(l);
     await send("Save password", { password: secret.admin, again: secret.admin });
     await sees("already used");

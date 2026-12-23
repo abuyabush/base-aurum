@@ -10,7 +10,7 @@ settle trades.
 ## Look around on this computer
 
 Double-click `start-portal-demo.cmd`, or run `npm run demo` and open
-http://localhost:3101. Choose a person on the sign-in page. All names are made
+http://localhost:3101/demo, then choose a person. All names are made
 up and kept in `data/demo`, apart from any real records.
 `npm run demo -- --fresh` starts the example again.
 
@@ -31,7 +31,25 @@ up and kept in `data/demo`, apart from any real records.
 
 Wording, profile questions, checks and stages are all in `lib/model.ts`.
 
-## Real use
+## Your own administrator login, on this computer
+
+Double-click `start-portal.cmd`. The first time, it asks for your email address
+and name, then opens a page where you choose a password and connect an
+authenticator app on your phone. It uses the real database in `data/` and runs
+at http://localhost:3103, so only this computer can open it. The demonstration
+can run at the same time. Lost password or phone: `start-portal.cmd --reset`.
+
+To take the records to the server later, stop it and copy the `data` folder
+there (`PORTAL_DATA`). Your login goes with it. Until then, back up `data`.
+
+## Terms and policies
+
+The full texts are in `../web/content/legal`. When their version changes, change
+`TERMS_VERSION` in `lib/model.ts` too: it is recorded with every application.
+They must be reviewed, and `LEGAL_READY` set in `../web/lib/site.ts`, before
+real people apply.
+
+## Real use on a server
 
 Needs Node 24 or newer.
 

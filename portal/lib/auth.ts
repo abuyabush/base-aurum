@@ -8,7 +8,8 @@ import type { Member, User } from "./types";
 
 const SECURE = (process.env.PORTAL_URL ?? "").startsWith("https://");
 // The __Host- prefix stops other subdomains from setting this cookie.
-const COOKIE = SECURE ? "__Host-ba" : "ba";
+// The demonstration has its own, so both copies can be open on one computer.
+const COOKIE = SECURE ? "__Host-ba" : DEMO ? "ba-demo" : "ba";
 const HOUR = 3_600_000;
 const LIFETIME = 12 * HOUR; // sign in again after this long
 const IDLE = 2 * HOUR; // or after this long without activity

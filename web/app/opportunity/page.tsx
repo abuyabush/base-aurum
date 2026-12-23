@@ -17,7 +17,7 @@ const WHY_NOW = [
   { title: "Regulation is moving", body: "Kenya has reopened mining licences after a long freeze, giving formal operators a path forward." },
   { title: "Processing is scarce", body: "Many mining communities still have little access to formal processing and testing." },
   { title: "Buyers want clarity", body: "International buyers increasingly ask where gold comes from and who has handled it." },
-  { title: "We have a base", body: "Our completed sites in Migori County give us practical experience to build on." },
+  { title: "We have a base", body: "Our two plants in Migori County are already used by clients, which gives us practical experience to build on." },
 ];
 
 const AREAS = [

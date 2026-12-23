@@ -48,7 +48,7 @@ export default function ContactPage() {
               <div>
                 <dt>Where we operate</dt>
                 <dd className="sm">
-                  Completed sites in Migori, Kenya. Projects in development in Tanzania and Uganda.
+                  Our own plants in Migori, Kenya. Partner plants in Tanzania and Uganda.
                 </dd>
               </div>
             </dl>

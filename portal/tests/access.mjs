@@ -18,7 +18,7 @@ function session(userId, mfa = 1, hours = 1) {
   const now = new Date().toISOString();
   db.prepare("INSERT INTO sessions(hash,user_id,mfa,created_at,seen_at,expires_at) VALUES(?,?,?,?,?,?)").run(hashToken(t), userId, mfa, now, now, new Date(Date.now() + hours * 3.6e6).toISOString());
   made.push(hashToken(t));
-  return `ba=${t}`;
+  return `ba-demo=${t}`;
 }
 const get = async (path, cookie = "") => {
   const r = await fetch(BASE + path, { headers: { cookie }, redirect: "manual" });
@@ -36,7 +36,7 @@ const ONLY_ADMIN = ["/admin/team", "/admin/emails", "/admin/export"];
 
 describe("access", { concurrency: 4 }, () => {
 test("visitors only reach the public pages", async () => {
-  for (const p of ["/login", "/apply", "/apply/buyer", "/forgot", "/privacy"]) assert.equal((await get(p)).status, 200, p);
+  for (const p of ["/login", "/demo", "/apply", "/apply/buyer", "/forgot", "/privacy"]) assert.equal((await get(p)).status, 200, p);
   for (const p of [...MEMBER, ...ADMIN, "/admin/team", "/admin/emails"]) {
     const r = await get(p);
     assert.ok(r.to.endsWith("/login") || /NEXT_REDIRECT;[^"]*\/login/.test(r.body), p);
@@ -46,7 +46,7 @@ test("visitors only reach the public pages", async () => {
 });
 
 test("a made-up or expired session gets nothing", async () => {
-  for (const c of ["ba=nonsense", session(admin.id, 1, -1)]) assert.ok(!(await get("/admin", c)).body.includes("Sign out"));
+  for (const c of ["ba-demo=nonsense", session(admin.id, 1, -1)]) assert.ok(!(await get("/admin", c)).body.includes("Sign out"));
 });
 
 test("a session waiting for its second step gets nothing", async () => {
