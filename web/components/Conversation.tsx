@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { CHAT_EMAIL_ENDPOINT, CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WEB3FORMS_KEY, WHATSAPP_URL } from "@/lib/site";
+import { sendEmail } from "@/lib/sendEmail";
+import { CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WHATSAPP_URL } from "@/lib/site";
 
 /*
  * "Start a conversation": one panel, opened from any start button on the
@@ -12,7 +13,7 @@ import { CHAT_EMAIL_ENDPOINT, CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WEB3FORM
  * Live chat: if TAWK_EMBED (lib/site.ts) is set, the staffed Tawk.to chat
  * opens. Otherwise a built-in chat panel takes the visitor's question, name
  * and reply address, and emails the conversation to the team (see
- * CHAT_EMAIL_ENDPOINT in lib/site.ts).
+ * lib/sendEmail.ts).
  */
 
 type Ctx = { open: () => void };
@@ -273,26 +274,19 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
       .map((m) => `${m.from === "us" ? "Base Aurum" : d.name || "Visitor"}: ${m.text}`)
       .join("\n");
     try {
-      if (!WEB3FORMS_KEY) throw new Error("chat email not set up");
-      const res = await fetch(CHAT_EMAIL_ENDPOINT, {
-        method: "POST",
-        signal: AbortSignal.timeout(20000),
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Website chat: ${d.topic} from ${d.name}`,
-          from_name: "Base Aurum website chat",
-          ...(isEmail ? { replyto: d.contact } : {}),
+      await sendEmail({
+        subject: `Website chat: ${d.topic} from ${d.name}`,
+        fromName: "Base Aurum website chat",
+        replyTo: isEmail ? d.contact : undefined,
+        fields: {
           Name: d.name,
           [isEmail ? "Email" : "Phone / WhatsApp"]: d.contact,
           Topic: d.topic,
           Message: d.details.join("\n"),
           Page: window.location.href,
           Conversation: transcript,
-        }),
+        },
       });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.success !== true) throw new Error(out.message || res.statusText);
       setStep("done");
       say({
         from: "us",

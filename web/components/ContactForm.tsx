@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { sendEmail } from "@/lib/sendEmail";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import Reveal from "./Reveal";
 
 export const ENQUIRY_TYPES = [
@@ -28,9 +29,9 @@ const HINTS: Record<string, string> = {
 type Errors = Partial<Record<"name" | "email" | "type" | "message", string>>;
 
 /**
- * Enquiry form. The site is a static export with no server, so a valid
- * submission opens the visitor's email app with the message filled in
- * (see README "Contact form"). A hidden honeypot field drops most bots.
+ * Enquiry form. A valid submission is emailed to the team (lib/sendEmail.ts).
+ * If that fails, the form keeps the visitor's text and offers email and
+ * WhatsApp with it filled in. A hidden honeypot field drops most bots.
  */
 export default function ContactForm() {
   const typeRef = useRef<HTMLSelectElement>(null);
@@ -44,10 +45,13 @@ export default function ContactForm() {
   }, []);
   const [type, setType] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [sentTo, setSentTo] = useState("");
+  const [backup, setBackup] = useState({ subject: "", body: "" });
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "sending") return;
     const data = new FormData(e.currentTarget);
     const v = (k: string) => String(data.get(k) ?? "").trim();
 
@@ -62,35 +66,41 @@ export default function ContactForm() {
     if (Object.keys(next).length) return;
 
     const type = ENQUIRY_TYPES.find((t) => t.value === v("type"))?.label ?? "General enquiry";
-    const subject = encodeURIComponent(`Base Aurum enquiry: ${type} from ${v("name")}`);
-    const body = encodeURIComponent(
+    const subject = `Website enquiry: ${type} from ${v("name")}`;
+    const fields = Object.fromEntries(
       [
-        `Name: ${v("name")}`,
-        `Company: ${v("company")}`,
-        `Email: ${v("email")}`,
-        `Telephone: ${v("phone")}`,
-        `Country: ${v("country")}`,
-        `Enquiry type: ${type}`,
-        "",
-        v("message"),
-      ].join("\n")
+        ["Name", v("name")],
+        ["Company", v("company")],
+        ["Email", v("email")],
+        ["Telephone", v("phone")],
+        ["Country", v("country")],
+        ["Enquiry type", type],
+        ["Message", v("message")],
+      ].filter(([, value]) => value)
     );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setStatus("sending");
+    try {
+      await sendEmail({ subject, fromName: "Base Aurum website form", replyTo: v("email"), fields });
+      setSentTo(v("email"));
+      setStatus("sent");
+    } catch {
+      setBackup({ subject, body: Object.entries(fields).map(([k, value]) => `${k}: ${value}`).join("\n") });
+      setStatus("failed");
+    }
   }
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <Reveal index={1} className="form-card form-done" >
         <span className="eyebrow">Thank you</span>
-        <h3>Your message is ready to send.</h3>
+        <h3>Your enquiry has been sent.</h3>
         <p>
-          Your email app has opened with the enquiry filled in. Press send there and we will
-          reply, usually within two working days. If nothing opened, write to us at{" "}
+          It is with our team now. We will reply to {sentTo}, usually within two working days.
+          If you need to add anything, write to us at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
-        <button type="button" className="text-link" onClick={() => setSent(false)}>
-          Edit the enquiry
+        <button type="button" className="text-link" onClick={() => { setType(""); setStatus("idle"); }}>
+          Send another enquiry
         </button>
       </Reveal>
     );
@@ -159,10 +169,22 @@ export default function ContactForm() {
           <textarea id="message" name="message" placeholder={HINTS[type] ?? "Choose an enquiry type, then tell us what you need."} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} />
           {err("message")}
         </div>
-        <button type="submit" className="btn btn-clay">
-          Send enquiry
+        <button type="submit" className="btn btn-clay" aria-disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
-        <p className="form-note">Submitting opens your email app with the enquiry ready to send to {CONTACT_EMAIL}.</p>
+        {status === "failed" ? (
+          <div className="form-fail" role="alert">
+            <p>Sorry, your enquiry didn&apos;t go through. Try again, or send it another way; your words are already filled in.</p>
+            <a className="pill pill-dark" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(backup.subject)}&body=${encodeURIComponent(backup.body)}`}>
+              Send by email ↗
+            </a>
+            <a className="pill pill-dark" href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Hello Base Aurum.\n${backup.body}`)}`} target="_blank" rel="noopener noreferrer">
+              Send on WhatsApp ↗
+            </a>
+          </div>
+        ) : (
+          <p className="form-note">Your enquiry goes straight to our team, and we reply to the email address you give.</p>
+        )}
       </form>
     </Reveal>
   );

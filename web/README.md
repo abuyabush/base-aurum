@@ -87,10 +87,10 @@ last frame as a still and the chapters as a list.
 
 ## Contact form
 
-`components/ContactForm.tsx` currently opens the visitor's email client via
-a `mailto:` link (no backend, works with zero configuration). To collect
-submissions server-side instead, swap the submit handler for a POST to a
-Formspree endpoint or a Resend-backed API route (`app/api/contact/route.ts`).
+The contact form and the built-in live chat both send through
+`lib/sendEmail.ts`, which posts to Web3Forms; it emails the message to the
+inbox that owns `WEB3FORMS_KEY` (`lib/site.ts`). If a send fails, the visitor
+is offered email and WhatsApp links with their text already filled in.
 
 ## 3D experience
 

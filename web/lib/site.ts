@@ -29,14 +29,14 @@ export const WHATSAPP_URL = `https://wa.me/${CONTACT_PHONE_HREF.replace("+", "")
 export const TAWK_EMBED = "";
 
 /**
- * Live-chat messages are emailed to the inbox that owns this key. The site
- * has no server, so a free relay (Web3Forms) turns each chat into an email.
+ * Live-chat messages and contact-form enquiries are emailed to the inbox that owns this key. The site
+ * has no server, so a free relay (Web3Forms) turns each one into an email.
  * Get a key at https://web3forms.com (enter the company email; the key
  * arrives there) and paste it here. It is safe to publish: it can only send
  * to that one inbox.
  */
 export const WEB3FORMS_KEY = "3d934604-973c-427b-ae77-1cbab9258a73";
-export const CHAT_EMAIL_ENDPOINT = "https://api.web3forms.com/submit";
+export const RELAY_ENDPOINT = "https://api.web3forms.com/submit";
 
 export type MenuItem = { href: string; label: string; note?: string };
 export type MenuGroup = { label: string; items: MenuItem[] };
