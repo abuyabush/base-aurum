@@ -35,7 +35,7 @@ export const TAWK_EMBED = "";
  * arrives there) and paste it here. It is safe to publish: it can only send
  * to that one inbox.
  */
-export const WEB3FORMS_KEY = "";
+export const WEB3FORMS_KEY = "3d934604-973c-427b-ae77-1cbab9258a73";
 export const CHAT_EMAIL_ENDPOINT = "https://api.web3forms.com/submit";
 
 export type MenuItem = { href: string; label: string; note?: string };
