@@ -29,7 +29,7 @@ const MARKET = [
 const REVENUE = [
   { title: "Ore processing", body: "Miners bring ore; we leach, extract the gold and return product, minus a processing fee." },
   { title: "Laboratory and assay", body: "Fire-assay, spectroscopic and density testing for miners, traders and buyers." },
-  { title: "Gold purchase and resale", body: "We buy processed gold at transparent, price-linked rates and resell to licensed dealers and exporters." },
+  { title: "Gold purchase and resale", body: "We buy processed gold on fair, agreed terms and resell to licensed dealers and exporters." },
 ];
 
 const PARTNERS = [

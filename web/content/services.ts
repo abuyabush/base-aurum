@@ -77,7 +77,7 @@ export const JOURNEYS: Journey[] = [
     offers: [
       {
         title: "Gold supply enquiries",
-        body: "Sell gold to Base Aurum at transparent prices linked to the international gold price.",
+        body: "Sell your gold to Base Aurum. Prices are discussed with you directly and fairly.",
       },
       {
         title: "Mineral sourcing",

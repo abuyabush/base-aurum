@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const FLOW = [
-  { title: "Ore acquisition", body: "Gold-bearing ore is bought from local artisanal miners at transparent rates linked to the international gold price.", tag: "Sourcing" },
+  { title: "Ore acquisition", body: "Gold-bearing ore is bought from local artisanal miners, with rates discussed directly and fairly.", tag: "Sourcing" },
   { title: "Crushing & milling", body: "Ore is crushed and milled into a fine powder, jaw crusher then ball mill, to expose the gold.", tag: "Preparation" },
   { title: "Leaching (CIL)", body: "Milled ore moves through a carbon-in-leach tank cascade, where the gold dissolves into solution.", tag: "Carbon-in-leach" },
   { title: "Carbon adsorption", body: "Activated carbon adsorbs the dissolved gold directly from the leach solution.", tag: "Recovery" },

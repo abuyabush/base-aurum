@@ -67,9 +67,9 @@ export default function AboutPage() {
           <Reveal className="prose2">
             <p>
               Gold is one of the oldest and most liquid markets on earth, yet the <strong>trade</strong>{" "}
-              in African gold still runs largely on paper, handshakes and blind faith. Fake-gold and
-              advance-fee fraud keep legitimate buyers away, while honest producers are treated as
-              guilty until proven innocent.
+              in African gold still runs largely on paper, handshakes and blind faith. Fraud
+              keeps legitimate buyers away, while honest producers are treated as guilty until proven
+              innocent.
             </p>
             <p>
               Base Aurum exists to close that gap. We began in <strong>Nyatike, Migori County</strong>,
@@ -80,7 +80,7 @@ export default function AboutPage() {
             <p>
               Most of that gold is still recovered with rudimentary crushing and mercury, then sold
               raw to middlemen far below its value. We professionalise that chain: proper processing,
-              reliable testing, transparent rates and traceable provenance.
+              reliable testing, fair dealing and traceable provenance.
             </p>
           </Reveal>
         </div>
