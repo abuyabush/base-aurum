@@ -36,6 +36,11 @@ Before the first run, confirm the server address and that nginx's `root` is
 `/var/www/baseaurum.com/current` (set `DEPLOY_ROOT` if the parent folder
 differs). The SSH user must be able to write to that parent folder.
 
+Once the private network (`portal/`) is online, add
+`NEXT_PUBLIC_PORTAL_URL=https://portal.baseaurum.com` in front of that command.
+Without it the site shows no member sign-in, and applications use the contact
+form.
+
 The script:
 
 1. builds the site and stops if a main page is missing;

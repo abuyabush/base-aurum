@@ -8,6 +8,7 @@ import Contours from "@/components/Contours";
 import Reveal from "@/components/Reveal";
 import ServiceRows from "@/components/ServiceRows";
 import { MEMBERS, SERVICES, TERMS_SHORT } from "@/content/services";
+import { applyUrl, PORTAL_URL } from "@/lib/site";
 
 // The same simple start for every service; only the first step differs.
 const START = [
@@ -52,6 +53,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const s = SERVICES.find((x) => x.id === params.slug);
   if (!s) notFound();
   const isNetwork = s.id === "network";
+  const next = SERVICES.find((x) => x.id === s.feeds.to)!;
 
   return (
     <div className="v2">
@@ -113,6 +115,13 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                   ))}
                 </ul>
               </div>
+              <div className="svc2-block feeds">
+                <span className="label">How it connects</span>
+                <p>
+                  {s.feeds.text}{" "}
+                  <Link href={`/services/${next.id}`}>{next.name} →</Link>
+                </p>
+              </div>
               <div className="svc2-block">
                 <span className="label">How to start</span>
                 <ol className="steps2">
@@ -140,12 +149,18 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                 <p>
                   Choose the category that fits you and send a short application. Every applicant is
                   assessed individually.
+                  {PORTAL_URL && (
+                    <>
+                      {" "}
+                      Already a member? <a className="u" href={`${PORTAL_URL}/login`}>Sign in</a>
+                    </>
+                  )}
                 </p>
               </div>
               <ol className="mem-rows">
                 {MEMBERS.map((m, i) => (
                   <li key={m.type}>
-                    <Link href={`/contact?type=${m.type}`}>
+                    <Link href={applyUrl(m.type)}>
                       <span className="mem-img">
                         <Image src={m.img} alt={m.alt} fill sizes="120px" style={{ objectFit: "cover" }} />
                       </span>

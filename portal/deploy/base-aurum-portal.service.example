@@ -1,0 +1,20 @@
+# /etc/systemd/system/base-aurum-portal.service
+[Unit]
+Description=Base Aurum private network
+After=network.target
+
+[Service]
+User=baportal
+WorkingDirectory=/opt/base-aurum-portal
+ExecStart=/usr/bin/npm start
+Environment=NODE_ENV=production
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/base-aurum-portal /opt/base-aurum-portal/.next
+
+[Install]
+WantedBy=multi-user.target

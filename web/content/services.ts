@@ -6,7 +6,7 @@
 // something we coordinate with partners, or something we are developing.
 // Never promise stock, prices, returns, payment terms or delivery.
 
-export type Scope = "What we do" | "With partners" | "In development";
+export type Scope = "What we do" | "With partners" | "In development" | "After approval";
 
 export type Service = {
   id: string;
@@ -24,23 +24,25 @@ export type Service = {
   scope: { title: string; body: string; status: Scope }[];
   /** What a visitor can contact us about. */
   topics: string[];
+  /** How this area supports another one. */
+  feeds: { to: string; text: string };
   cta: string;
   links: { href: string; label: string }[];
 };
 
 export const SERVICES: Service[] = [
   {
-    id: "processing",
+    id: "operations",
     type: "processing",
     n: "01",
-    name: "Gold processing & operations",
-    line: "Ore processing, leaching and operational collaboration for mine owners, ore suppliers and operators.",
-    title: "Turning gold-bearing ore into lasting value.",
+    name: "Gold Operations & Processing",
+    line: "The physical side of our business: ore processing, leaching, recovery, assay and operational services.",
+    title: "Gold operations, from ore to recovery.",
     summary:
-      "We develop and take part in ore processing and leaching operations, and work with mine owners, ore suppliers and operators who need a capable processing partner.",
+      "This is where Base Aurum began. We develop and take part in ore processing and leaching operations, and work with mine owners, ore suppliers and operators who need a capable partner on the ground.",
     img: "/media/field-crew.jpg",
     alt: "A site crew feeding ore through a crusher onto a washing channel",
-    forWho: ["Mine owners and operators", "Ore suppliers", "Processing-site operators"],
+    forWho: ["Mine owners and operators", "Ore owners and suppliers", "Processing-site operators"],
     scope: [
       {
         title: "Ore processing and leaching",
@@ -48,8 +50,8 @@ export const SERVICES: Service[] = [
         status: "What we do",
       },
       {
-        title: "Shared operations",
-        body: "Working alongside suitable site owners, operators and technical specialists.",
+        title: "Assay and operational services",
+        body: "Sampling, testing and site support, on site or with a suitable laboratory or specialist.",
         status: "With partners",
       },
       {
@@ -58,48 +60,46 @@ export const SERVICES: Service[] = [
         status: "In development",
       },
     ],
-    topics: [
-      "Having ore processed",
-      "Operating a site together",
-      "Developing a new processing site",
-    ],
+    topics: ["Having ore processed", "Operating a site together", "Developing a new processing site"],
+    feeds: { to: "trade", text: "Recovered gold can move on to buyers through our trade work." },
     cta: "Discuss processing",
     links: [{ href: "/process", label: "How processing works" }],
   },
   {
-    id: "sourcing",
+    id: "trade",
     type: "buyer",
     n: "02",
-    name: "Gold sourcing & trade",
-    line: "Commercial relationships between legitimate producers, suppliers and international buyers.",
-    title: "Bringing legitimate supply and serious buyers together.",
+    name: "International Gold Trade",
+    line: "Connecting African gold suppliers with international refiners, bullion dealers and institutional buyers.",
+    title: "African supply, international buyers.",
     summary:
-      "We build commercial relationships with gold producers, suppliers, trading companies and international buyers, and coordinate each opportunity individually.",
+      "We connect legitimate African gold suppliers with international refiners, bullion dealers and institutional buyers, and coordinate each opportunity individually.",
     img: "/media/field-nuggets.jpg",
     alt: "Gold nuggets held in an open hand",
-    forWho: ["Gold and ore suppliers", "Mineral trading companies", "International gold buyers"],
+    forWho: ["Refiners and bullion dealers", "Institutional and trade buyers", "Gold suppliers and producers"],
     scope: [
       {
-        title: "Sourcing relationships",
-        body: "Speaking directly with producers and suppliers of gold, ore and concentrates.",
+        title: "Supplier and buyer relationships",
+        body: "Speaking directly with both sides, and learning what each one needs before any introduction.",
         status: "What we do",
       },
       {
         title: "Commercial coordination",
-        body: "Bringing the right parties together and keeping communication clear on both sides.",
+        body: "Bringing the right parties together and keeping communication clear from first contact to agreement.",
         status: "What we do",
       },
       {
-        title: "Testing, documents and logistics",
-        body: "Arranged with suitable specialists, according to the material, the parties and the countries involved.",
-        status: "With partners",
+        title: "Longer-term supply",
+        body: "Building dependable, recurring supply relationships. Availability is always confirmed individually.",
+        status: "In development",
       },
     ],
     topics: [
       "Buying gold, including longer-term supply",
       "Offering gold, ore or concentrates",
-      "Availability and specifications, confirmed individually",
+      "Specifications and availability, confirmed individually",
     ],
+    feeds: { to: "supply-chain", text: "Each agreement is supported by testing, checks, documents and logistics." },
     cta: "Start a buyer enquiry",
     links: [
       { href: "/contact?type=supplier", label: "I am a supplier" },
@@ -110,14 +110,14 @@ export const SERVICES: Service[] = [
     id: "network",
     type: "mine",
     n: "03",
-    name: "Mine & processing-site network",
-    line: "A curated network of mine owners, gold suppliers, processing-site owners and operators.",
-    title: "One trusted network across the gold value chain.",
+    name: "Mining & Site Network",
+    line: "A private network of mines, ore owners, leaching facilities, processing sites and mining operators.",
+    title: "A private network of mines and sites.",
     summary:
-      "Base Aurum is developing a curated network of mineral producers, mine owners, gold suppliers, processing-site owners and operators. We welcome enquiries from suitable parties interested in working together.",
+      "Base Aurum is developing a curated network of mineral producers, mine owners, gold suppliers, processing-site owners and operators. We welcome enquiries from suitable parties interested in operational collaboration, sourcing relationships and commercial opportunities.",
     img: "/media/field-shaft.jpg",
     alt: "Miners working a shaft, with a ladder and water pump",
-    forWho: ["Mine owners and mining groups", "Gold holders and suppliers", "Processing-site owners with spare capacity"],
+    forWho: ["Mine owners and mining groups", "Ore owners and gold holders", "Leaching and processing-site owners"],
     scope: [
       {
         title: "Assessing each applicant",
@@ -130,35 +130,32 @@ export const SERVICES: Service[] = [
         status: "With partners",
       },
       {
-        title: "A private partner platform",
-        body: "A members-only space for approved partners is a long-term goal. It is not available yet.",
-        status: "In development",
+        title: "Private member accounts",
+        body: "Each approved partner has a private dashboard for their profile, documents and opportunities.",
+        status: "After approval",
       },
     ],
-    topics: [
-      "Joining the network",
-      "Offering spare processing capacity",
-      "Finding an operating or commercial partner",
-    ],
+    topics: ["Joining the network", "Offering spare processing capacity", "Finding an operating or commercial partner"],
+    feeds: { to: "operations", text: "Members bring the ore, sites and capacity that our operations work with." },
     cta: "Choose your category",
     links: [{ href: "/about#sites", label: "Our sites and regions" }],
   },
   {
-    id: "investors",
+    id: "investment",
     type: "investor",
     n: "04",
-    name: "Investors & project partnerships",
-    line: "Conversations with investors and strategic partners about operations and regional projects.",
-    title: "Building the regional gold value chain together.",
+    name: "Investment & Project Partnerships",
+    line: "Connecting capital with carefully assessed gold projects, processing facilities and supply-chain opportunities.",
+    title: "Connecting capital with carefully assessed projects.",
     summary:
       "We welcome discussions with investors and strategic partners interested in gold processing, mining operations, regional sourcing and the development of Africa's gold value chain.",
     img: "/media/field-nugget-hand.jpg",
     alt: "A large gold nugget held up to the light",
-    forWho: ["Investors and finance partners", "Strategic and corporate partners", "Project developers"],
+    forWho: ["Investors and finance partners", "Strategic and corporate partners", "Project owners seeking capital"],
     scope: [
       {
         title: "Direct conversations",
-        body: "An open first discussion about your interests, our operations and where they meet.",
+        body: "A first discussion about your interests, our operations and where they meet.",
         status: "What we do",
       },
       {
@@ -172,50 +169,44 @@ export const SERVICES: Service[] = [
         status: "In development",
       },
     ],
-    topics: [
-      "Developing a processing plant",
-      "Financing equipment or infrastructure",
-      "Strategic or corporate investment",
-    ],
+    topics: ["Developing a processing plant", "Financing equipment or infrastructure", "Strategic or corporate investment"],
+    feeds: { to: "network", text: "Capital helps sites and projects in the network to grow." },
     cta: "Start an investor conversation",
     links: [{ href: "/opportunity", label: "The opportunity" }],
   },
   {
-    id: "technical",
+    id: "supply-chain",
     type: "technical",
     n: "05",
-    name: "Technical & supply-chain partnerships",
-    line: "Working with equipment suppliers, laboratories, engineers, logistics and other specialists.",
-    title: "The specialists behind every good operation.",
+    name: "Gold Supply Chain Services",
+    line: "Assay coordination, due diligence, logistics coordination, export documentation and transaction management.",
+    title: "The careful work behind every agreement.",
     summary:
-      "Gold operations depend on good engineering, reliable testing and careful logistics. We welcome companies and professionals who can bring these skills to our work and our network.",
+      "Good relationships need good records. We coordinate the testing, checks, documents and logistics that support each engagement, together with laboratories, engineers, logistics companies and other specialists.",
     img: "/media/field-pan.jpg",
     alt: "Gold concentrate in a pan, ready for testing",
-    forWho: ["Geologists and engineers", "Laboratories and equipment suppliers", "Logistics and environmental specialists"],
+    forWho: ["Suppliers and buyers in an engagement", "Laboratories, engineers and equipment suppliers", "Logistics and documentation specialists"],
     scope: [
       {
-        title: "Identifying what is needed",
-        body: "We define the technical and supply needs of our own operations and projects.",
+        title: "Due diligence and coordination",
+        body: "Organising the checks that suit the material, the parties and the countries involved, and keeping everyone informed.",
         status: "What we do",
       },
       {
-        title: "Specialist services",
-        body: "Engineering, equipment, assay, environmental and logistics work is carried out with suitable partners.",
+        title: "Assay, logistics and export documents",
+        body: "Arranged with suitable laboratories, carriers and licensed specialists.",
         status: "With partners",
       },
       {
         title: "A wider pool of specialists",
-        body: "Building a group of trusted providers that network partners can also be introduced to.",
+        body: "Building a group of dependable providers for our own work and for network members.",
         status: "In development",
       },
     ],
-    topics: [
-      "Supplying equipment or machinery",
-      "Laboratory, engineering or environmental services",
-      "Logistics and supply-chain support",
-    ],
-    cta: "Offer your services",
-    links: [{ href: "/services/network#join", label: "The partner network" }],
+    topics: ["Assay and documentation support", "Equipment, engineering or laboratory services", "Logistics and supply-chain support"],
+    feeds: { to: "investment", text: "Clear records give investors and partners a sounder basis for decisions." },
+    cta: "Talk about services",
+    links: [{ href: "/services/network#join", label: "Join as a service provider" }],
   },
 ];
 

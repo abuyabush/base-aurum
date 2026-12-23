@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MENU } from "@/lib/site";
+import { MENU, PORTAL_URL } from "@/lib/site";
 import { StartConversation } from "./Conversation";
 
 /*
@@ -134,6 +134,11 @@ export default function Nav() {
               </div>
             ))}
           </nav>
+          {PORTAL_URL && (
+            <a className="n3-in" href={`${PORTAL_URL}/login`}>
+              Member sign in
+            </a>
+          )}
           <span className="n3-cta-wrap" onClickCapture={() => setDrop(null)}>
             <StartConversation className="pill pill-dark n3-cta">Start a conversation</StartConversation>
           </span>
@@ -174,9 +179,16 @@ export default function Nav() {
           </div>
           <div className="n3-panel-foot">
             <StartConversation className="pill pill-dark">Start a conversation ↗</StartConversation>
-            <Link href="/" className="n3-home">
-              Home
-            </Link>
+            <span className="n3-ends">
+              {PORTAL_URL && (
+                <a className="n3-home" href={`${PORTAL_URL}/login`}>
+                  Member sign in
+                </a>
+              )}
+              <Link href="/" className="n3-home">
+                Home
+              </Link>
+            </span>
           </div>
         </aside>
       </div>

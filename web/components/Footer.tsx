@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, YOUTUBE_CHANNEL_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, PORTAL_URL, YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -26,11 +26,11 @@ export default function Footer() {
           </div>
           <div className="f2-col">
             <b>Services</b>
-            <Link href="/services/processing">Processing &amp; operations</Link>
-            <Link href="/services/sourcing">Sourcing &amp; trade</Link>
-            <Link href="/services/network">Mine &amp; site network</Link>
-            <Link href="/services/investors">Investors &amp; projects</Link>
-            <Link href="/services/technical">Technical &amp; supply chain</Link>
+            <Link href="/services/operations">Operations &amp; Processing</Link>
+            <Link href="/services/trade">International Gold Trade</Link>
+            <Link href="/services/network">Mining &amp; Site Network</Link>
+            <Link href="/services/investment">Investment &amp; Projects</Link>
+            <Link href="/services/supply-chain">Supply Chain Services</Link>
           </div>
           <div className="f2-col">
             <b>Contact</b>
@@ -39,6 +39,7 @@ export default function Footer() {
             <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
               YouTube
             </a>
+            {PORTAL_URL && <a href={`${PORTAL_URL}/login`}>Member sign in</a>}
           </div>
           <a href="#top" className="f2-top">
             Back to top ↑

@@ -38,6 +38,16 @@ export const TAWK_EMBED = "";
 export const WEB3FORMS_KEY = "3d934604-973c-427b-ae77-1cbab9258a73";
 export const RELAY_ENDPOINT = "https://api.web3forms.com/submit";
 
+/**
+ * Address of the private network (the separate app in /portal). While it is
+ * empty the site shows no sign-in, and applications go to the contact form.
+ * Set NEXT_PUBLIC_PORTAL_URL when building, once the portal is online.
+ */
+export const PORTAL_URL =
+  process.env.NEXT_PUBLIC_PORTAL_URL || (process.env.NODE_ENV === "development" ? "http://localhost:3101" : "");
+export const applyUrl = (type: string) =>
+  PORTAL_URL ? `${PORTAL_URL}/apply/${type === "technical" ? "service" : type}` : `/contact?type=${type}`;
+
 export type MenuItem = { href: string; label: string; note?: string };
 export type MenuGroup = { label: string; items: MenuItem[] };
 
@@ -46,11 +56,11 @@ export const MENU: MenuGroup[] = [
   {
     label: "Services",
     items: [
-      { href: "/services/processing", label: "Processing & operations", note: "Ore processing and leaching" },
-      { href: "/services/sourcing", label: "Sourcing & trade", note: "For suppliers and buyers" },
-      { href: "/services/network", label: "Mine & site network", note: "Mine owners, suppliers, sites" },
-      { href: "/services/investors", label: "Investors & projects", note: "Partnerships and development" },
-      { href: "/services/technical", label: "Technical & supply chain", note: "Equipment, testing, logistics" },
+      { href: "/services/operations", label: "Gold Operations & Processing", note: "Leaching, ore processing, assay" },
+      { href: "/services/trade", label: "International Gold Trade", note: "Suppliers, refiners and buyers" },
+      { href: "/services/network", label: "Mining & Site Network", note: "Mines, ore owners, facilities" },
+      { href: "/services/investment", label: "Investment & Project Partnerships", note: "Capital for assessed projects" },
+      { href: "/services/supply-chain", label: "Gold Supply Chain Services", note: "Assay, checks, documents, logistics" },
     ],
   },
   {

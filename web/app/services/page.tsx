@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import Closing from "@/components/Closing";
+import Connected from "@/components/Connected";
 import ServiceRows from "@/components/ServiceRows";
 import { SERVICES, TERMS_SHORT } from "@/content/services";
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Services",
   alternates: { canonical: "/services" },
   description:
-    "Five connected areas of business: gold processing and operations, sourcing and trade, a mine and processing-site network, investor partnerships, and technical and supply-chain partnerships.",
+    "An integrated gold operations, sourcing, investment and trade network: gold operations and processing, international gold trade, a mining and site network, investment and project partnerships, and gold supply chain services.",
 };
 
 export default function ServicesPage() {
@@ -22,7 +23,7 @@ export default function ServicesPage() {
             Five areas, <em>one value chain.</em>
           </>
         }
-        lead="From the ore in the ground to the people who finance, equip and buy, each area of our work supports the next. Start with the one closest to you."
+        lead="An integrated gold operations, sourcing, investment and trade network. Each area supports the next. Start with the one closest to you."
       />
 
       <section className="h4-svc" style={{ paddingTop: 0 }}>
@@ -30,6 +31,8 @@ export default function ServicesPage() {
           <ServiceRows items={SERVICES} />
         </div>
       </section>
+
+      <Connected />
 
       <Closing
         long
