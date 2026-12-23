@@ -5,32 +5,34 @@ import Closing from "@/components/Closing";
 import Contours from "@/components/Contours";
 import Reveal from "@/components/Reveal";
 import VideoFacade from "@/components/VideoFacade";
+import { TERMS_LONG } from "@/content/services";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Process",
   alternates: { canonical: "/process" },
   description:
-    "How Base Aurum turns ore into tested, traceable gold: carbon-in-leach processing in place of mercury, assay testing and a verified pit-to-buyer trade chain.",
+    "How gold-bearing ore is processed through carbon-in-leach recovery, and how Base Aurum approaches testing, due diligence and commercial arrangements.",
 };
 
 const FLOW = [
-  { title: "Ore acquisition", body: "Gold-bearing ore is bought from local artisanal miners, with rates discussed directly and fairly.", tag: "Sourcing" },
+  { title: "Ore intake", body: "Gold-bearing ore arrives from mine owners and suppliers, and is recorded and sampled.", tag: "Intake" },
   { title: "Crushing & milling", body: "Ore is crushed and milled into a fine powder, jaw crusher then ball mill, to expose the gold.", tag: "Preparation" },
   { title: "Leaching (CIL)", body: "Milled ore moves through a carbon-in-leach tank cascade, where the gold dissolves into solution.", tag: "Carbon-in-leach" },
   { title: "Carbon adsorption", body: "Activated carbon adsorbs the dissolved gold directly from the leach solution.", tag: "Recovery" },
   { title: "Electrowinning", body: "Gold is stripped from the loaded carbon and recovered onto cathodes.", tag: "Recovery" },
-  { title: "Smelting", body: "Recovered gold is smelted into doré bars, ready for assay, sale or onward refining.", tag: "Doré" },
-  { title: "Detox & recycling", body: "Cyanide is detoxified (INCO SO₂/air) and process water recycled rather than released.", tag: "Detox & reuse" },
+  { title: "Smelting", body: "Recovered gold is smelted into doré bars, ready for testing and onward refining.", tag: "Doré" },
+  { title: "Detox & recycling", body: "Residues are treated to break down cyanide, and process water is reused where possible.", tag: "Detox & reuse" },
 ];
 
-const CHAIN = [
-  { title: "Initial enquiry", body: "You tell us what you want to buy, sell or process." },
-  { title: "Counterparty verification", body: "KYC/KYB on both sides: identity, permits, licences, tax." },
-  { title: "Assessment & assay", body: "The gold or ore is weighed and assayed for purity." },
-  { title: "Provenance & documents", body: "Source, chain of custody and export papers are checked." },
-  { title: "Commercial agreement", body: "Terms are discussed in a meeting and agreed in writing." },
-  { title: "Completion", body: "The deal is completed as agreed, safely and with clear records." },
+const CHECKS = [
+  { title: "Identity and ownership", body: "Who the parties are, how a company is registered and who ultimately owns it." },
+  { title: "Licences and permits", body: "Mining, processing and trading licences relevant to the activity and the country." },
+  { title: "Origin and custody", body: "Where the material comes from, and the records that follow it." },
+  { title: "Testing", body: "Sampling, weighing and assay suited to the material, on site or through a laboratory." },
+  { title: "Export and import", body: "The permissions and papers required by the countries involved." },
+  { title: "Financial-crime screening", body: "Anti-money-laundering and sanctions checks where they apply." },
+  { title: "People and environment", body: "Social and environmental considerations, with extra care in higher-risk areas." },
 ];
 
 export default function ProcessPage() {
@@ -41,17 +43,17 @@ export default function ProcessPage() {
         index="03 — How it works"
         title={
           <>
-            From mineral resource to <em>verified value.</em>
+            How gold is processed, and <em>how we work.</em>
           </>
         }
-        lead="Carbon-in-leach processing in place of mercury, assay testing at the centre, and a trade chain where every step is checked and written down."
+        lead="Two different things, explained separately: the technical steps that recover gold from ore, and the care we take with the people and companies we work with."
         image="/assets/ore-sorting.jpg"
         imageAlt="Miners sorting gold-bearing ore in the Migori belt"
         caption={
           <>
-            Value starts with
+            Value starts
             <br />
-            accurate testing
+            with the ore
           </>
         }
       />
@@ -63,10 +65,10 @@ export default function ProcessPage() {
             <div className="v2-head">
               <span className="label">The leaching process</span>
               <h2>
-                Seven steps, <em>fully controlled.</em>
+                Seven steps, <em>from ore to bar.</em>
               </h2>
             </div>
-            <p>From raw ore to a doré bar, with the chemistry contained and the water reused.</p>
+            <p>The usual path from raw ore to a doré bar. Exact steps depend on the facility and the ore.</p>
           </div>
           <ol className="rows2">
             {FLOW.map((s, i) => (
@@ -93,20 +95,20 @@ export default function ProcessPage() {
               </h2>
             </div>
             <p>
-              Mercury amalgamation, still used by most artisanal operators in Nyatike, leaves much of
-              the gold behind and contaminates people and water.
+              Mercury amalgamation is still common in artisanal mining. It leaves gold behind and can
+              harm people and water.
             </p>
           </div>
           <div className="vs2">
             <Reveal>
               <b>Higher</b>
-              <h3>Carbon-in-leach (our method)</h3>
-              <p>Typically higher recovery under controlled conditions, with cyanide detoxified and water recycled.</p>
+              <h3>Carbon-in-leach</h3>
+              <p>Typically higher recovery under controlled conditions, with residues treated and water reused.</p>
             </Reveal>
             <Reveal index={1}>
               <b>Lower</b>
               <h3>Mercury amalgamation</h3>
-              <p>Lower recovery and well-documented contamination risk to people and rivers such as the Kuja.</p>
+              <p>Lower recovery, with well-documented health and contamination risks.</p>
             </Reveal>
           </div>
         </div>
@@ -119,23 +121,23 @@ export default function ProcessPage() {
             <div className="v2-head">
               <span className="label">Testing</span>
               <h2>
-                Testing the market <em>can rely on.</em>
+                Knowing what <em>you have.</em>
               </h2>
             </div>
             <p>
-              Formal testing has long been hard to find in Nyatike Constituency. We test on site and
-              give <strong>written results</strong>, so miners can prove what their gold is worth and
-              buyers can act with confidence.
+              Appropriate documentation, testing and due diligence help establish a clearer
+              understanding of the material, its origin and the parties involved. Depending on the
+              material, testing may be done on site or through a <strong>suitable laboratory</strong>.
             </p>
             <ul className="ticks">
               <li>
-                <b>Fire assay</b>: the industry benchmark for gold content
+                <b>Fire assay</b>: the industry benchmark for measuring gold content
               </li>
               <li>
-                <b>AAS and density testing</b>: fast verification
+                <b>AAS and density testing</b>: quicker methods for screening and control
               </li>
               <li>
-                <b>Written reports</b>: results recorded with each lot
+                <b>Written results</b>: a record the parties can refer back to
               </li>
             </ul>
           </Reveal>
@@ -146,21 +148,21 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      {/* TRADE CHAIN */}
+      {/* CHECKS AND TERMS */}
       <section className="s2" id="how-we-work">
         <div className="wrap h5-grid">
           <div className="v2-head">
-            <span className="label">The trade chain</span>
+            <span className="label">Working with us</span>
             <h2>
-              How a transaction <em>works.</em>
+              Checks that fit <em>the engagement.</em>
             </h2>
             <p>
-              Every deal moves through six checkpoints, designed to protect both sides and
-              leave a clear record of each transaction.
+              No two engagements are the same. Depending on the material, its origin, the parties and
+              the countries involved, our checks may include the following.
             </p>
           </div>
           <div className="acc2">
-            {CHAIN.map((c, i) => (
+            {CHECKS.map((c, i) => (
               <details key={c.title} name="chain" open={i === 0}>
                 <summary>
                   <i>0{i + 1}</i>
@@ -170,6 +172,19 @@ export default function ProcessPage() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="s2 s2-dark">
+        <Contours />
+        <div className="wrap split2">
+          <div className="v2-head">
+            <span className="label">Commercial arrangements</span>
+            <h2>
+              Agreed individually, <em>and in writing.</em>
+            </h2>
+          </div>
+          <p className="terms2">{TERMS_LONG}</p>
         </div>
       </section>
 
@@ -195,7 +210,7 @@ export default function ProcessPage() {
             </Reveal>
             <Reveal index={2} className="mosaic2-note">
               <p>
-                Every lot starts in the ground and ends in a <em>written report.</em>
+                Behind every bar are people, rock and <em>patience.</em>
               </p>
               <span className="cap">Base Aurum</span>
             </Reveal>
@@ -228,10 +243,10 @@ export default function ProcessPage() {
 
       <Closing
         long
-        label="Bring us your ore, or your order"
+        label="Mine owners · Suppliers · Operators"
         title={
           <>
-            Process with confidence. <em>Buy with proof.</em>
+            Bring us your ore, <em>or your idea.</em>
           </>
         }
       />

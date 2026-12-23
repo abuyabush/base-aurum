@@ -7,40 +7,41 @@ import VideoLoop from "@/components/VideoLoop";
 import { StartConversation } from "@/components/Conversation";
 import { CLIPS } from "@/content/media";
 import Contours from "@/components/Contours";
-import { JOURNEYS } from "@/content/services";
+import ServiceRows from "@/components/ServiceRows";
+import { MEMBERS, SERVICES, TERMS_LONG } from "@/content/services";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const HOW = [
-  { title: "Tell us what you need", body: "Send an enquiry: what you want to buy, sell, process or invest in, and roughly how much." },
-  { title: "Both sides are verified", body: "We check identity, permits, licences and tax status before any deal moves forward." },
-  { title: "The gold is tested", body: "Gold or ore is weighed and assayed so everyone works from the same numbers." },
-  { title: "Paperwork is checked", body: "Source, chain of custody and export documents are reviewed before terms are set." },
-  { title: "Terms go in writing", body: "Every deal is different. Terms are discussed privately in a meeting, then put in writing." },
-  { title: "Complete the deal", body: "The deal is completed as agreed, with safety and transparency for both sides." },
+  { title: "Start a conversation", body: "Tell us who you are and what you have in mind. A few lines are enough." },
+  { title: "Understand each other", body: "We learn about your organisation and goals, and explain where we can and cannot help." },
+  { title: "Carry out suitable checks", body: "Due diligence depends on the parties, the material and the countries involved." },
+  { title: "Test where it matters", body: "Where gold or ore is involved, sampling, testing and documents can be arranged as appropriate." },
+  { title: "Agree terms individually", body: "Commercial arrangements are discussed privately with the parties involved and put in writing." },
+  { title: "Work together", body: "We stay in contact throughout, so everyone knows where things stand." },
 ];
 
 const FAQ = [
   {
-    q: "Where is Base Aurum based?",
-    a: "Our head office is in Nairobi, Kenya. Our two completed leaching sites are in Migori County, Kenya, and three more projects are in development in Tanzania and Uganda.",
+    q: "What does Base Aurum do?",
+    a: "We work across gold processing, mineral sourcing, commercial coordination and strategic partnerships. Our head office is in Nairobi, Kenya.",
   },
   {
-    q: "Are the sites in Tanzania and Uganda operating?",
-    a: "Not yet. They are in development. We say clearly which projects are completed and which are still being built.",
+    q: "Where are your sites?",
+    a: "We have two completed leaching sites in Migori County, Kenya. Projects in Tanzania and Uganda are in development and not yet operating.",
+  },
+  {
+    q: "How can I join your partner network?",
+    a: "Mine owners, suppliers, processing-site owners, service providers, buyers and investors can all apply. Choose your category on the network page and send a short application. We assess each one individually.",
   },
   {
     q: "How are payment and delivery handled?",
-    a: "It depends on the deal, so we discuss it directly in a meeting. Safety and transparency come first. If anyone contacts you in our name and you are unsure, check with us using the details on this website.",
+    a: `${TERMS_LONG} If anyone contacts you in our name and you are unsure, check with us using the details on this website.`,
   },
   {
-    q: "Who do you buy gold and ore from?",
-    a: "Licensed and artisanal miners and cooperatives who pass our identity and due-diligence checks.",
-  },
-  {
-    q: "How do I start?",
-    a: "Choose a service, or use the contact form and pick the type of enquiry. We reply by email or phone.",
+    q: "What happens to the information I send?",
+    a: "It goes to our team only. We never publish the names, locations, quantities or prices of the people we work with, and sensitive details can wait for a private conversation.",
   },
 ];
 
@@ -60,8 +61,8 @@ export default function HomePage() {
           </div>
           <div className="h1-foot">
             <p className="h1-lede">
-              We are an <em>African gold</em> company connecting mineral producers with trusted
-              global markets.
+              We are an <em>African gold</em> operations and trading company, connecting producers,
+              suppliers, processing operations and international markets.
             </p>
             <StartConversation />
           </div>
@@ -86,8 +87,8 @@ export default function HomePage() {
               Nairobi / Kenya
             </span>
             <p>
-              Gold has moved through East Africa for centuries. We make sure today&apos;s trade is
-              tested, documented and fair, from the mine to the buyer.
+              Gold has moved through East Africa for centuries. We bring operations, sourcing and
+              trusted relationships together, so it can create long-term value.
             </p>
           </div>
         </div>
@@ -100,18 +101,19 @@ export default function HomePage() {
           <Reveal className="h3-card">
             <VideoLoop clip={CLIPS.excavator} className="fill" />
             <h2>
-              A reliable path
+              Connecting Africa&apos;s
               <br />
-              from resource
+              gold resources
               <br />
-              to verified gold
+              with opportunity
             </h2>
           </Reveal>
           <div className="h3-below">
             <Reveal className="h3-text">
               <p>
-                Processing, trading and sourcing across East Africa. Ore and gold are tested,
-                documented and traced from site to sale.
+                We work across gold processing, sourcing, trading and strategic partnerships,
+                connecting mineral producers, processing operations, suppliers and international
+                markets.
               </p>
               <Link href="/services" className="gold-link">
                 Explore services ↗
@@ -128,7 +130,7 @@ export default function HomePage() {
               </Reveal>
               <Reveal index={2}>
                 <b>5</b>
-                <span>Countries in our sourcing network</span>
+                <span>Connected areas of business</span>
               </Reveal>
             </div>
           </div>
@@ -141,35 +143,61 @@ export default function HomePage() {
           <div className="v2-head">
             <span className="label">Services</span>
             <h2>
-              Four ways to work <em>with us</em>
+              Five areas, <em>one value chain</em>
             </h2>
           </div>
-          <ol className="svc-rows">
-            {JOURNEYS.map((j) => (
-              <li key={j.id}>
-                <Link href={`/services/${j.id}`}>
-                  <span className="n">{j.n}</span>
-                  <span className="t">{j.audience}</span>
-                  <span className="d">{j.summary}</span>
-                  <span className="a">↗</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <ServiceRows items={SERVICES} />
         </div>
       </section>
 
-      {/* 5 · HOW IT WORKS */}
+      {/* 5 · WHO WE WORK WITH */}
+      <section className="s2 s2-dark who2">
+        <Contours />
+        <div className="wrap">
+          <div className="s2-head">
+            <div className="v2-head">
+              <span className="label">The network</span>
+              <h2>
+                The people <em>we bring together.</em>
+              </h2>
+            </div>
+            <div>
+              <p>
+                We are building a private, carefully chosen network across the regional gold value
+                chain. Every partner is assessed individually.
+              </p>
+              <Link href="/services/network#join" className="gold-link">
+                Apply to join ↗
+              </Link>
+            </div>
+          </div>
+          <div className="cols2">
+            {MEMBERS.map((m, i) => (
+              <Reveal key={m.type} index={i % 3}>
+                <i>0{i + 1}</i>
+                <h3>{m.name}</h3>
+                <p>{m.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6 · HOW WE WORK */}
       <section className="h5-how">
         <div className="wrap h5-grid">
           <div className="v2-head">
-            <span className="label">How it works</span>
+            <span className="label">How we work</span>
             <h2>
-              Six steps. <em>No surprises.</em>
+              A considered approach <em>to every engagement.</em>
             </h2>
-            <p>Every deal goes through the same checks, so you always know where it stands.</p>
-            <Link href="/process" className="pill pill-line">
-              Read the full process
+            <p>
+              Each engagement is assessed individually. We prioritise appropriate due diligence, clear
+              communication and documented arrangements, with the relevant procedures agreed by the
+              parties involved.
+            </p>
+            <Link href="/process#how-we-work" className="pill pill-line">
+              More on how we work
             </Link>
           </div>
           <div className="acc2">
@@ -186,7 +214,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6 · FAQ */}
+      {/* 7 · FAQ */}
       <section className="h6-faq">
         <div className="wrap h5-grid">
           <div className="v2-head">
@@ -206,11 +234,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7 · CLOSING */}
+      {/* 8 · CLOSING */}
       <section className="h7-cta">
         <Contours lines={30} />
         <div className="wrap">
-          <span className="label">Producers · Buyers · Investors · Partners</span>
+          <span className="label">Producers · Processors · Buyers · Investors</span>
           <h2>
             Let&apos;s talk <em>gold.</em>
           </h2>

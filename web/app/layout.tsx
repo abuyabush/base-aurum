@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     template: "%s | Base Aurum",
   },
   description:
-    "Base Aurum is an African gold company headquartered in Nairobi, Kenya: gold processing, gold trading and connecting East African mineral producers to verified international markets.",
+    "Base Aurum is an African gold operations and trading company headquartered in Nairobi, Kenya, working across gold processing, mineral sourcing and strategic partnerships.",
   icons: { icon: "/brand/ba-favicon.svg", apple: "/brand/ba-favicon.png" },
   openGraph: {
     type: "website",
     siteName: "Base Aurum",
     title: "Base Aurum | African Gold. Global Confidence.",
     description:
-      "Gold processing, gold trading and verified connections between East African mineral producers and international markets.",
+      "Gold operations. Trusted connections. Long-term value.",
     images: [{ url: "/media/pour-hero-hd.jpg" }],
   },
 };

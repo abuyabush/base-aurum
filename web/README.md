@@ -85,6 +85,13 @@ scroll-to-time map, chapter breaks, handwritten notes and the card's entry
 point are constants at the top of the file. With reduced motion it shows the
 last frame as a still and the chapters as a list.
 
+## Services and partner network
+
+The five services and the six partner categories live in
+[`content/services.ts`](content/services.ts), together with the approved wording
+on commercial terms (`TERMS_LONG`, `TERMS_SHORT`). Do not publish payment,
+delivery, price or stock promises, or partner names, locations and quantities.
+
 ## Contact form
 
 The contact form and the built-in live chat both send through

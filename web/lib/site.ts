@@ -46,17 +46,19 @@ export const MENU: MenuGroup[] = [
   {
     label: "Services",
     items: [
-      { href: "/services/buyers", label: "International gold buyers", note: "Sourcing, verification, enquiries" },
-      { href: "/services/suppliers", label: "Miners and suppliers", note: "Sell gold or ore, processing" },
-      { href: "/services/investors", label: "Investors and partners", note: "Profile, opportunity, partnerships" },
-      { href: "/services/trading", label: "Mineral trading clients", note: "Specifications and quotations" },
+      { href: "/services/processing", label: "Processing & operations", note: "Ore processing and leaching" },
+      { href: "/services/sourcing", label: "Sourcing & trade", note: "For suppliers and buyers" },
+      { href: "/services/network", label: "Mine & site network", note: "Mine owners, suppliers, sites" },
+      { href: "/services/investors", label: "Investors & projects", note: "Partnerships and development" },
+      { href: "/services/technical", label: "Technical & supply chain", note: "Equipment, testing, logistics" },
     ],
   },
   {
     label: "Explore",
     items: [
-      { href: "/process", label: "Process", note: "From ore to verified gold" },
-      { href: "/process#how-we-work", label: "How we work", note: "Six clear checkpoints" },
+      { href: "/process", label: "Process", note: "From ore to doré bar" },
+      { href: "/process#how-we-work", label: "How we work", note: "Suitable checks, clear terms" },
+      { href: "/services/network#join", label: "Join the network", note: "Six partner categories" },
       { href: "/about", label: "About us", note: "Who we are and what we stand for" },
       { href: "/about#sites", label: "Our sites", note: "Completed and in development" },
     ],

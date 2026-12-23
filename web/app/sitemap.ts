@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllArticles } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
-import { JOURNEYS } from "@/content/services";
+import { SERVICES } from "@/content/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -20,8 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const serviceRoutes: MetadataRoute.Sitemap = JOURNEYS.map((j) => ({
-    url: `${SITE_URL}/services/${j.id}`,
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((s) => ({
+    url: `${SITE_URL}/services/${s.id}`,
     changeFrequency: "monthly",
     priority: 0.85,
   }));

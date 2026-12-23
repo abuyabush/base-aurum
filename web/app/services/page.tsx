@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Closing from "@/components/Closing";
-import { JOURNEYS } from "@/content/services";
+import ServiceRows from "@/components/ServiceRows";
+import { SERVICES, TERMS_SHORT } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Services",
   alternates: { canonical: "/services" },
   description:
-    "Base Aurum's service catalogue: verified gold supply for international buyers, a supply and sourcing route for miners, information for investors and partners, and quotations for mineral trading clients.",
+    "Five connected areas of business: gold processing and operations, sourcing and trade, a mine and processing-site network, investor partnerships, and technical and supply-chain partnerships.",
 };
 
 export default function ServicesPage() {
@@ -16,30 +16,18 @@ export default function ServicesPage() {
     <div className="v2">
       <PageHead
         crumb="Services"
-        index="02 — Service catalogue"
+        index="02 — Services"
         title={
           <>
-            Four ways to work with <em>Base Aurum.</em>
+            Five areas, <em>one value chain.</em>
           </>
         }
-        lead="Choose the service that fits you. Each one has its own enquiry route, so your message reaches the right people with the right details."
+        lead="From the ore in the ground to the people who finance, equip and buy, each area of our work supports the next. Start with the one closest to you."
       />
 
-      {/* INDEX: one page per service */}
       <section className="h4-svc" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <ol className="svc-rows" style={{ marginTop: 0 }}>
-            {JOURNEYS.map((j) => (
-              <li key={j.id}>
-                <Link href={`/services/${j.id}`}>
-                  <span className="n">{j.n}</span>
-                  <span className="t">{j.audience}</span>
-                  <span className="d">{j.summary}</span>
-                  <span className="a">↗</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <ServiceRows items={SERVICES} />
         </div>
       </section>
 
@@ -48,7 +36,7 @@ export default function ServicesPage() {
         label="Not sure which fits?"
         title={
           <>
-            Tell us what <em>you need.</em>
+            Tell us what <em>you have in mind.</em>
           </>
         }
         href="/contact?type=general"
@@ -56,8 +44,7 @@ export default function ServicesPage() {
       />
       <div className="wrap">
         <p className="fine2" style={{ margin: "24px 0" }}>
-          Availability and specifications are confirmed per enquiry. Commercial terms are discussed
-          directly with our team.
+          {TERMS_SHORT}
         </p>
       </div>
     </div>

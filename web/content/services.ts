@@ -1,193 +1,272 @@
-// The service catalogue: one enquiry journey per audience.
-// `type` matches an enquiry type in components/ContactForm.tsx, so each
-// journey opens the contact form with the right type already chosen.
-// Keep wording factual: nothing here may promise stock, prices or results.
+// The service catalogue: five connected business areas, in the order a
+// visitor meets them. `type` matches an enquiry type in
+// components/ContactForm.tsx, so each page opens the form with it chosen.
+//
+// Keep wording factual. Every "scope" line says whether it is something we do,
+// something we coordinate with partners, or something we are developing.
+// Never promise stock, prices, returns, payment terms or delivery.
 
-export type Journey = {
+export type Scope = "What we do" | "With partners" | "In development";
+
+export type Service = {
   id: string;
   type: string;
   n: string;
-  audience: string;
+  name: string;
+  /** One line for lists. */
+  line: string;
+  /** Page heading and opening paragraph. */
   title: string;
   summary: string;
   img: string;
   alt: string;
-  offers: { title: string; body: string }[];
-  steps: string[];
-  send: string[];
+  forWho: string[];
+  scope: { title: string; body: string; status: Scope }[];
+  /** What a visitor can contact us about. */
+  topics: string[];
   cta: string;
   links: { href: string; label: string }[];
 };
 
-export const JOURNEYS: Journey[] = [
+export const SERVICES: Service[] = [
   {
-    id: "buyers",
-    type: "buyer",
+    id: "processing",
+    type: "processing",
     n: "01",
-    audience: "International gold buyers",
-    title: "Verified gold supply from East Africa.",
+    name: "Gold processing & operations",
+    line: "Ore processing, leaching and operational collaboration for mine owners, ore suppliers and operators.",
+    title: "Turning gold-bearing ore into lasting value.",
     summary:
-      "For refiners, jewellers, traders and institutions that need gold they can trace and trust.",
+      "We develop and take part in ore processing and leaching operations, and work with mine owners, ore suppliers and operators who need a capable processing partner.",
+    img: "/media/field-crew.jpg",
+    alt: "A site crew feeding ore through a crusher onto a washing channel",
+    forWho: ["Mine owners and operators", "Ore suppliers", "Processing-site operators"],
+    scope: [
+      {
+        title: "Ore processing and leaching",
+        body: "Recovering gold from ore through leaching, starting from our base in Migori County, Kenya.",
+        status: "What we do",
+      },
+      {
+        title: "Shared operations",
+        body: "Working alongside suitable site owners, operators and technical specialists.",
+        status: "With partners",
+      },
+      {
+        title: "New processing sites",
+        body: "Planning and coordinating further sites in the region. These are not yet operating.",
+        status: "In development",
+      },
+    ],
+    topics: [
+      "Having ore processed",
+      "Operating a site together",
+      "Developing a new processing site",
+    ],
+    cta: "Discuss processing",
+    links: [{ href: "/process", label: "How processing works" }],
+  },
+  {
+    id: "sourcing",
+    type: "buyer",
+    n: "02",
+    name: "Gold sourcing & trade",
+    line: "Commercial relationships between legitimate producers, suppliers and international buyers.",
+    title: "Bringing legitimate supply and serious buyers together.",
+    summary:
+      "We build commercial relationships with gold producers, suppliers, trading companies and international buyers, and coordinate each opportunity individually.",
     img: "/media/field-nuggets.jpg",
     alt: "Gold nuggets held in an open hand",
-    offers: [
+    forWho: ["Gold and ore suppliers", "Mineral trading companies", "International gold buyers"],
+    scope: [
       {
-        title: "Sourcing information",
-        body: "Where our gold comes from, which regions we buy in, and how each lot is recorded from site to sale.",
+        title: "Sourcing relationships",
+        body: "Speaking directly with producers and suppliers of gold, ore and concentrates.",
+        status: "What we do",
       },
       {
-        title: "Verification procedures",
-        body: "Identity and licence checks on both sides, assay testing, chain-of-custody records and export papers.",
+        title: "Commercial coordination",
+        body: "Bringing the right parties together and keeping communication clear on both sides.",
+        status: "What we do",
       },
       {
-        title: "Direct commercial enquiries",
-        body: "Speak to our team about volumes, form and your requirements.",
+        title: "Testing, documents and logistics",
+        body: "Arranged with suitable specialists, according to the material, the parties and the countries involved.",
+        status: "With partners",
       },
     ],
-    steps: [
-      "Send a buyer enquiry",
-      "We verify your company (KYC/KYB)",
-      "We share sourcing and lot information",
-      "Assay and documents are reviewed",
-      "Terms agreed in writing",
-      "Deal completed as agreed",
-    ],
-    send: [
-      "Company name and country of registration",
-      "Volume you are looking for, and how often",
-      "Preferred form, and your country or destination",
-      "Any compliance requirements you work to",
+    topics: [
+      "Buying gold, including longer-term supply",
+      "Offering gold, ore or concentrates",
+      "Availability and specifications, confirmed individually",
     ],
     cta: "Start a buyer enquiry",
     links: [
-      { href: "/process#how-we-work", label: "How verification works" },
-      { href: "/about#sites", label: "Our sites and network" },
+      { href: "/contact?type=supplier", label: "I am a supplier" },
+      { href: "/process#how-we-work", label: "How we work" },
     ],
   },
   {
-    id: "suppliers",
-    type: "supplier",
-    n: "02",
-    audience: "Miners and suppliers",
-    title: "A fair, transparent buyer for your gold and ore.",
+    id: "network",
+    type: "mine",
+    n: "03",
+    name: "Mine & processing-site network",
+    line: "A curated network of mine owners, gold suppliers, processing-site owners and operators.",
+    title: "One trusted network across the gold value chain.",
     summary:
-      "For licensed and artisanal miners, cooperatives and mineral suppliers who want to sell or process through a documented channel.",
-    img: "/media/field-crew.jpg",
-    alt: "A site crew feeding ore through a crusher onto a washing channel",
-    offers: [
+      "Base Aurum is developing a curated network of mineral producers, mine owners, gold suppliers, processing-site owners and operators. We welcome enquiries from suitable parties interested in working together.",
+    img: "/media/field-shaft.jpg",
+    alt: "Miners working a shaft, with a ladder and water pump",
+    forWho: ["Mine owners and mining groups", "Gold holders and suppliers", "Processing-site owners with spare capacity"],
+    scope: [
       {
-        title: "Gold supply enquiries",
-        body: "Sell your gold to Base Aurum. Prices are discussed with you directly and fairly.",
+        title: "Assessing each applicant",
+        body: "We speak with every prospective partner and review the information relevant to them.",
+        status: "What we do",
       },
       {
-        title: "Mineral sourcing",
-        body: "Offer ore or concentrate for purchase, or bring it to us for processing.",
+        title: "Introductions",
+        body: "Where there is a suitable match, we arrange introductions and commercial discussions.",
+        status: "With partners",
       },
       {
-        title: "Testing before you sell",
-        body: "Your material is weighed and assayed, so you know what it is worth.",
+        title: "A private partner platform",
+        body: "A members-only space for approved partners is a long-term goal. It is not available yet.",
+        status: "In development",
       },
     ],
-    steps: [
-      "Send a supply enquiry",
-      "We check identity and licences",
-      "Your material is sampled and assayed",
-      "You receive a written offer",
-      "Deal completed as agreed",
+    topics: [
+      "Joining the network",
+      "Offering spare processing capacity",
+      "Finding an operating or commercial partner",
     ],
-    send: [
-      "Your name or cooperative, and location",
-      "Mining licence or permit details",
-      "Type of material: gold, ore or concentrate",
-      "Approximate quantity available",
-    ],
-    cta: "Start a supply enquiry",
-    links: [
-      { href: "/process", label: "Our processing method" },
-      { href: "/contact?type=processing", label: "Processing enquiries" },
-    ],
+    cta: "Choose your category",
+    links: [{ href: "/about#sites", label: "Our sites and regions" }],
   },
   {
     id: "investors",
     type: "investor",
-    n: "03",
-    audience: "Investors and partners",
-    title: "Build long-term value in African gold.",
+    n: "04",
+    name: "Investors & project partnerships",
+    line: "Conversations with investors and strategic partners about operations and regional projects.",
+    title: "Building the regional gold value chain together.",
     summary:
-      "For investors, finance partners, technical providers and strategic partners who want to work with us.",
+      "We welcome discussions with investors and strategic partners interested in gold processing, mining operations, regional sourcing and the development of Africa's gold value chain.",
     img: "/media/field-nugget-hand.jpg",
     alt: "A large gold nugget held up to the light",
-    offers: [
+    forWho: ["Investors and finance partners", "Strategic and corporate partners", "Project developers"],
+    scope: [
       {
-        title: "Corporate profile",
-        body: "Who we are, where we operate, and which projects are completed or in development.",
+        title: "Direct conversations",
+        body: "An open first discussion about your interests, our operations and where they meet.",
+        status: "What we do",
       },
       {
-        title: "Business opportunity information",
-        body: "Our model, our markets and where we are growing. Detailed information is shared under NDA.",
+        title: "Project partnerships",
+        body: "Processing plants, equipment, infrastructure and supply-chain financing, each assessed individually.",
+        status: "With partners",
       },
       {
-        title: "Partnership enquiries",
-        body: "Investment, finance, technical, equipment and commercial partnerships.",
+        title: "Regional projects",
+        body: "Projects being developed beyond our completed sites in Kenya.",
+        status: "In development",
       },
     ],
-    steps: [
-      "Send an investor or partner enquiry",
-      "Introductory call",
-      "NDA signed where needed",
-      "Detailed information shared",
-      "Next steps agreed together",
+    topics: [
+      "Developing a processing plant",
+      "Financing equipment or infrastructure",
+      "Strategic or corporate investment",
     ],
-    send: [
-      "Your organisation and role",
-      "The kind of partnership you have in mind",
-      "Your area of interest or expertise",
-      "Any timing we should know about",
-    ],
-    cta: "Start a partner enquiry",
-    links: [
-      { href: "/about", label: "Corporate profile" },
-      { href: "/opportunity", label: "The opportunity" },
-    ],
+    cta: "Start an investor conversation",
+    links: [{ href: "/opportunity", label: "The opportunity" }],
   },
   {
-    id: "trading",
-    type: "trading",
-    n: "04",
-    audience: "Mineral trading clients",
-    title: "Commodity information and quotations.",
+    id: "technical",
+    type: "technical",
+    n: "05",
+    name: "Technical & supply-chain partnerships",
+    line: "Working with equipment suppliers, laboratories, engineers, logistics and other specialists.",
+    title: "The specialists behind every good operation.",
     summary:
-      "For trading clients who need product details, specifications, availability and a price before they commit.",
-    img: "/media/field-flakes.jpg",
-    alt: "Fine gold recovered on a dark mat",
-    offers: [
+      "Gold operations depend on good engineering, reliable testing and careful logistics. We welcome companies and professionals who can bring these skills to our work and our network.",
+    img: "/media/field-pan.jpg",
+    alt: "Gold concentrate in a pan, ready for testing",
+    forWho: ["Geologists and engineers", "Laboratories and equipment suppliers", "Logistics and environmental specialists"],
+    scope: [
       {
-        title: "Commodity information",
-        body: "What we can supply, and how it is processed, tested and documented.",
+        title: "Identifying what is needed",
+        body: "We define the technical and supply needs of our own operations and projects.",
+        status: "What we do",
       },
       {
-        title: "Specifications",
-        body: "Purity and weight are confirmed by assay for each lot, and shared before any agreement.",
+        title: "Specialist services",
+        body: "Engineering, equipment, assay, environmental and logistics work is carried out with suitable partners.",
+        status: "With partners",
       },
       {
-        title: "Availability and quotations",
-        body: "Availability is confirmed per enquiry. Ask for a quotation for the quantity and terms you need.",
+        title: "A wider pool of specialists",
+        body: "Building a group of trusted providers that network partners can also be introduced to.",
+        status: "In development",
       },
     ],
-    steps: [
-      "Send a quotation request",
-      "We confirm availability",
-      "Specifications and assay shared",
-      "Written quotation issued",
-      "Terms agreed in writing",
+    topics: [
+      "Supplying equipment or machinery",
+      "Laboratory, engineering or environmental services",
+      "Logistics and supply-chain support",
     ],
-    send: [
-      "Product and specification you need",
-      "Quantity and timing",
-      "Destination",
-      "Your company details",
-    ],
-    cta: "Request a quotation",
-    links: [{ href: "/process#how-we-work", label: "How a transaction works" }],
+    cta: "Offer your services",
+    links: [{ href: "/services/network#join", label: "The partner network" }],
   },
 ];
+
+/** The six kinds of partner who can apply to the network. */
+export const MEMBERS: { type: string; name: string; body: string; img: string; alt: string }[] = [
+  {
+    type: "mine",
+    name: "Mine owners and mining companies",
+    body: "Holders of mining rights, operating mines, exploration projects and concessions.",
+    img: "/assets/miners-belt.jpg",
+    alt: "Miners at work in the gold belt",
+  },
+  {
+    type: "supplier",
+    name: "Gold and ore suppliers",
+    body: "People and businesses with gold-bearing ore, concentrates or legally tradable gold.",
+    img: "/media/field-sluice.jpg",
+    alt: "Gold caught in the riffles of a washing table",
+  },
+  {
+    type: "site",
+    name: "Leaching and processing-site owners",
+    body: "Owners of existing plants who want to receive clients or offer spare capacity.",
+    img: "/assets/ore-handling.jpg",
+    alt: "Ore being handled at a processing site",
+  },
+  {
+    type: "technical",
+    name: "Technical and service providers",
+    body: "Geologists, engineers, laboratories, equipment suppliers, logistics operators and contractors.",
+    img: "/media/field-pan.jpg",
+    alt: "Gold concentrate in a pan",
+  },
+  {
+    type: "buyer",
+    name: "International gold buyers",
+    body: "Established businesses seeking gold from Africa, including longer-term supply.",
+    img: "/media/field-flakes.jpg",
+    alt: "Fine gold recovered on a dark mat",
+  },
+  {
+    type: "investor",
+    name: "Investors and strategic partners",
+    body: "People and institutions interested in projects, facilities, equipment or supply chains.",
+    img: "/media/field-vein.jpg",
+    alt: "Native gold in rock",
+  },
+];
+
+/** Approved wording for anything about payment, pricing or delivery. */
+export const TERMS_LONG =
+  "Base Aurum prioritises safety, transparency and accountability throughout each engagement. Commercial terms and transaction procedures — including pricing, payment, settlement, logistics and delivery — are discussed and agreed on a case-by-case basis with the relevant parties, and documented before a transaction proceeds.";
+export const TERMS_SHORT =
+  "A transparent, carefully coordinated approach to every engagement, with commercial arrangements agreed individually.";

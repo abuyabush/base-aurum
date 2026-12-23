@@ -30,7 +30,7 @@ export default function InsightsPage() {
             Field notes <em>&amp; films.</em>
           </>
         }
-        lead="Notes from inside the East African gold trade: how we process, verify and move gold, plus short films from our sites."
+        lead="Notes from inside the East African gold trade: processing, sourcing and the changes shaping the sector, plus short films from our sites."
       />
 
       {/* ARTICLES */}

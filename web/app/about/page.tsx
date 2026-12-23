@@ -13,21 +13,27 @@ export const metadata: Metadata = {
     "Base Aurum is a gold company headquartered in Nairobi, Kenya, with completed leaching sites at Nyatike and Rakwaro in Migori County and projects in development in Tanzania and Uganda.",
 };
 
-const NETWORK = [
-  { flag: "Kenya", rg: "Migori (Nyatike and Rongo) and the Kakamega goldfields.", tg: "Home base · sites" },
-  { flag: "Tanzania", rg: "Geita and the Lake Victoria Goldfields: Kahama, Tarime and Chunya.", tg: "Sourcing · site in development" },
-  { flag: "Uganda", rg: "Karamoja, Mubende and Busia gold regions.", tg: "Sourcing · site in development" },
-  { flag: "DR Congo", rg: "Ituri and South Kivu goldfields.", tg: "Sourcing" },
-  { flag: "Sudan", rg: "Nile State and Nubian Desert goldfields.", tg: "Sourcing" },
+const READING = [
+  { title: "Base Aurum sites", body: "Sites we have completed and are directly involved in. Both are in Migori County, Kenya." },
+  { title: "Projects in development", body: "Planned sites that are not yet operating." },
+  { title: "Partner network", body: "Independent mines, suppliers and facilities. They belong to their owners, not to us." },
+  { title: "Sourcing regions", body: "Areas where commercial relationships exist or are being explored. They are not our facilities." },
+];
+
+const REGIONS = [
+  { flag: "Kenya", rg: "Migori County and the Kakamega goldfields.", tg: "Head office and sites" },
+  { flag: "Tanzania", rg: "Geita and the Lake Victoria Goldfields.", tg: "Project in development" },
+  { flag: "Uganda", rg: "Karamoja, Mubende and Busia gold regions.", tg: "Project in development" },
+  { flag: "Central Africa and Sudan", rg: "Regions of commercial interest, approached with additional due diligence.", tg: "Region of interest" },
 ];
 
 const COMMITMENTS = [
-  { title: "Environmental compliance", body: "Working within NEMA requirements for every site we run." },
-  { title: "Cyanide detoxification", body: "INCO process, with tailings monitored." },
-  { title: "Water recycling", body: "Process water is recycled and treated rather than released." },
-  { title: "Water monitoring", body: "We aim to test local water sources regularly and share the results." },
-  { title: "Local hiring first", body: "Osiri and Nyatike residents are given hiring priority." },
-  { title: "Community investment", body: "We intend to support local projects as our sites grow." },
+  { title: "Environmental rules", body: "We aim to meet the environmental requirements that apply wherever we work." },
+  { title: "Careful chemistry", body: "Treating process residues is part of how a responsible leaching site should run." },
+  { title: "Water", body: "We aim to reuse process water and to monitor local water sources." },
+  { title: "Alternatives to mercury", body: "We support recovery methods that reduce mercury use in artisanal mining." },
+  { title: "Local jobs", body: "We intend to give people from host communities priority when hiring." },
+  { title: "Community", body: "We intend to support local projects as our operations grow." },
 ];
 
 const VALUES = ["Integrity", "Accountability", "Excellence", "Transparency", "Responsible operations", "Long-term partnerships"];
@@ -43,7 +49,7 @@ export default function AboutPage() {
             An African company with a <em>global outlook.</em>
           </>
         }
-        lead="Base Aurum is a gold company headquartered in Nairobi, Kenya. We process gold-bearing ore, trade gold through verified transactions and connect East African mineral producers with international markets."
+        lead="Base Aurum is an African gold operations and trading company headquartered in Nairobi, Kenya. We work across gold processing, mineral sourcing, commercial coordination and strategic partnerships."
         image="/assets/miners-reef.jpg"
         imageAlt="Artisanal miners working a gold reef in the Migori belt"
         caption={
@@ -72,37 +78,16 @@ export default function AboutPage() {
               innocent.
             </p>
             <p>
-              Base Aurum exists to close that gap. We began in <strong>Nyatike, Migori County</strong>,
-              one of Kenya&apos;s richest informal gold zones, where artisanal mining supports
-              livelihoods for nearly 40% of the county&apos;s population and an estimated{" "}
-              <strong>258,000 people</strong> mine directly or indirectly.
+              Base Aurum exists to help close that gap. We began in <strong>Nyatike, Migori County</strong>,
+              one of Kenya&apos;s best-known artisanal gold areas, where many families depend on
+              mining.
             </p>
             <p>
-              Most of that gold is still recovered with rudimentary crushing and mercury, then sold
-              raw to middlemen far below its value. We professionalise that chain: proper processing,
-              reliable testing, fair dealing and traceable provenance.
+              From that practical start in ore processing, we are growing into a wider role: a trusted
+              connection point between <strong>mine owners, suppliers, processing sites, buyers,
+              investors and technical specialists</strong> across the region.
             </p>
           </Reveal>
-        </div>
-        <div className="wrap" style={{ marginTop: 100 }}>
-          <div className="facts2">
-            <div>
-              <b>~258k</b>
-              <span>Artisanal and small-scale miners in Migori County</span>
-            </div>
-            <div>
-              <b>~40%</b>
-              <span>Of Migori livelihoods linked to mining</span>
-            </div>
-            <div>
-              <b>2</b>
-              <span>Completed sites in Migori County</span>
-            </div>
-            <div>
-              <b>3</b>
-              <span>Projects in development</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -146,16 +131,17 @@ export default function AboutPage() {
             <div className="v2-head">
               <span className="label">What makes us different</span>
               <h2>
-                Informal supply, made <em>tested and traceable.</em>
+                Hands-on operations, <em>lasting relationships.</em>
               </h2>
             </div>
             <p>
-              Around our sites there is <strong>little formal processing or testing</strong>. Miners
-              have few ways to prove what their gold is worth, so they sell low and buyers stay wary.
+              We know the trade <strong>from the ground up</strong>. Our work began with ore, crushers and
+              leaching tanks, so we understand what miners and site owners deal with every day.
             </p>
             <p>
-              We change the economics at both ends: carbon-in-leach processing in place of mercury,
-              assay testing on site, and every deal handled with safety and transparency.
+              We combine that experience with careful coordination: the right people introduced to each
+              other, suitable checks carried out, and every engagement handled with safety,
+              transparency and discretion.
             </p>
           </Reveal>
         </div>
@@ -177,7 +163,17 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <p className="tier2">Completed · Kenya</p>
+          <div className="cols2 four">
+            {READING.map((r, i) => (
+              <div key={r.title}>
+                <i>0{i + 1}</i>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="tier2">Base Aurum sites · Kenya</p>
           <div className="sites2">
             <Reveal className="site2">
               <div className="fig2">
@@ -187,12 +183,12 @@ export default function AboutPage() {
               <h3>Nyatike (Osiri)</h3>
               <span className="loc">Osiri · Nyatike, Migori County, Kenya</span>
               <p>
-                Our flagship leaching and ore-testing site, at the heart of the Migori Greenstone Belt.
+                Our first leaching site, in the heart of the Migori Greenstone Belt.
               </p>
               <dl>
                 <div>
                   <dt>Capability</dt>
-                  <dd>Carbon-in-leach plant with on-site ore testing</dd>
+                  <dd>Gold-bearing ore processing and leaching</dd>
                 </div>
                 <div>
                   <dt>Catchment</dt>
@@ -200,7 +196,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <dt>Status</dt>
-                  <dd>Completed and operational</dd>
+                  <dd>Completed</dd>
                 </div>
               </dl>
             </Reveal>
@@ -211,25 +207,25 @@ export default function AboutPage() {
               <span className="st">Completed</span>
               <h3>Rakwaro</h3>
               <span className="loc">Rakwaro · Rongo Constituency, Migori County, Kenya</span>
-              <p>A leaching operation processing gold-bearing ore from the surrounding belt.</p>
+              <p>A leaching site for gold-bearing ore from the surrounding belt.</p>
               <dl>
                 <div>
                   <dt>Capability</dt>
-                  <dd>Leaching plant with crushing, milling and settling ponds</dd>
+                  <dd>Gold-bearing ore processing and leaching</dd>
                 </div>
                 <div>
-                  <dt>Water</dt>
-                  <dd>Borehole and solar-powered system</dd>
+                  <dt>Catchment</dt>
+                  <dd>Miners and ore suppliers in the Rongo area</dd>
                 </div>
                 <div>
                   <dt>Status</dt>
-                  <dd>Completed and operational</dd>
+                  <dd>Completed</dd>
                 </div>
               </dl>
             </Reveal>
           </div>
 
-          <p className="tier2 later">In development · Not yet operating</p>
+          <p className="tier2 later">Projects in development · Not yet operating</p>
           <ol className="rows2">
             <li>
               <span className="n">03</span>
@@ -258,18 +254,18 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="s2-head">
             <div className="v2-head">
-              <span className="label">Our network</span>
+              <span className="label">Partners and regions</span>
               <h2>
-                Sourcing across <em>five countries.</em>
+                Relationships <em>across the region.</em>
               </h2>
             </div>
             <p>
-              We connect verified buyers to responsibly sourced gold. Sourcing regions are where we buy
-              from vetted suppliers; they are not Base Aurum facilities.
+              These are regions where we work or are building commercial relationships. A region listed here
+              does not mean we own a mine or facility there.
             </p>
           </div>
           <ol className="rows2">
-            {NETWORK.map((n, i) => (
+            {REGIONS.map((n, i) => (
               <li key={n.flag}>
                 <span className="n">0{i + 1}</span>
                 <h3>{n.flag}</h3>
@@ -279,9 +275,9 @@ export default function AboutPage() {
             ))}
           </ol>
           <p className="fine2">
-            Every counterparty and consignment is subject to identity verification and
-            responsible-sourcing due diligence, in line with OECD guidance for mineral supply chains
-            from high-risk and conflict-affected areas.
+            Checks depend on the material, the parties and the countries involved. We use recognised
+            responsible-sourcing guidance, including the OECD&apos;s, as a reference in developing our
+            procedures.
           </p>
         </div>
       </section>
@@ -310,10 +306,10 @@ export default function AboutPage() {
             <div className="v2-head">
               <span className="label">Environment &amp; community</span>
               <h2>
-                Cleaner chemistry, <em>shared value.</em>
+                Responsible work, <em>shared value.</em>
               </h2>
             </div>
-            <p>Replacing mercury with managed processing, and making sure host communities benefit.</p>
+            <p>What we are working towards at our sites and in the communities around them.</p>
           </div>
           <div className="cols2">
             {COMMITMENTS.map((c, i) => (
@@ -328,7 +324,7 @@ export default function AboutPage() {
       </section>
 
       <Closing
-        label="Buyers · Miners · Cooperatives · Partners"
+        label="Mine owners · Suppliers · Buyers · Partners"
         title={
           <>
             Work with <em>us.</em>

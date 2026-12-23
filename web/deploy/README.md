@@ -32,9 +32,40 @@ From your machine (needs SSH access to the server):
 DEPLOY_HOST=<server-ip> DEPLOY_USER=<ssh-user> web/deploy/deploy.sh
 ```
 
-This runs `npm run build` and rsyncs `web/out/` to the server. Override the
-target folder with `DEPLOY_DIR` if needed. Confirm `http://www.baseaurum.com`
-loads before moving on.
+Before the first run, confirm the server address and that nginx's `root` is
+`/var/www/baseaurum.com/current` (set `DEPLOY_ROOT` if the parent folder
+differs). The SSH user must be able to write to that parent folder.
+
+The script:
+
+1. builds the site and stops if a main page is missing;
+2. uploads it to a new folder, `releases/<date-time>`, leaving the live site alone;
+3. checks that every file arrived;
+4. keeps the version that was live (the first time, the whole old folder
+   becomes `releases/before-<date-time>`);
+5. switches `current` to the new release.
+
+For the first run, also download a separate copy of the old site and open it
+to confirm it is complete. The script never deletes anything on the server. Remove old releases by hand once the
+new site has been approved.
+
+### Undo
+
+The script prints the exact command. It looks like this, run on the server:
+
+```bash
+cd /var/www/baseaurum.com && ln -sfn releases/<previous> current
+```
+
+### Check after every deploy
+
+- Home, About, all five service pages, Process, Opportunity, Insights, Contact
+- Menu on a phone and a computer; images, videos, logo and home-screen icon
+- Email, telephone and WhatsApp links
+- HTTPS, the redirect from `baseaurum.com` to `www`, a wrong address (404 page),
+  `/sitemap.xml` and `/robots.txt`
+- Live chat and contact form: one test message each, only with the owner's
+  permission, and confirm that it arrives
 
 ## 4. HTTPS
 

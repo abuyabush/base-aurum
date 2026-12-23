@@ -11,8 +11,7 @@ export default function Footer() {
         <div className="f2-row">
           <div className="f2-lede">
             <p>
-              We are an <em>African gold</em> company connecting mineral producers with trusted
-              global markets.
+              Connecting <em>Africa&apos;s gold</em> resources with opportunity.
             </p>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
@@ -27,10 +26,11 @@ export default function Footer() {
           </div>
           <div className="f2-col">
             <b>Services</b>
-            <Link href="/services/buyers">Gold buyers</Link>
-            <Link href="/services/suppliers">Miners &amp; suppliers</Link>
-            <Link href="/services/investors">Investors &amp; partners</Link>
-            <Link href="/services/trading">Trading quotations</Link>
+            <Link href="/services/processing">Processing &amp; operations</Link>
+            <Link href="/services/sourcing">Sourcing &amp; trade</Link>
+            <Link href="/services/network">Mine &amp; site network</Link>
+            <Link href="/services/investors">Investors &amp; projects</Link>
+            <Link href="/services/technical">Technical &amp; supply chain</Link>
           </div>
           <div className="f2-col">
             <b>Contact</b>

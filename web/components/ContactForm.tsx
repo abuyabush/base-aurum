@@ -6,23 +6,26 @@ import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import Reveal from "./Reveal";
 
 export const ENQUIRY_TYPES = [
+  { value: "mine", label: "Mine owner or mining company" },
+  { value: "supplier", label: "Gold or ore supplier" },
+  { value: "site", label: "Processing-site owner" },
+  { value: "processing", label: "Ore processing or operations" },
   { value: "buyer", label: "International gold buyer" },
-  { value: "supplier", label: "Miner or supplier" },
-  { value: "trading", label: "Mineral trading: quotation request" },
-  { value: "investor", label: "Investor" },
-  { value: "processing", label: "Processing enquiry" },
-  { value: "partnership", label: "Strategic partnership" },
+  { value: "investor", label: "Investor or strategic partner" },
+  { value: "technical", label: "Technical or service provider" },
   { value: "general", label: "General enquiry" },
 ];
 
 // What to put in the message for each enquiry type (shown as the placeholder).
+// Never ask here for exact locations, quantities, licence numbers or prices.
 const HINTS: Record<string, string> = {
-  buyer: "Your company, the volume you are looking for, preferred form, and your country or destination.",
-  supplier: "Your location, licence or permit details, type of material (gold, ore or concentrate) and approximate quantity.",
-  trading: "Product and specification, quantity, timing and destination.",
-  investor: "Your organisation, your role, and the kind of investment or information you are interested in.",
-  processing: "Where the ore is, approximate quantity, and anything you already know about its grade.",
-  partnership: "Your organisation and the kind of partnership you have in mind.",
+  mine: "Briefly describe your organisation, the type of operation and what you are hoping for. Please leave out exact locations for now.",
+  supplier: "Briefly describe your organisation, the type of material or operation involved, and the nature of your enquiry. Further details can be discussed privately.",
+  site: "Briefly describe your organisation, the type of site you run and how you would like to work together. Further details can be discussed privately.",
+  processing: "Briefly describe your operation or processing requirement and the type of collaboration you are considering.",
+  buyer: "Tell us about your organisation and the type of gold supply or commercial relationship you are interested in.",
+  investor: "Tell us about your organisation and the investment or strategic partnership area you would like to discuss.",
+  technical: "Tell us about your organisation, the services or equipment you provide and where you work.",
   general: "How can we help?",
 };
 
@@ -35,7 +38,7 @@ type Errors = Partial<Record<"name" | "email" | "type" | "message", string>>;
  */
 export default function ContactForm() {
   const typeRef = useRef<HTMLSelectElement>(null);
-  // Links such as /contact?type=partnership preselect the enquiry type.
+  // Links such as /contact?type=investor preselect the enquiry type.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("type");
     if (t && typeRef.current && ENQUIRY_TYPES.some((x) => x.value === t)) {
@@ -129,7 +132,7 @@ export default function ContactForm() {
             {err("name")}
           </div>
           <div>
-            <label htmlFor="company">Company</label>
+            <label htmlFor="company">Company or organisation</label>
             <input id="company" name="company" type="text" autoComplete="organization" />
           </div>
         </div>
@@ -183,7 +186,7 @@ export default function ContactForm() {
             </a>
           </div>
         ) : (
-          <p className="form-note">Your enquiry goes straight to our team, and we reply to the email address you give.</p>
+          <p className="form-note">Your enquiry goes straight to our team. Please leave out exact locations, quantities and prices; we can discuss those privately.</p>
         )}
       </form>
     </Reveal>

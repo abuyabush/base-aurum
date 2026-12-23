@@ -22,10 +22,11 @@ const ConversationContext = createContext<Ctx>({ open: () => {} });
 type Msg = { from: "us" | "you"; text: string };
 
 const TOPICS = [
+  "Gold processing",
+  "Supplying gold or ore",
   "Buying gold",
-  "Selling gold or ore",
+  "Joining the partner network",
   "Investing or partnering",
-  "A trading quotation",
   "Something else",
 ];
 
@@ -305,7 +306,7 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
     setDraft("");
     if (step === "topic") {
       d.topic = text;
-      say({ from: "you", text }, { from: "us", text: "Thank you. Tell us a little more: what you have or need, roughly how much, and where you are." });
+      say({ from: "you", text }, { from: "us", text: "Thank you. Tell us a little about your organisation and what you have in mind. Sensitive details can wait for a private conversation." });
       setStep("details");
     } else if (step === "details") {
       d.details.push(text);

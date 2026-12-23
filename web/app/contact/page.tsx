@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a conversation with Base Aurum in Nairobi, Kenya: gold buyers, mineral suppliers, investors, processing clients and strategic partners.",
+    "Start a conversation with Base Aurum in Nairobi, Kenya: mine owners, suppliers, processing-site owners, buyers, investors and technical partners.",
   alternates: { canonical: "/contact" },
 };
 
@@ -21,7 +21,7 @@ export default function ContactPage() {
             Start a <em>conversation.</em>
           </>
         }
-        lead="We welcome enquiries from mineral producers, buyers, investors and strategic partners. Tell us what you need and we will point you to the right next step."
+        lead="We welcome mine owners, suppliers, processing-site owners, buyers, investors and technical partners. A few lines are enough to begin; sensitive details can wait for a private conversation."
       />
 
       <section className="s2" style={{ paddingTop: 20 }}>
