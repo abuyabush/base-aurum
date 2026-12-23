@@ -290,7 +290,7 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
       setStep("done");
       say({
         from: "us",
-        text: `Thank you, ${d.name.split(" ")[0]}. Your message is with our team, and we will reply to ${d.contact} within one working day.`,
+        text: `Thank you, ${d.name.split(" ")[0]}. Your message is with our team, and we will reply to ${d.contact} within two working days.`,
       });
     } catch {
       setStep("failed");
