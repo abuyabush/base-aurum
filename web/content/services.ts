@@ -27,7 +27,7 @@ export const JOURNEYS: Journey[] = [
     audience: "International gold buyers",
     title: "Verified gold supply from East Africa.",
     summary:
-      "For refiners, jewellers, traders and institutions that need gold they can trace and check before they pay.",
+      "For refiners, jewellers, traders and institutions that need gold they can trace and trust.",
     img: "/media/field-nuggets.jpg",
     alt: "Gold nuggets held in an open hand",
     offers: [
@@ -41,7 +41,7 @@ export const JOURNEYS: Journey[] = [
       },
       {
         title: "Direct commercial enquiries",
-        body: "Speak to our team about volumes, form, delivery terms and timing.",
+        body: "Speak to our team about volumes, form and your requirements.",
       },
     ],
     steps: [
@@ -50,12 +50,12 @@ export const JOURNEYS: Journey[] = [
       "We share sourcing and lot information",
       "Assay and documents are reviewed",
       "Terms agreed in writing",
-      "Settlement against verified delivery",
+      "Deal completed as agreed",
     ],
     send: [
       "Company name and country of registration",
       "Volume you are looking for, and how often",
-      "Preferred form and delivery location",
+      "Preferred form, and your country or destination",
       "Any compliance requirements you work to",
     ],
     cta: "Start a buyer enquiry",
@@ -93,7 +93,7 @@ export const JOURNEYS: Journey[] = [
       "We check identity and licences",
       "Your material is sampled and assayed",
       "You receive a written offer",
-      "Payment on the agreed terms",
+      "Deal completed as agreed",
     ],
     send: [
       "Your name or cooperative, and location",
@@ -183,8 +183,8 @@ export const JOURNEYS: Journey[] = [
     ],
     send: [
       "Product and specification you need",
-      "Quantity and delivery schedule",
-      "Delivery location and terms",
+      "Quantity and timing",
+      "Destination",
       "Your company details",
     ],
     cta: "Request a quotation",

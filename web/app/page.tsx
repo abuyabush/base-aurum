@@ -17,8 +17,8 @@ const HOW = [
   { title: "Both sides are verified", body: "We check identity, permits, licences and tax status before any deal moves forward." },
   { title: "The gold is tested", body: "Gold or ore is weighed and assayed so everyone works from the same numbers." },
   { title: "Paperwork is checked", body: "Source, chain of custody and export documents are reviewed before terms are set." },
-  { title: "Terms go in writing", body: "Price, payment and delivery are agreed in a written contract." },
-  { title: "Settle and deliver", body: "Funds are released against verified delivery. We never ask for advance fees." },
+  { title: "Terms go in writing", body: "Every deal is different. Terms are discussed privately in a meeting, then put in writing." },
+  { title: "Complete the deal", body: "The deal is completed as agreed, with safety and transparency for both sides." },
 ];
 
 const FAQ = [
@@ -31,8 +31,8 @@ const FAQ = [
     a: "Not yet. They are in development. We say clearly which projects are completed and which are still being built.",
   },
   {
-    q: "Do you ask for advance fees?",
-    a: "No. Funds move against verified delivery on written terms. If anyone asks you for an advance fee in Base Aurum's name, contact us directly.",
+    q: "How are payment and delivery handled?",
+    a: "It depends on the deal, so we discuss it directly in a meeting. Safety and transparency come first. If anyone contacts you in our name and you are unsure, check with us using the details on this website.",
   },
   {
     q: "Who do you buy gold and ore from?",
@@ -167,7 +167,7 @@ export default function HomePage() {
             <h2>
               Six steps. <em>No surprises.</em>
             </h2>
-            <p>Every deal follows the same path, so you always know where it stands.</p>
+            <p>Every deal goes through the same checks, so you always know where it stands.</p>
             <Link href="/process" className="pill pill-line">
               Read the full process
             </Link>

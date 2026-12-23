@@ -29,8 +29,8 @@ const CHAIN = [
   { title: "Counterparty verification", body: "KYC/KYB on both sides: identity, permits, licences, tax." },
   { title: "Assessment & assay", body: "The gold or ore is weighed and assayed for purity." },
   { title: "Provenance & documents", body: "Source, chain of custody and export papers are checked." },
-  { title: "Commercial agreement", body: "Price, terms, payment and delivery agreed in writing." },
-  { title: "Settlement & delivery", body: "Funds release against verified delivery. No advance fees; escrow where agreed." },
+  { title: "Commercial agreement", body: "Terms are discussed in a meeting and agreed in writing." },
+  { title: "Completion", body: "The deal is completed as agreed, safely and with clear records." },
 ];
 
 export default function ProcessPage() {
@@ -155,7 +155,7 @@ export default function ProcessPage() {
               How a transaction <em>works.</em>
             </h2>
             <p>
-              Every deal moves through six checkpoints, designed to shut out advance-fee scams and
+              Every deal moves through six checkpoints, designed to protect both sides and
               leave a clear record of each transaction.
             </p>
           </div>

@@ -155,7 +155,7 @@ export default function AboutPage() {
             </p>
             <p>
               We change the economics at both ends: carbon-in-leach processing in place of mercury,
-              assay testing on site, and deals structured so money moves against verified delivery.
+              assay testing on site, and every deal handled with safety and transparency.
             </p>
           </Reveal>
         </div>

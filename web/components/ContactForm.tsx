@@ -17,9 +17,9 @@ export const ENQUIRY_TYPES = [
 
 // What to put in the message for each enquiry type (shown as the placeholder).
 const HINTS: Record<string, string> = {
-  buyer: "Your company, country, the volume you are looking for, preferred form and delivery location.",
+  buyer: "Your company, the volume you are looking for, preferred form, and your country or destination.",
   supplier: "Your location, licence or permit details, type of material (gold, ore or concentrate) and approximate quantity.",
-  trading: "Product and specification, quantity, delivery schedule, delivery location and terms.",
+  trading: "Product and specification, quantity, timing and destination.",
   investor: "Your organisation, your role, and the kind of investment or information you are interested in.",
   processing: "Where the ore is, approximate quantity, and anything you already know about its grade.",
   partnership: "Your organisation and the kind of partnership you have in mind.",

@@ -56,7 +56,7 @@ export const MENU: MenuGroup[] = [
     label: "Explore",
     items: [
       { href: "/process", label: "Process", note: "From ore to verified gold" },
-      { href: "/process#how-we-work", label: "How we work", note: "Six checkpoints, no advance fees" },
+      { href: "/process#how-we-work", label: "How we work", note: "Six clear checkpoints" },
       { href: "/about", label: "About us", note: "Who we are and what we stand for" },
       { href: "/about#sites", label: "Our sites", note: "Completed and in development" },
     ],

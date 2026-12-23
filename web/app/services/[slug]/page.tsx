@@ -137,8 +137,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       />
       <div className="wrap">
         <p className="fine2" style={{ margin: "24px 0" }}>
-          Availability, specifications and prices are confirmed per enquiry and in writing. We never
-          ask for advance fees.
+          Availability and specifications are confirmed per enquiry. Commercial terms are discussed
+          directly with our team.
         </p>
       </div>
     </div>
