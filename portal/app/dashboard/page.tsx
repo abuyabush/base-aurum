@@ -3,7 +3,7 @@ import Link from "next/link";
 import { submitForReview } from "@/actions/member";
 import Shell from "@/components/Shell";
 import { Badge, Card, Empty, Head } from "@/components/ui";
-import { requireMember } from "@/lib/auth";
+import { memberPage } from "@/lib/auth";
 import { all, one } from "@/lib/db";
 import { DEAL_STATUS, HOME, JOB_STAGES, KINDS, LISTING_STATUS, MEMBER_STATUS, TYPES } from "@/lib/model";
 import { day, profileDone } from "@/lib/records";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 const n = (sql: string, ...p: number[]) => one<{ n: number }>(sql, ...p)!.n;
 
 export default async function Page() {
-  const { user, member: m } = await requireMember();
+  const { user, member: m, viewing } = await memberPage();
   const kind = KINDS[TYPES[m.type].kind];
   const home = HOME[m.type];
   const ready = profileDone(m);
@@ -32,8 +32,8 @@ export default async function Page() {
   };
 
   return (
-    <Shell user={user} member={m}>
-      <Head title={<>Welcome, <em>{user.name.split(" ")[0]}</em></>} lead={home.intro}>
+    <Shell user={user} member={m} viewing={viewing}>
+      <Head title={<>Welcome, <em>{(viewing ? m.contact || m.name : user.name).split(" ")[0]}</em></>} lead={home.intro}>
         <Badge s={m.status}>{MEMBER_STATUS[m.status]}</Badge>
       </Head>
 

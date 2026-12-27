@@ -20,13 +20,13 @@ up and kept in `data/demo`, apart from any real records.
 | --- | --- |
 | Applicant | Own profile, documents, submissions and messages |
 | Approved member | The same, plus opportunities shared with them, their deals and (mines, suppliers and sites) their processing work |
-| Staff | All members, submissions, deals, jobs, documents and the activity record |
+| Staff | All accounts (including a read-only view of each member's own pages), messages, submissions, deals, jobs, documents and the activity record |
 | Administrator | The same, plus logins, emails and list downloads |
 
 - Approval needs every check recorded, with a note of what was checked.
 - Opportunities show only the summary written by staff.
 - In a deal, members see "Party A" until that party agrees to share its name.
-- Opening a member, submission, deal or document is recorded. The app cannot
+- Opening a member, their account, a submission, deal or document is recorded. The app cannot
   edit or delete the record.
 
 Wording, profile questions, checks and stages are all in `lib/model.ts`.
@@ -41,6 +41,14 @@ can run at the same time. Lost password or phone: `start-portal.cmd --reset`.
 
 To take the records to the server later, stop it and copy the `data` folder
 there (`PORTAL_DATA`). Your login goes with it. Until then, back up `data`.
+
+## Company email
+
+Double-click `connect-email.cmd` and follow the steps: it asks for a Zoho app
+password for office@baseaurum.com, checks it and saves it in `.env.local`
+(never in git). Then restart the private network. On a server, run
+`npm run email` there. Admin > Emails shows whether it is connected and can send
+a test. Members are told by email that a message is waiting, never what it says.
 
 ## Terms and policies
 

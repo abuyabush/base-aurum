@@ -31,7 +31,7 @@ const supplier = by("supplier"), buyer = by("buyer"), site = by("site"), applica
 const TYPES = ["mine", "supplier", "site", "buyer", "investor", "service"];
 const MEMBER = ["/dashboard", "/profile", "/documents", "/submissions", "/submissions/new", "/opportunities", "/deals", "/operations", "/messages", "/account"];
 const deal = db.prepare("SELECT id FROM deals").get().id, job = db.prepare("SELECT id FROM jobs").get().id;
-const ADMIN = ["/admin", "/admin/members", "/admin/members/new", `/admin/members/${supplier.member_id}`, "/admin/listings", "/admin/listings/1", "/admin/deals", "/admin/deals/new", `/admin/deals/${deal}`, "/admin/jobs", "/admin/jobs/new", `/admin/jobs/${job}`, "/admin/documents", "/admin/activity"];
+const ADMIN = ["/admin", "/admin/members", "/admin/messages", "/admin/messages?group", "/admin/members/new", `/admin/members/${supplier.member_id}`, "/admin/listings", "/admin/listings/1", "/admin/deals", "/admin/deals/new", `/admin/deals/${deal}`, "/admin/jobs", "/admin/jobs/new", `/admin/jobs/${job}`, "/admin/documents", "/admin/activity"];
 const ONLY_ADMIN = ["/admin/team", "/admin/emails", "/admin/export"];
 
 describe("access", { concurrency: 4 }, () => {

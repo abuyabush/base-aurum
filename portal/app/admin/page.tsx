@@ -18,6 +18,9 @@ export default async function Page() {
   const interest = all<{ id: number; title: string; member: string; note: string }>(
     `SELECT l.id,l.title,m.name member,s.note FROM shares s JOIN listings l ON l.id=s.listing_id JOIN members m ON m.id=s.member_id
      WHERE s.status='interested' AND l.status='open' ORDER BY s.answered_at DESC LIMIT 6`);
+  const talks = all<{ id: number; name: string; n: number; body: string }>(
+    `SELECT m.id,m.name,count(*) n,max(x.id) last,x.body FROM messages x JOIN members m ON m.id=x.member_id
+     WHERE x.staff=0 AND x.read_at IS NULL GROUP BY m.id ORDER BY last DESC LIMIT 5`);
   const deals = all<Deal>("SELECT * FROM deals WHERE status NOT IN('done','stopped') ORDER BY updated_at DESC LIMIT 6");
   const expiring = all<Doc & { member: string }>(
     "SELECT d.*,m.name member FROM documents d JOIN members m ON m.id=d.member_id WHERE d.expires IS NOT NULL AND d.expires<date('now','+45 days') AND d.status<>'rejected' ORDER BY d.expires LIMIT 6");
@@ -94,6 +97,23 @@ export default async function Page() {
           </Card>
         </div>
         <div>
+          <Card title="New messages" side={<Link className="link" href="/admin/messages">All messages</Link>}>
+            {talks.length ? (
+              <ul className="line">
+                {talks.map((t) => (
+                  <li key={t.id}>
+                    <span>
+                      <Link href={`/admin/messages?with=${t.id}`}>{t.name}</Link>
+                      <small>{t.body.length > 90 ? t.body.slice(0, 90) + "…" : t.body}</small>
+                    </span>
+                    <Badge s="wait">{t.n} new</Badge>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>No new messages.</Empty>
+            )}
+          </Card>
           <Card title="Members who are interested">
             {interest.length ? (
               <ul className="line">

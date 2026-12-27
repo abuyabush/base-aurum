@@ -3,7 +3,7 @@ import { uploadOwnDocument } from "@/actions/member";
 import Form from "@/components/Form";
 import Shell from "@/components/Shell";
 import { Badge, Card, DOC_STATUS, Empty, Expiry, Head, UploadFields } from "@/components/ui";
-import { canEdit, requireMember } from "@/lib/auth";
+import { canEdit, memberPage } from "@/lib/auth";
 import { all } from "@/lib/db";
 import { TYPES } from "@/lib/model";
 import { day } from "@/lib/records";
@@ -12,10 +12,10 @@ import type { Doc } from "@/lib/types";
 export const metadata: Metadata = { title: "Documents" };
 
 export default async function Page() {
-  const { user, member: m } = await requireMember();
+  const { user, member: m, viewing } = await memberPage();
   const docs = all<Doc>("SELECT * FROM documents WHERE member_id=? ORDER BY id DESC", m.id);
   return (
-    <Shell user={user} member={m}>
+    <Shell user={user} member={m} viewing={viewing}>
       <Head title="Documents" lead="Private copies for our checks. Other members never see them." />
       <div className="two">
         <Card title="Your documents">

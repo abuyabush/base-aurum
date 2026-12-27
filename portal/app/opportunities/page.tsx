@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { answerShare } from "@/actions/member";
 import Shell from "@/components/Shell";
 import { Badge, Card, Empty, Head } from "@/components/ui";
-import { requireMember } from "@/lib/auth";
+import { memberPage } from "@/lib/auth";
 import { all } from "@/lib/db";
 import { KINDS, type Kind } from "@/lib/model";
 import { day } from "@/lib/records";
@@ -10,7 +10,7 @@ import { day } from "@/lib/records";
 export const metadata: Metadata = { title: "Opportunities" };
 
 export default async function Page() {
-  const { user, member: m } = await requireMember(true);
+  const { user, member: m, viewing } = await memberPage(true);
   // Only the anonymous summary leaves the database here: no title, no owner.
   const rows = all<{ id: number; kind: Kind; summary: string; status: string; at: string; open: number }>(
     `SELECT l.id,l.kind,l.summary,s.status,s.at,l.status='open' open FROM shares s JOIN listings l ON l.id=s.listing_id
@@ -20,7 +20,7 @@ export default async function Page() {
     { title: "Your answers", rows: rows.filter((r) => r.status !== "shared"), empty: "" },
   ];
   return (
-    <Shell user={user} member={m}>
+    <Shell user={user} member={m} viewing={viewing}>
       <Head title="Opportunities" lead="Chosen for you by our team. Names stay private on both sides until everyone agrees to an introduction." />
       {groups.map((g) =>
         g.rows.length || g.empty ? (

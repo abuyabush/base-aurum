@@ -3,17 +3,17 @@ import { saveProfile } from "@/actions/member";
 import Form from "@/components/Form";
 import Shell from "@/components/Shell";
 import { Card, Facts, Fields, Head, Input } from "@/components/ui";
-import { canEdit, requireMember } from "@/lib/auth";
+import { canEdit, memberPage } from "@/lib/auth";
 import { TYPES } from "@/lib/model";
 
 export const metadata: Metadata = { title: "Profile" };
 
 export default async function Page() {
-  const { user, member: m } = await requireMember();
+  const { user, member: m, viewing } = await memberPage();
   const t = TYPES[m.type];
   const values = JSON.parse(m.profile);
   return (
-    <Shell user={user} member={m}>
+    <Shell user={user} member={m} viewing={viewing}>
       <Head title="Profile" lead={`${t.label}. Only Base Aurum staff can see this page.`} />
       <Card>
         {canEdit(m) ? (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { addListingFor, addNote, editMember, inviteMember, replyToMember, reviewDocument, setCheck, setMemberStatus, uploadStaffDocument } from "@/actions/admin";
+import { addListingFor, addNote, editMember, emailMember, inviteMember, manageUser, openAccount, replyToMember, reviewDocument, setCheck, setMemberStatus, uploadStaffDocument } from "@/actions/admin";
 import Form from "@/components/Form";
 import Shell from "@/components/Shell";
 import { Badge, Card, DOC_STATUS, Empty, Expiry, Facts, Fields, Head, Input, UploadFields } from "@/components/ui";
@@ -9,7 +9,8 @@ import { requireStaff } from "@/lib/auth";
 import { all, now, run } from "@/lib/db";
 import { CHECK_STATUS, DEAL_STATUS, KINDS, LISTING_STATUS, MEMBER_STATUS, TYPES } from "@/lib/model";
 import { audit, checksDone, day, getChecks, getMember, memberUsers, when } from "@/lib/records";
-import type { Deal, Doc, Listing, Message, Note } from "@/lib/types";
+import { mailReady } from "@/lib/mail";
+import type { Deal, Doc, Listing, Message, Note, User } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Member" };
 
@@ -23,7 +24,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const values = JSON.parse(m.profile);
   const checks = getChecks(m);
   const left = checks.filter((c) => c.status === "open" || c.status === "failed").length;
-  const logins = memberUsers(m.id);
+  const logins = all<User>("SELECT * FROM users WHERE member_id=? ORDER BY id", m.id);
+  const canRead = memberUsers(m.id).length > 0;
   const docs = all<Doc>("SELECT * FROM documents WHERE member_id=? ORDER BY id DESC", m.id);
   const listings = all<Listing>("SELECT * FROM listings WHERE member_id=? ORDER BY id DESC", m.id);
   const deals = all<Deal>("SELECT d.* FROM deals d JOIN deal_members x ON x.deal_id=d.id WHERE x.member_id=? ORDER BY d.id DESC", m.id);
@@ -45,6 +47,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <Shell user={user}>
       <Head back={[`/admin/members?type=${m.type}`, t.plural]} title={m.name} lead={`${t.label}${m.country ? `, ${m.country}` : ""}. ${m.source === "staff" ? "Added by staff" : "Applied"} ${day(m.created_at)}.`}>
         <Badge s={m.status}>{MEMBER_STATUS[m.status]}</Badge>
+        <form action={openAccount}>
+          {id}
+          <button className="btn">Open their account</button>
+        </form>
       </Head>
       <div className="two">
         <div>
@@ -162,19 +168,36 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                   <p key={x.id} className={x.staff ? "me" : ""}>
                     {x.body}
                     <small>
-                      {x.who} · {when(x.at)}
+                      {x.who ?? (x.staff ? "Base Aurum" : m.contact || m.name)} · {when(x.at)}
                     </small>
                   </p>
                 ))}
               </div>
             )}
-            {logins.length ? (
+            {canRead ? (
               <Form action={replyToMember} submit="Send" className="form slim" clear>
                 {id}
                 <Input name="body" label="Message to this member" long required max={4000} />
               </Form>
             ) : (
-              <Empty>They need a login before you can message them here.</Empty>
+              <Empty>They have no active login, so they cannot read messages here.</Empty>
+            )}
+            {m.email && (
+              <details className="more">
+                <summary className="link">Send an ordinary email instead</summary>
+                {mailReady() ? (
+                  <Form action={emailMember} submit="Send email" className="form slim" clear quiet>
+                    {id}
+                    <p className="hint">
+                      Goes to {m.email} from your company address. Replies arrive in your company inbox, not here.
+                    </p>
+                    <Input name="subject" label="Subject" required max={150} />
+                    <Input name="body" label="Email" long required max={4000} />
+                  </Form>
+                ) : (
+                  <p className="hint">Email is not connected yet.</p>
+                )}
+              </details>
             )}
           </Card>
         </div>
@@ -238,7 +261,26 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                     <span>
                       {u.email}
                       <small>{u.last_login ? `Last signed in ${when(u.last_login)}` : "Has not signed in yet"}</small>
+                      {user.role === "admin" && (
+                        <form action={manageUser} className="row-act">
+                          <input type="hidden" name="id" value={u.id} />
+                          <button className="link" name="do" value="toggle">
+                            {u.disabled ? "Turn on" : "Turn off"}
+                          </button>
+                          {!u.disabled && (
+                            <button className="link" name="do" value="password">
+                              Send a new password link
+                            </button>
+                          )}
+                          {!!u.totp_on && (
+                            <button className="link" name="do" value="mfa">
+                              Lost phone
+                            </button>
+                          )}
+                        </form>
+                      )}
                     </span>
+                    <Badge s={u.disabled ? "failed" : "active"}>{u.disabled ? "Off" : "On"}</Badge>
                   </li>
                 ))}
               </ul>

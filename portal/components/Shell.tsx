@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { clearNotices, openNotice } from "@/actions/member";
+import { stopViewing } from "@/actions/admin";
 import { logout } from "@/actions/account";
 import { all, DEMO, one } from "@/lib/db";
 import { KINDS, TYPES } from "@/lib/model";
@@ -8,9 +9,10 @@ import { when } from "@/lib/records";
 import type { Member, User } from "@/lib/types";
 import NavLinks from "./NavLinks";
 
-export default function Shell({ user, member, children }: { user: User; member?: Member; children: ReactNode }) {
+export default function Shell({ user, member, viewing = false, children }: { user: User; member?: Member; viewing?: boolean; children: ReactNode }) {
   const notices = all<{ id: number; text: string; at: string }>("SELECT * FROM notices WHERE user_id=? AND read_at IS NULL ORDER BY id DESC LIMIT 12", user.id);
   const unread = member ? one<{ n: number }>("SELECT count(*) n FROM messages WHERE member_id=? AND staff=1 AND read_at IS NULL", member.id)!.n : 0;
+  const waiting = member ? 0 : one<{ n: number }>("SELECT count(DISTINCT member_id) n FROM messages WHERE staff=0 AND read_at IS NULL")!.n;
   const links: [string, string, number?][] = member
     ? [
         ["/dashboard", "Dashboard"],
@@ -26,7 +28,8 @@ export default function Shell({ user, member, children }: { user: User; member?:
       ]
     : [
         ["/admin", "Overview"],
-        ["/admin/members", "Members"],
+        ["/admin/members", "Accounts"],
+        ["/admin/messages", "Messages", waiting],
         ["/admin/listings", "Submissions"],
         ["/admin/deals", "Deals"],
         ["/admin/jobs", "Operations"],
@@ -42,6 +45,15 @@ export default function Shell({ user, member, children }: { user: User; member?:
           Demonstration. Every name and record here is made up. <Link href="/demo">Look around as someone else</Link>
         </p>
       )}
+      {viewing && member && (
+        <form action={stopViewing} className="viewing">
+          <input type="hidden" name="id" value={member.id} />
+          <span>
+            You are looking at <b>{member.name}</b>&apos;s account, just as they see it. Nothing can be changed from here.
+          </span>
+          <button className="btn">Back to the console</button>
+        </form>
+      )}
       <aside className="side">
         <Link href="/" className="brand">
           <img src="/monogram.svg" alt="" width={34} height={34} />
@@ -51,15 +63,22 @@ export default function Shell({ user, member, children }: { user: User; member?:
           </span>
         </Link>
         <nav aria-label="Main">{nav}</nav>
-        <div className="side-end">
-          <Link href="/account">
-            {user.name}
-            <small>{member ? member.name : user.role === "admin" ? "Administrator" : "Staff"}</small>
-          </Link>
-          <form action={logout}>
-            <button>Sign out</button>
-          </form>
-        </div>
+        {viewing ? (
+          <div className="side-end">
+            {member?.contact || member?.name}
+            <small>{member?.name}</small>
+          </div>
+        ) : (
+          <div className="side-end">
+            <Link href="/account">
+              {user.name}
+              <small>{member ? member.name : user.role === "admin" ? "Administrator" : "Staff"}</small>
+            </Link>
+            <form action={logout}>
+              <button>Sign out</button>
+            </form>
+          </div>
+        )}
       </aside>
       <div className="main">
         <div className="bar">
@@ -67,14 +86,18 @@ export default function Shell({ user, member, children }: { user: User; member?:
             <summary>Menu</summary>
             <nav aria-label="Menu">
               {nav}
-              <Link href="/account">My account</Link>
-              <form action={logout}>
-                <button>Sign out</button>
-              </form>
+              {!viewing && (
+                <>
+                  <Link href="/account">My account</Link>
+                  <form action={logout}>
+                    <button>Sign out</button>
+                  </form>
+                </>
+              )}
             </nav>
           </details>
           <span className="bar-brand">Base Aurum</span>
-          <details className="bell">
+          {!viewing && <details className="bell">
             <summary>
               Notices
               {notices.length > 0 && <b>{notices.length}</b>}
@@ -99,9 +122,17 @@ export default function Shell({ user, member, children }: { user: User; member?:
                 <p>Nothing new.</p>
               )}
             </div>
-          </details>
+          </details>}
         </div>
-        <main>{children}</main>
+        <main>
+          {viewing ? (
+            <fieldset className="plain" disabled>
+              {children}
+            </fieldset>
+          ) : (
+            children
+          )}
+        </main>
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -15,7 +16,33 @@ import { totpAt } from "../lib/crypto.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ba-journey-"));
 const PORT = "3151", BASE = `http://localhost:${PORT}`;
-const env = { ...process.env, PORTAL_DATA: tmp, PORTAL_URL: BASE, PORTAL_DIST: ".next-test", NODE_ENV: "production", SMTP_URL: "", STAFF_EMAIL: "", PORTAL_DEMO: "1" };
+// A stand-in mail server on this machine: nothing leaves the computer.
+const mail = [];
+const MAIL_PORT = 3152;
+net.createServer((c) => {
+  let buf = "", data = false, to = "", lines = [];
+  const say = (x) => c.write(x + "\r\n");
+  say("220 test");
+  c.on("error", () => {});
+  c.on("data", (d) => {
+    buf += d;
+    for (let i; (i = buf.indexOf("\r\n")) >= 0; ) {
+      const l = buf.slice(0, i); buf = buf.slice(i + 2);
+      if (data) {
+        if (l !== ".") { lines.push(l); continue; }
+        data = false;
+        mail.push({ to, text: lines.join("\n").replace(/=\n/g, "").replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))) });
+        lines = []; say("250 ok");
+      } else if (/^EHLO/i.test(l)) say("250-test\r\n250 AUTH PLAIN LOGIN");
+      else if (/^AUTH/i.test(l)) say("235 ok");
+      else if (/^RCPT/i.test(l)) { to = l.match(/<(.+)>/)[1]; say("250 ok"); }
+      else if (/^DATA/i.test(l)) { data = true; say("354 go"); }
+      else if (/^QUIT/i.test(l)) { say("221 bye"); c.end(); }
+      else say("250 ok");
+    }
+  });
+}).listen(MAIL_PORT, "127.0.0.1");
+const env = { ...process.env, PORTAL_DATA: tmp, PORTAL_URL: BASE, PORTAL_DIST: ".next-test", NODE_ENV: "production", SMTP_URL: `smtp://user:pass@127.0.0.1:${MAIL_PORT}`, MAIL_FROM: "Base Aurum <office@test.example>", STAFF_EMAIL: "office@test.example", PORTAL_DEMO: "1" };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const pass = () => randomBytes(12).toString("hex");
 const browserPath = process.env.BROWSER || ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/chromium", "/usr/bin/google-chrome"].find(fs.existsSync);
@@ -37,7 +64,7 @@ async function js(expression) {
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
   return r.result.value;
 }
-async function until(expression, what, ms = 9000) {
+async function until(expression, what, ms = 25_000) {
   for (const end = Date.now() + ms; Date.now() < end; await wait(60)) {
     try { if (await js(expression)) return; } catch {} // the page may be changing
   }
@@ -82,7 +109,7 @@ const steps = [];
 const step = async (name, f) => { await f(); steps.push(name); console.log("✔ " + name); };
 let failed = false;
 try {
-  for (let i = 0; i < 60 && !ws; i++) {
+  for (let i = 0; i < 160 && !ws; i++) {
     await wait(250);
     try {
       const t = (await (await fetch("http://127.0.0.1:9351/json")).json()).find((x) => x.type === "page");
@@ -97,6 +124,7 @@ try {
     if (d.method === "Log.entryAdded" && d.params.entry.level === "error") problems.push(d.params.entry.text + " " + (d.params.entry.url ?? ""));
   };
   for (const x of ["Page", "Runtime", "Log", "Network"]) await cdp(x + ".enable");
+  for (let i = 0; i < 240 && !(await fetch(BASE + "/login").then((r) => r.ok, () => false)); i++) await wait(250);
   const recover = (...a) => execFileSync(process.execPath, [path.join(root, "scripts/recover.mjs"), ...a], { env, encoding: "utf8" });
   const secret = { admin: pass(), supplier: pass(), buyer: pass() };
   let used = 0;
@@ -105,7 +133,15 @@ try {
     used = Math.max(Math.floor(Date.now() / 30000), totp_last + 1);
     return totpAt(totp, used);
   };
-  const link = (to) => db.prepare("SELECT body FROM outbox WHERE recipient=? ORDER BY id DESC").get(to).body.match(/\/reset\/\S+/)[0];
+  const mailTo = async (to, what) => { // the newest email to this person that says this
+    for (let i = 0; i < 100; i++, await wait(80)) { const m = mail.findLast((x) => x.to === to && what.test(x.text)); if (m) return m; }
+    throw new Error(`No email to ${to} with ${what}. Got: ${JSON.stringify(mail)}`);
+  };
+  const link = async (to) => {
+    const l = (await mailTo(to, /\/reset\//)).text.match(/\/reset\/[\w-]+/)[0];
+    assert.equal(db.prepare("SELECT count(*) n FROM outbox WHERE body<>''").get().n, 0, "links are not kept once sent");
+    return l;
+  };
 
   await step("the first administrator is created from the server", async () => {
     const l = recover("owner@test.example", "Test Owner").match(/\/reset\/\S+/)[0];
@@ -292,6 +328,64 @@ try {
     await become("buyer");
     await open("/messages");
     await sees("Answer from the team");
+    // Both sides were told by email, without the message itself.
+    await mailTo("office@test.example", /A member has sent you a message/);
+    const note = await mailTo("buyer@test.example", /You have a message from Base Aurum/);
+    assert.ok(!note.text.includes("Answer from the team"));
+  });
+
+  await step("staff can open a member's account to read, never to change", async () => {
+    await become("admin");
+    const m = idOf("Alpine Test Refinery");
+    const unread = () => db.prepare("SELECT count(*) n FROM messages WHERE member_id=? AND staff=1 AND read_at IS NULL").get(m).n;
+    await open(`/admin/messages?with=${m}`);
+    await send("Send", { body: "A second message" });
+    await sees("A second message");
+    assert.equal(unread(), 1);
+    await open(`/admin/members/${m}`);
+    await send("Open their account");
+    await at("/dashboard");
+    await sees("You are looking at");
+    await open("/messages");
+    await sees("A second message");
+    assert.equal(unread(), 1, "looking does not mark it as read");
+    assert.ok(await js(`[...document.querySelectorAll("main button,main textarea,main input")].every(e=>e.matches(":disabled"))`));
+    // Even with the page unlocked by hand, nothing gets through.
+    const before = db.prepare("SELECT count(*) n FROM messages").get().n;
+    await js(`document.querySelector("fieldset.plain").disabled=false`);
+    await send("Send", { body: "Written by staff as the member" });
+    await wait(1500);
+    assert.equal(db.prepare("SELECT count(*) n FROM messages").get().n, before);
+    await open("/profile");
+    await send("Back to the console");
+    await at(`/admin/members/${m}`);
+    await open("/dashboard");
+    await at("/admin/members");
+    // A member cannot use the same door.
+    await become("supplier");
+    await cdp("Network.setCookie", { name: "ba-view", value: String(m), url: BASE, httpOnly: true });
+    await open("/dashboard");
+    await hides("Alpine");
+    await hides("You are looking at");
+  });
+
+  await step("a message can go to a group, privately, after confirming", async () => {
+    await become("admin");
+    await open("/admin/messages?group");
+    await send("Send to the group", { to: "all", body: "Office closed on Friday" });
+    await sees("This goes to 2 members");
+    await send("Send to the group", { sure: true });
+    await sees("Sent to 2 members");
+    for (const who of ["supplier", "buyer"]) {
+      await become(who);
+      await open("/messages");
+      await sees("Office closed on Friday");
+    }
+    await become("admin");
+    await open("/admin/emails");
+    await sees("Connected");
+    await send("Send me a test");
+    await mailTo("owner@test.example", /email is working/);
   });
 
   await step("records can be added by hand and invited later; a job can be followed", async () => {
@@ -312,7 +406,7 @@ try {
     await hides("Hillside");
     await become("nobody");
     const p = pass();
-    await open(link("site@test.example"));
+    await open(await link("site@test.example"));
     await send("Save password", { password: p, again: p });
     await at("/login");
     await send("Sign in", { email: "site@test.example", password: p });
@@ -323,10 +417,10 @@ try {
     await become("admin");
     await open("/admin/team");
     await send("Add", { name: "Test Helper", email: "helper@test.example", role: "staff" });
-    await sees("Copy the invitation link");
+    await sees("Invitation sent");
     await become("nobody");
     const p = pass();
-    await open(link("helper@test.example"));
+    await open(await link("helper@test.example"));
     await send("Save password", { password: p, again: p });
     await at("/login");
     await send("Sign in", { email: "helper@test.example", password: p });
@@ -352,7 +446,7 @@ try {
     await send("Send the link", { email: "buyer@test.example" });
     await sees("a link is on its way");
     const p = pass();
-    await open(link("buyer@test.example"));
+    await open(await link("buyer@test.example"));
     await send("Save password", { password: p, again: p });
     await at("/login");
     await become("buyer");
@@ -393,7 +487,7 @@ try {
 
   await step("everything above was recorded, and a backup can be opened", async () => {
     const seen = db.prepare("SELECT DISTINCT action FROM audit").all().map((x) => x.action).join("|");
-    for (const a of ["Applied", "Signed in", "Failed sign-in", "Viewed a record", "Status: Approved", "Shared an anonymous summary", "Opened a deal", "Turned a login off", "Chose a new password"]) assert.ok(seen.includes(a), a);
+    for (const a of ["Applied", "Signed in", "Failed sign-in", "Viewed a record", "Status: Approved", "Shared an anonymous summary", "Opened a deal", "Opened a member's account", "Sent a group message", "Turned a login off", "Chose a new password"]) assert.ok(seen.includes(a), a);
     const out = execFileSync(process.execPath, [path.join(root, "scripts/backup.mjs")], { env: { ...env, PORTAL_BACKUPS: path.join(tmp, "backups") }, encoding: "utf8" });
     assert.match(out, /complete and checked/);
   });

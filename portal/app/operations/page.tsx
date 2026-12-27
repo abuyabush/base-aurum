@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import { Badge, Card, Empty, Head } from "@/components/ui";
-import { requireMember } from "@/lib/auth";
+import { memberPage } from "@/lib/auth";
 import { all } from "@/lib/db";
 import { JOB_STAGES } from "@/lib/model";
 import { day } from "@/lib/records";
@@ -11,10 +11,10 @@ import type { Job } from "@/lib/types";
 export const metadata: Metadata = { title: "Operations" };
 
 export default async function Page() {
-  const { user, member: m } = await requireMember(true);
+  const { user, member: m, viewing } = await memberPage(true);
   const rows = all<Job>("SELECT * FROM jobs WHERE client_id=? OR site_id=? ORDER BY updated_at DESC", m.id, m.id);
   return (
-    <Shell user={user} member={m}>
+    <Shell user={user} member={m} viewing={viewing}>
       <Head title="Operations" lead="Follow processing work from the day material is received to the final report." />
       <Card>
         {rows.length ? (

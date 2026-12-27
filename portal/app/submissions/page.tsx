@@ -3,7 +3,7 @@ import Link from "next/link";
 import { closeListing } from "@/actions/member";
 import Shell from "@/components/Shell";
 import { Badge, Card, Empty, Facts, Head } from "@/components/ui";
-import { canEdit, requireMember } from "@/lib/auth";
+import { canEdit, memberPage } from "@/lib/auth";
 import { all } from "@/lib/db";
 import { KINDS, LISTING_STATUS, TYPES } from "@/lib/model";
 import { day } from "@/lib/records";
@@ -12,12 +12,12 @@ import type { Listing } from "@/lib/types";
 export const metadata: Metadata = { title: "Submissions" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ sent?: string }> }) {
-  const { user, member: m } = await requireMember();
+  const { user, member: m, viewing } = await memberPage();
   const { sent } = await searchParams;
   const kind = KINDS[TYPES[m.type].kind];
   const rows = all<Listing>("SELECT * FROM listings WHERE member_id=? ORDER BY status='closed',id DESC", m.id);
   return (
-    <Shell user={user} member={m}>
+    <Shell user={user} member={m} viewing={viewing}>
       <Head title={kind.plural} lead="Our team reviews each one. If we show it to a suitable member, it is as a summary that does not identify you.">
         {canEdit(m) && (
           <Link className="btn" href="/submissions/new">

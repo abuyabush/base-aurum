@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { setConsent } from "@/actions/member";
 import Shell from "@/components/Shell";
 import { Badge, Card, Empty, Head } from "@/components/ui";
-import { requireMember } from "@/lib/auth";
+import { memberPage } from "@/lib/auth";
 import { all, one } from "@/lib/db";
 import { DEAL_STATUS, TYPES, type MemberType } from "@/lib/model";
 import { day, memberDeal } from "@/lib/records";
@@ -12,7 +12,7 @@ import type { Doc } from "@/lib/types";
 export const metadata: Metadata = { title: "Deal" };
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const { user, member: m } = await requireMember(true);
+  const { user, member: m, viewing } = await memberPage(true);
   const d = memberDeal(Number((await params).id) || 0, m.id);
   if (!d) notFound();
   const contact = one<{ name: string }>("SELECT name FROM users WHERE id=?", d.owner_id);
@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const notes = all<{ id: number; body: string; at: string }>("SELECT id,body,at FROM notes WHERE deal_id=? AND shared=1 ORDER BY id DESC", d.id);
   const docs = all<Doc>("SELECT * FROM documents WHERE deal_id=? AND shared=1 ORDER BY id DESC", d.id);
   return (
-    <Shell user={user} member={m}>
+    <Shell user={user} member={m} viewing={viewing}>
       <Head back={["/deals", "Deals"]} title={d.title} lead={`${d.ref}. Your Base Aurum contact: ${contact?.name ?? "our team"}.`}>
         <Badge s={d.status}>{DEAL_STATUS[d.status]}</Badge>
       </Head>

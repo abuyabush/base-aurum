@@ -10,6 +10,7 @@ const SECURE = (process.env.PORTAL_URL ?? "").startsWith("https://");
 // The __Host- prefix stops other subdomains from setting this cookie.
 // The demonstration has its own, so both copies can be open on one computer.
 const COOKIE = SECURE ? "__Host-ba" : DEMO ? "ba-demo" : "ba";
+const VIEW = COOKIE + "-view"; // the member whose account a staff member is looking at
 const HOUR = 3_600_000;
 const LIFETIME = 12 * HOUR; // sign in again after this long
 const IDLE = 2 * HOUR; // or after this long without activity
@@ -38,6 +39,7 @@ export async function endSession() {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
   if (token) run("DELETE FROM sessions WHERE hash=?", hashToken(token));
+  await setView(null);
   jar.set(COOKIE, "", { httpOnly: true, secure: SECURE, sameSite: "lax", path: "/", maxAge: 0 });
 }
 
@@ -77,7 +79,29 @@ export async function requireAdmin(): Promise<User> {
   return u;
 }
 
-/** A member and their own record. Pass approved when the page needs approval first. */
+/** Opens or leaves a read-only view of a member's account. */
+export async function setView(member: number | null) {
+  const jar = await cookies();
+  if (member) jar.set(VIEW, String(member), { httpOnly: true, secure: SECURE, sameSite: "lax", path: "/" });
+  else jar.delete({ name: VIEW, path: "/", secure: SECURE });
+}
+
+/**
+ * For member pages only. Members get their own record; staff who chose "Open
+ * their account" get that member's pages to read. Actions use requireMember,
+ * which never lets staff through, so nothing can be changed from this view.
+ */
+export async function memberPage(approved = false): Promise<{ user: User; member: Member; viewing: boolean }> {
+  const user = await requireUser();
+  if (user.role === "member") return { ...(await requireMember(approved)), viewing: false };
+  const id = Number((await cookies()).get(VIEW)?.value) || 0;
+  const member = one<Member>("SELECT * FROM members WHERE id=?", id);
+  if (!member) redirect("/admin/members");
+  if (approved && member.status !== "approved") redirect("/dashboard");
+  return { user, member, viewing: true };
+}
+
+/** A member and their own record, for actions. Pass approved when approval is needed first. */
 export async function requireMember(approved = false): Promise<{ user: User; member: Member }> {
   const user = await requireUser();
   if (user.role !== "member") redirect("/admin");

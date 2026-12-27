@@ -2,14 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { endOtherSessions, passwordLink, requireAdmin, requireStaff } from "@/lib/auth";
+import { after } from "next/server";
+import { endOtherSessions, passwordLink, requireAdmin, requireStaff, setView } from "@/lib/auth";
 import { all, now, one, run, tx } from "@/lib/db";
 import { saveDocument } from "@/lib/files";
 import { id, isDay, isEmail, text } from "@/lib/form";
-import { sendMail } from "@/lib/mail";
+import { mailReady, nudge, sendMail } from "@/lib/mail";
 import { CHECK_STATUS, DEAL_DOCS, DEAL_STATUS, FIRST_STEPS, isType, JOB_STAGES, KINDS, LISTING_STATUS, MEMBER_STATUS, readFields, TYPES } from "@/lib/model";
 import { audit, checksDone, getMember, memberUsers, nextRef, notify, notifyMember } from "@/lib/records";
-import type { Deal, Doc, FormState, Job, Listing, User } from "@/lib/types";
+import type { Deal, Doc, FormState, Job, Listing, Member, User } from "@/lib/types";
 
 const refresh = () => revalidatePath("/", "layout");
 const GONE: FormState = { error: "That record no longer exists." };
@@ -89,13 +90,13 @@ export async function inviteMember(_: FormState, f: FormData): Promise<FormState
   const m = getMember(id(f, "id"));
   if (!m) return GONE;
   if (!isEmail(m.email)) return { error: "Add an email address to this record first." };
-  if (memberUsers(m.id).length) return { error: "This member already has a login." };
+  if (one("SELECT 1 FROM users WHERE member_id=?", m.id)) return { error: "This member already has a login." };
   if (one("SELECT 1 FROM users WHERE email=?", m.email)) return { error: "That email address already belongs to another login." };
   const u = run("INSERT INTO users(email,name,role,member_id,created_at) VALUES(?,?,'member',?,?)", m.email, m.contact || m.name, m.id, now());
   await sendMail(m.email, "Your Base Aurum account", `Base Aurum has opened a private account for ${m.name}. Use this link within seven days to choose your password:\n\n${passwordLink(u.id, 168)}`);
   await audit(me, "Invited to sign in", `member:${m.id}`, m.email);
   refresh();
-  return { ok: process.env.SMTP_URL ? "Invitation sent." : "Invitation ready. An administrator can copy the link from Emails." };
+  return { ok: mailReady() ? "Invitation sent." : "Invitation ready. An administrator can copy the link from Emails." };
 }
 
 export async function addNote(_: FormState, f: FormData): Promise<FormState> {
@@ -139,17 +140,92 @@ export async function uploadStaffDocument(_: FormState, f: FormData): Promise<Fo
   return { ok: "Uploaded." };
 }
 
+/** Opens a member's own pages, to read only. Recorded every time. */
+export async function openAccount(f: FormData) {
+  const me = await requireStaff();
+  const m = getMember(id(f, "id"));
+  if (!m) return;
+  await setView(m.id);
+  await audit(me, "Opened a member's account", `member:${m.id}`, m.name);
+  redirect("/dashboard");
+}
+export async function stopViewing(f: FormData) {
+  await requireStaff();
+  await setView(null);
+  redirect(`/admin/members/${id(f, "id")}`);
+}
+
+/* ---------------- messages ---------------- */
+
+/**
+ * Puts a message in a member's account. They also get a short email, without
+ * the message in it, unless an earlier one is still waiting to be read.
+ */
+function deliver(me: User, m: Member, body: string) {
+  const waiting = one("SELECT 1 FROM messages WHERE member_id=? AND staff=1 AND read_at IS NULL", m.id);
+  run("INSERT INTO messages(member_id,staff,by_id,body,at) VALUES(?,1,?,?,?)", m.id, me.id, body, now());
+  notifyMember(m.id, "New message from Base Aurum", "/messages");
+  return waiting ? [] : memberUsers(m.id).map((u) => u.email);
+}
+const tell = (emails: string[]) =>
+  after(async () => {
+    for (const e of emails) await nudge(e, "You have a message from Base Aurum", "There is a new message in your private account. Sign in to read it and reply:");
+  });
+
 export async function replyToMember(_: FormState, f: FormData): Promise<FormState> {
   const me = await requireStaff();
   const m = getMember(id(f, "id"));
   const body = text(f, "body", 4000);
   if (!m) return GONE;
   if (!body) return { error: "Please write a message." };
-  run("INSERT INTO messages(member_id,staff,by_id,body,at) VALUES(?,1,?,?,?)", m.id, me.id, body, now());
+  if (!memberUsers(m.id).length) return { error: "They have no active login, so they could not read it." };
+  tell(deliver(me, m, body));
   await audit(me, "Sent a message", `member:${m.id}`);
-  notifyMember(m.id, "New message from Base Aurum", "/messages");
   refresh();
   return { ok: "Sent." };
+}
+
+/** An ordinary email, for people on your lists who have no login. */
+export async function emailMember(_: FormState, f: FormData): Promise<FormState> {
+  const me = await requireStaff();
+  const m = getMember(id(f, "id"));
+  const subject = text(f, "subject", 150).replace(/[\r\n]+/g, " ");
+  const body = text(f, "body", 4000);
+  if (!m) return GONE;
+  if (!isEmail(m.email)) return { error: "Add an email address to this record first." };
+  if (!subject || !body) return { error: "Please write a subject and a message." };
+  if (!mailReady()) return { error: "Email is not connected yet, so nothing was sent." };
+  if (!(await sendMail(m.email, subject, body))) return { error: "It could not be sent. An administrator can see why under Emails." };
+  await audit(me, "Sent an email", `member:${m.id}`, subject);
+  return { ok: `Sent to ${m.email}.` };
+}
+
+/** One message to several members. Each gets a private copy in their own account. */
+export async function messageMany(_: FormState, f: FormData): Promise<FormState> {
+  const me = await requireStaff();
+  const body = text(f, "body", 4000);
+  const to = text(f, "to");
+  if (to !== "all" && !isType(to)) return { error: "Please choose who should get it." };
+  if (!body) return { error: "Please write a message." };
+  const list = all<Member>(
+    `SELECT * FROM members m WHERE status='approved' ${to === "all" ? "" : "AND type=?"}
+     AND EXISTS(SELECT 1 FROM users u WHERE u.member_id=m.id AND u.disabled=0)`, ...(to === "all" ? [] : [to]));
+  if (!list.length) return { error: "Nobody in that group is approved and has a login yet." };
+  if (f.get("sure") !== "yes") return { error: `This goes to ${list.length} ${list.length === 1 ? "member" : "members"}. Tick the box to confirm.` };
+  tell(tx(() => list.flatMap((m) => deliver(me, m, body))));
+  for (const m of list) await audit(me, "Sent a group message", `member:${m.id}`, isType(to) ? TYPES[to].plural : "All approved members");
+  refresh();
+  return { ok: `Sent to ${list.length} ${list.length === 1 ? "member" : "members"}.` };
+}
+
+/** Sends a test to the administrator, so problems show here and not with a member. */
+export async function testEmail(_: FormState): Promise<FormState> {
+  const me = await requireAdmin();
+  if (!mailReady()) return { error: "Email is not connected yet." };
+  if (!(await sendMail(me.email, "Base Aurum email is working", "This is a test from your admin console. Emails to members will come from this address."))) return { error: "It did not go out. The reason is shown in the list below." };
+  await audit(me, "Sent a test email");
+  refresh();
+  return { ok: `Sent to ${me.email}.` };
 }
 
 /* ---------------- submissions and matching ---------------- */
@@ -334,7 +410,7 @@ export async function addStaff(_: FormState, f: FormData): Promise<FormState> {
   await sendMail(email, "Your Base Aurum staff account", `Use this link within two days to choose your password. You will then set up an authenticator app.\n\n${passwordLink(u.id, 48)}`);
   await audit(me, `Added ${role}`, `user:${u.id}`, email);
   refresh();
-  return { ok: process.env.SMTP_URL ? "Invitation sent." : "Added. Copy the invitation link from Emails." };
+  return { ok: mailReady() ? "Invitation sent." : "Added. Copy the invitation link from Emails." };
 }
 
 export async function manageUser(f: FormData) {

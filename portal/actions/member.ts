@@ -2,10 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { allow, canEdit, requireMember, requireUser } from "@/lib/auth";
 import { now, one, run } from "@/lib/db";
 import { saveDocument } from "@/lib/files";
 import { id, text } from "@/lib/form";
+import { nudge } from "@/lib/mail";
 import { KINDS, readFields, TYPES } from "@/lib/model";
 import { audit, memberDeal, notifyStaff, profileDone } from "@/lib/records";
 import type { FormState, Listing } from "@/lib/types";
@@ -105,8 +107,11 @@ export async function sendMessage(_: FormState, f: FormData): Promise<FormState>
   const body = text(f, "body", 4000);
   if (!body) return { error: "Please write a message." };
   if (!allow(`message:${user.id}`, 40, 60)) return { error: "Too many messages. Please try again later." };
+  const waiting = one("SELECT 1 FROM messages WHERE member_id=? AND staff=0 AND read_at IS NULL", member.id);
   run("INSERT INTO messages(member_id,staff,by_id,body,at) VALUES(?,0,?,?,?)", member.id, user.id, body, now());
-  notifyStaff(`Message from ${member.name}`, `/admin/members/${member.id}#messages`);
+  notifyStaff(`Message from ${member.name}`, `/admin/messages?with=${member.id}`);
+  const staff = process.env.STAFF_EMAIL;
+  if (staff && !waiting) after(() => nudge(staff, "A member has sent you a message", "There is a new message in the private network. Sign in to read it and reply:"));
   revalidatePath("/messages");
   return { ok: "Sent." };
 }

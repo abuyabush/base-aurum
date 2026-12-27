@@ -14,7 +14,7 @@ export default function Page() {
         <p>To assess your application, carry out suitable checks, introduce suitable parties and keep a record of any engagement.</p>
         <h2>Who can see it</h2>
         <p>
-          Authorised Base Aurum staff. Other members never see your name, contact details, documents or submissions through
+          Authorised Base Aurum staff, who can open your account to read it but cannot act as you. Every visit is recorded. Other members never see your name, contact details, documents or submissions through
           this network unless you agree to share your name in a particular deal. They may see a summary that we write without
           identifying you.
         </p>
@@ -22,7 +22,7 @@ export default function Page() {
         <p>
           We keep records for as long as they are needed for these purposes and to meet legal duties. You can ask to see,
           correct or delete your information at any time by sending us a message or writing to{" "}
-          <a href="mailto:baseaurumafrica@gmail.com">baseaurumafrica@gmail.com</a>. Some records must be kept by law.
+          <a href="mailto:office@baseaurum.com">office@baseaurum.com</a>. Some records must be kept by law.
         </p>
         <p>
           This is a short summary. The full details are in our <a href={`${SITE}/legal/privacy`}>privacy policy</a>.
