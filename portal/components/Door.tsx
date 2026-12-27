@@ -8,7 +8,8 @@ import { SITE } from "@/lib/model";
  */
 export default function Door({ title, lead, side, children, wide = false }: { title: ReactNode; lead?: ReactNode; side?: ReactNode; children: ReactNode; wide?: boolean }) {
   return (
-    <div className={wide ? "door open" : "door"}>
+    <div className={wide ? "door open" : "door"} data-pulse="open">
+      <script async src="/pulse.js" />
       <main className="door-main">
         <header className="door-top">
           <a href={SITE} className="brand">

@@ -12,6 +12,7 @@ const dir = dataDir("demo");
 if (process.argv.includes("--fresh")) fs.rmSync(dir, { recursive: true, force: true });
 const db = open("demo");
 if (!db.prepare("SELECT 1 FROM users").get()) seed();
+if (!db.prepare("SELECT 1 FROM audit WHERE action='Example visits created'").get()) visits();
 db.close();
 if (process.argv.includes("--seed-only")) process.exit();
 
@@ -96,4 +97,76 @@ function seed() {
   add("notices", { user_id: admin, text: "Example River Cooperative is ready for review", href: `/admin/members/${m.applicant}`, at: ago(2) });
   add("audit", { at: ago(0), actor: "Demonstration", action: "Example data created" });
   console.log("Example data created.");
+}
+
+/** Three months of made-up visits, so Insights has something to show. */
+function visits() {
+  let seed = 7; // the same example every time
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = (o) => { let r = rnd() * Object.values(o).reduce((a, b) => a + b); for (const [k, w] of Object.entries(o)) if ((r -= w) <= 0) return k; return Object.keys(o)[0]; };
+  const V = db.prepare("INSERT INTO visits(id,app,at,last_at,source,country,device,member_id) VALUES(?,?,?,?,?,?,?,?)");
+  const E = db.prepare("INSERT INTO events(visit,at,kind,path,label,value) VALUES(?,?,?,?,?,?)");
+  const F = db.prepare("INSERT INTO feedback(at,app,path,score,found,comment,device,member_id) VALUES(?,?,?,?,?,?,?,?)");
+  const NEXT = {
+    "/": { "/services": 5, "/services/operations": 3, "/about": 4, "/process": 3, "/contact": 2, "/opportunity": 2, "": 7 },
+    "/services": { "/services/operations": 4, "/services/trade": 5, "/services/network": 3, "/contact": 2, "": 3 },
+    "/services/operations": { "/contact": 4, "/about": 2, "/process": 2, "": 4 }, "/services/trade": { "/contact": 5, "/about": 2, "": 4 },
+    "/services/network": { "/contact": 3, "/services": 1, "": 3 }, "/about": { "/contact": 3, "/services": 3, "": 4 },
+    "/process": { "/services": 2, "/contact": 1, "": 8 }, "/opportunity": { "/contact": 3, "/insights": 1, "": 4 }, "/insights": { "/": 1, "": 3 }, "/contact": { "/about": 1, "": 9 },
+  };
+  const SAID = [[5, "yes", "Clear and professional. It was easy to see how you work."], [4, "yes", ""], [4, "partly", "I would like more detail about renting a plant."], [2, "no", "I could not find which plants are available and when."], [5, "yes", ""], [3, "partly", "The film took long to open on my phone."], [4, "yes", "Good explanation of the process."], [2, "no", "The form did not accept my telephone number at first."], [5, "yes", ""], [4, "yes", ""]];
+  const members = db.prepare("SELECT m.id FROM members m JOIN users u ON u.member_id=m.id WHERE m.status='approved'").all().map((m) => m.id);
+  db.exec("BEGIN");
+  let said = 0;
+  for (let d = 95; d >= 0; d--) {
+    for (let k = Math.round((4 + (95 - d) / 14) * (0.6 + rnd() * 0.9)); k > 0; k--) {
+      const id = createHash("md5").update("site" + d + "." + k).digest("hex").slice(0, 24);
+      let t = Date.now() - d * 86_400_000 - (1 + rnd() * 9) * 3_600_000;
+      const at = () => new Date(t).toISOString();
+      const device = pick({ Phone: 6, Computer: 4, Tablet: 1 }), start = at();
+      const trail = [];
+      let p = pick({ "/": 8, "/services/trade": 1, "/services/operations": 2, "/insights": 1, "/contact": 1 });
+      V.run(id, "site", start, start, pick({ Google: 6, "Typed in or not known": 4, WhatsApp: 3, LinkedIn: 2, Facebook: 1 }), pick({ Kenya: 7, "United Arab Emirates": 3, Tanzania: 2, Uganda: 2, Switzerland: 1, India: 1, "United Kingdom": 1 }), device, null);
+      if (rnd() < 0.03) E.run(id, at(), "missing", "/services/leasing", "", 0);
+      while (p && trail.length < 7) {
+        trail.push(p);
+        E.run(id, at(), "view", p, "", 0);
+        if (trail.length === 1) E.run(id, at(), "load", p, "", Math.round((p === "/" && device === "Phone" ? 3400 : 1300) * (0.7 + rnd() * 0.9)));
+        const s = Math.round(8 + rnd() * (p === "/process" ? 40 : 75));
+        t += s * 1000;
+        if (p === "/process" && device === "Phone" && rnd() < 0.12) E.run(id, at(), "stuck", p, "Next stage", 0);
+        if (p === "/contact") {
+          if (rnd() < 0.55) {
+            E.run(id, at(), "form-start", p, "Contact form", 0);
+            if (rnd() < 0.3) E.run(id, at(), "form-problem", p, "Contact form: Please choose an enquiry type.", 0);
+            if (rnd() < 0.45) E.run(id, at(), "form-sent", p, "Contact form", 0);
+          } else if (rnd() < 0.3) E.run(id, at(), "contact", p, pick({ WhatsApp: 4, Email: 2, Telephone: 1 }), 0);
+        }
+        E.run(id, at(), "time", p, String(Math.round((p === "/process" ? 25 : 45) + rnd() * 40)), s);
+        const n = pick(NEXT[p]);
+        if (n) E.run(id, at(), "click", p, { "/contact": "Start a conversation", "/services": "Services", "/about": "About us", "/process": "Process" }[n] ?? "Read more", 0);
+        p = n;
+      }
+      db.prepare("UPDATE visits SET last_at=? WHERE id=?").run(at(), id);
+      if (rnd() < 0.06) { const [a, b, c] = SAID[said++ % SAID.length]; F.run(at(), "site", trail.at(-1), a, b, c, device, null); }
+    }
+    for (const m of members.slice(0, -1)) {
+      if (rnd() > 0.22) continue;
+      const id = createHash("md5").update("in" + d + "." + m).digest("hex").slice(0, 24);
+      let t = Date.now() - d * 86_400_000 - (1 + rnd() * 9) * 3_600_000;
+      const at = () => new Date(t).toISOString(), start = at();
+      V.run(id, "portal", start, start, "Typed in or not known", pick({ Kenya: 4, Tanzania: 1, Switzerland: 1 }), pick({ Phone: 5, Computer: 5 }), m);
+      for (const p of ["/login", "/dashboard", ...["/opportunities", "/documents", "/deals", "/messages", "/submissions"].filter(() => rnd() < 0.4)]) {
+        E.run(id, at(), "view", p, "", 0);
+        if (p === "/login" && rnd() < 0.12) E.run(id, at(), "form-problem", p, "Sign in: The email address and password don't match.", 0);
+        const s = Math.round(6 + rnd() * 60);
+        t += s * 1000;
+        E.run(id, at(), "time", p, String(Math.round(60 + rnd() * 40)), s);
+      }
+      if (rnd() < 0.05) F.run(at(), "portal", "/dashboard", 3 + Math.floor(rnd() * 3), "yes", "", "Computer", m);
+    }
+  }
+  db.prepare("INSERT INTO audit(at,actor,action) VALUES(?,?,?)").run(new Date().toISOString(), "Demonstration", "Example visits created");
+  db.exec("COMMIT");
+  console.log("Example visits created.");
 }

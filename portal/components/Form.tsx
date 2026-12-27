@@ -23,7 +23,9 @@ export default function Form({
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (state?.ok && clear) ref.current?.reset();
-  }, [state, clear]);
+    // For Admin > Insights: whether forms work for people, never what they wrote.
+    if (state) dispatchEvent(new CustomEvent("ba-pulse", { detail: state.ok ? { kind: "form-sent", label: submit } : { kind: "form-problem", label: `${submit}: ${state.error}` } }));
+  }, [state, clear, submit]);
   if (state?.ok && done) return <>{done}</>;
   return (
     <form

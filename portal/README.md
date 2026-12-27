@@ -42,6 +42,15 @@ can run at the same time. Lost password or phone: `start-portal.cmd --reset`.
 To take the records to the server later, stop it and copy the `data` folder
 there (`PORTAL_DATA`). Your login goes with it. Until then, back up `data`.
 
+## Insights
+
+Admin > Insights shows visits to the website and the private network: pages,
+paths, problems, satisfaction, and what to look at first, for any period, with
+a spreadsheet download and a printable version. `public/pulse.js` runs on both
+and posts to `/pulse`. It uses no cookies and keeps no internet addresses or
+typed text. The website only loads it when built with
+`NEXT_PUBLIC_PORTAL_URL`, so counting starts once the portal is online.
+
 ## Company email
 
 Double-click `connect-email.cmd` and follow the steps: it asks for a Zoho app

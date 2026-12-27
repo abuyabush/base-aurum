@@ -81,6 +81,21 @@ CREATE TABLE IF NOT EXISTS outbox(
   id INTEGER PRIMARY KEY, recipient TEXT NOT NULL, subject TEXT NOT NULL, body TEXT NOT NULL,
   at TEXT NOT NULL, sent_at TEXT, error TEXT NOT NULL DEFAULT '');
 
+-- Visits to the website ('site') and here ('portal'), for Admin > Insights.
+CREATE TABLE IF NOT EXISTS visits(
+  id TEXT PRIMARY KEY, app TEXT NOT NULL CHECK(app IN('site','portal')), at TEXT NOT NULL, last_at TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '',
+  member_id INTEGER REFERENCES members(id));
+CREATE INDEX IF NOT EXISTS visits_at ON visits(app,at);
+CREATE TABLE IF NOT EXISTS events(
+  id INTEGER PRIMARY KEY, visit TEXT NOT NULL REFERENCES visits(id) ON DELETE CASCADE, at TEXT NOT NULL,
+  kind TEXT NOT NULL, path TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', value INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS events_visit ON events(visit,kind);
+CREATE TABLE IF NOT EXISTS feedback(
+  id INTEGER PRIMARY KEY, at TEXT NOT NULL, app TEXT NOT NULL, path TEXT NOT NULL,
+  score INTEGER NOT NULL CHECK(score BETWEEN 1 AND 5), found TEXT NOT NULL DEFAULT '', comment TEXT NOT NULL DEFAULT '',
+  device TEXT NOT NULL DEFAULT '', member_id INTEGER REFERENCES members(id));
+
 CREATE TABLE IF NOT EXISTS audit(
   id INTEGER PRIMARY KEY, at TEXT NOT NULL, user_id INTEGER, actor TEXT NOT NULL,
   action TEXT NOT NULL, target TEXT NOT NULL DEFAULT '', detail TEXT NOT NULL DEFAULT '', ip TEXT NOT NULL DEFAULT '');

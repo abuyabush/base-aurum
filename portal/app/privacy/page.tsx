@@ -9,9 +9,9 @@ export default function Page() {
     <Door wide title={<>Privacy <em>notice</em></>} lead="What this private network keeps about you, and who can see it.">
       <div className="prose">
         <h2>What we keep</h2>
-        <p>The details, documents, submissions and messages you give us, and a record of sign-ins and of who opened or changed each record.</p>
+        <p>The details, documents, submissions and messages you give us, and a record of sign-ins and of who opened or changed each record. We also count which pages your account opens, for how long, and any problems, and keep the ratings you choose to give. We delete these after 13 months.</p>
         <h2>Why</h2>
-        <p>To assess your application, carry out suitable checks, introduce suitable parties and keep a record of any engagement.</p>
+        <p>To assess your application, carry out suitable checks, introduce suitable parties, keep a record of any engagement and improve this service.</p>
         <h2>Who can see it</h2>
         <p>
           Authorised Base Aurum staff, who can open your account to read it but cannot act as you. Every visit is recorded. Other members never see your name, contact details, documents or submissions through

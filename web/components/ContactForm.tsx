@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { pulse } from "@/lib/pulse";
 import { sendEmail } from "@/lib/sendEmail";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import Reveal from "./Reveal";
@@ -66,7 +67,10 @@ export default function ContactForm() {
     if (!v("type")) next.type = "Please choose an enquiry type.";
     if (v("message").length < 10) next.message = "Please tell us a little more (at least 10 characters).";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) {
+      for (const text of Object.values(next)) pulse("form-problem", `Contact form: ${text}`);
+      return;
+    }
 
     const type = ENQUIRY_TYPES.find((t) => t.value === v("type"))?.label ?? "General enquiry";
     const subject = `Website enquiry: ${type} from ${v("name")}`;
@@ -86,7 +90,9 @@ export default function ContactForm() {
       await sendEmail({ subject, fromName: "Base Aurum website form", replyTo: v("email"), fields });
       setSentTo(v("email"));
       setStatus("sent");
+      pulse("form-sent", "Contact form");
     } catch {
+      pulse("form-failed", "Contact form");
       setBackup({ subject, body: Object.entries(fields).map(([k, value]) => `${k}: ${value}`).join("\n") });
       setStatus("failed");
     }
@@ -120,7 +126,7 @@ export default function ContactForm() {
     <Reveal index={1} className="form-card">
       <h3>Send an enquiry</h3>
       <p className="sub">Fields marked * are required.</p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit} noValidate data-form="Contact form">
         <div className="hp" aria-hidden="true">
           <label htmlFor="website">Website</label>
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />

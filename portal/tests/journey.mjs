@@ -124,6 +124,8 @@ try {
     if (d.method === "Log.entryAdded" && d.params.entry.level === "error") problems.push(d.params.entry.text + " " + (d.params.entry.url ?? ""));
   };
   for (const x of ["Page", "Runtime", "Log", "Network"]) await cdp(x + ".enable");
+  // Automatic browsers are not counted, so this one gives an ordinary name.
+  await cdp("Network.setUserAgentOverride", { userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36" });
   for (let i = 0; i < 240 && !(await fetch(BASE + "/login").then((r) => r.ok, () => false)); i++) await wait(250);
   const recover = (...a) => execFileSync(process.execPath, [path.join(root, "scripts/recover.mjs"), ...a], { env, encoding: "utf8" });
   const secret = { admin: pass(), supplier: pass(), buyer: pass() };
@@ -441,6 +443,32 @@ try {
     await at("/login");
   });
 
+  await step("visits are counted privately, and the administrator gets a report", async () => {
+    await become("buyer");
+    await open("/dashboard");
+    await until(`!!document.querySelector("#ba-pulse .bp-open")`, "the feedback button");
+    await js(`document.querySelector("#ba-pulse .bp-open").click()`);
+    await js(`document.querySelector('#ba-pulse input[value="2"]').click(),document.querySelector("#ba-pulse textarea").value="Please add prices",document.querySelector("#ba-pulse .bp-go").click()`);
+    await sees("Your feedback has reached our team");
+    const m = idOf("Alpine Test Refinery");
+    assert.deepEqual({ ...db.prepare("SELECT score,comment,member_id FROM feedback").get() }, { score: 2, comment: "Please add prices", member_id: m });
+    for (let i = 0; i < 60 && !db.prepare("SELECT 1 FROM events e JOIN visits v ON v.id=e.visit WHERE v.member_id=? AND e.kind='view' AND e.path='/dashboard'").get(m); i++) await wait(100);
+    const rows = db.prepare("SELECT e.*,v.member_id FROM events e JOIN visits v ON v.id=e.visit").all();
+    assert.ok(rows.some((r) => r.member_id === m && r.path === "/dashboard"), "the member's visit");
+    assert.ok(rows.some((r) => r.kind === "form-sent" && r.path.startsWith("/apply/")), "the applications");
+    for (const r of rows) {
+      assert.ok(!r.path.startsWith("/admin"), "staff are not counted");
+      assert.ok(!/\/reset\/.|\/\d/.test(r.path), "no private addresses: " + r.path);
+      assert.ok(!/@|Alpine|Lakeside|Hillside/.test(r.label), "no names: " + r.label);
+    }
+    await become("admin");
+    await open("/admin/insights?app=portal");
+    await sees("Please add prices");
+    await sees("What to look at first");
+    const file = await js(`fetch("/admin/insights/download?period=7").then(r=>r.text())`);
+    for (const x of ["Please add prices", "Private network: pages", "Website: summary", "Alpine Test Refinery"]) assert.ok(file.includes(x), x);
+  });
+
   await step("a forgotten password can be replaced; other devices are signed out", async () => {
     await open("/forgot");
     await send("Send the link", { email: "buyer@test.example" });
@@ -487,7 +515,7 @@ try {
 
   await step("everything above was recorded, and a backup can be opened", async () => {
     const seen = db.prepare("SELECT DISTINCT action FROM audit").all().map((x) => x.action).join("|");
-    for (const a of ["Applied", "Signed in", "Failed sign-in", "Viewed a record", "Status: Approved", "Shared an anonymous summary", "Opened a deal", "Opened a member's account", "Sent a group message", "Turned a login off", "Chose a new password"]) assert.ok(seen.includes(a), a);
+    for (const a of ["Applied", "Signed in", "Failed sign-in", "Viewed a record", "Status: Approved", "Shared an anonymous summary", "Opened a deal", "Opened a member's account", "Sent a group message", "Downloaded a visitor report", "Turned a login off", "Chose a new password"]) assert.ok(seen.includes(a), a);
     const out = execFileSync(process.execPath, [path.join(root, "scripts/backup.mjs")], { env: { ...env, PORTAL_BACKUPS: path.join(tmp, "backups") }, encoding: "utf8" });
     assert.match(out, /complete and checked/);
   });

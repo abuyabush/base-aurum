@@ -32,7 +32,7 @@ const TYPES = ["mine", "supplier", "site", "buyer", "investor", "service"];
 const MEMBER = ["/dashboard", "/profile", "/documents", "/submissions", "/submissions/new", "/opportunities", "/deals", "/operations", "/messages", "/account"];
 const deal = db.prepare("SELECT id FROM deals").get().id, job = db.prepare("SELECT id FROM jobs").get().id;
 const ADMIN = ["/admin", "/admin/members", "/admin/messages", "/admin/messages?group", "/admin/members/new", `/admin/members/${supplier.member_id}`, "/admin/listings", "/admin/listings/1", "/admin/deals", "/admin/deals/new", `/admin/deals/${deal}`, "/admin/jobs", "/admin/jobs/new", `/admin/jobs/${job}`, "/admin/documents", "/admin/activity"];
-const ONLY_ADMIN = ["/admin/team", "/admin/emails", "/admin/export"];
+const ONLY_ADMIN = ["/admin/team", "/admin/emails", "/admin/export", "/admin/insights", "/admin/insights?app=portal&period=90", "/admin/insights?from=2026-13-45&to=x", "/admin/insights/download"];
 
 describe("access", { concurrency: 4 }, () => {
 test("visitors only reach the public pages", async () => {
@@ -73,6 +73,28 @@ test("every kind of member has a working dashboard and no staff pages", async ()
       assert.equal(r.status, 404, `${t} ${p}`);
     }
   }
+});
+
+test("visit counts come only from our own pages, and only well formed", async () => {
+  const count = () => db.prepare("SELECT count(*) n FROM events").get().n;
+  const id = newToken().replace(/[^0-9a-f]/gi, "").toLowerCase().padEnd(24, "0").slice(0, 24);
+  const good = { visit: id, zone: "site", events: [{ kind: "view", path: "/about", label: "me@example.com +254 700 000 000", value: 1 }] };
+  const send = async (body, headers = {}) => (await fetch(BASE + "/pulse", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers: { origin: "http://localhost:3100", "user-agent": "Mozilla/5.0 Test", ...headers } })).status;
+  const n = count();
+  assert.equal(await send(good, { origin: "https://evil.example" }), 403);
+  assert.equal(await send("not json"), 400);
+  assert.equal(await send({ ...good, visit: "'; DROP TABLE visits" }), 400);
+  assert.equal(await send("x".repeat(20_000)), 413);
+  assert.equal(await send(good, { "user-agent": "Googlebot" }), 204);
+  assert.equal(await send({ ...good, events: [{ kind: "secret", path: "/a" }, { kind: "view", path: "javascript:x" }] }), 204);
+  assert.equal(await send(good, { origin: BASE, cookie: session(admin.id) }), 204, "staff");
+  assert.equal(await send({ zone: "site", feedback: { score: 9, path: "/" } }), 400);
+  assert.equal(count(), n, "none of these were kept");
+  assert.equal(await send(good), 204);
+  const e = db.prepare("SELECT * FROM events WHERE visit=?").get(id);
+  assert.equal(e.label, "[email] [number]");
+  db.prepare("DELETE FROM visits WHERE id=?").run(id);
+  assert.equal(count(), n);
 });
 
 test("applicants cannot see opportunities, deals or operations", async () => {

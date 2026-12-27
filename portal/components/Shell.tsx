@@ -35,11 +35,12 @@ export default function Shell({ user, member, viewing = false, children }: { use
         ["/admin/jobs", "Operations"],
         ["/admin/documents", "Documents"],
         ["/admin/activity", "Activity"],
-        ...(user.role === "admin" ? ([["/admin/team", "Team & logins"], ["/admin/emails", "Emails"]] as [string, string][]) : []),
+        ...(user.role === "admin" ? ([["/admin/insights", "Insights"], ["/admin/team", "Team & logins"], ["/admin/emails", "Emails"]] as [string, string][]) : []),
       ];
   const nav = <NavLinks links={links} />;
   return (
-    <div className="shell">
+    <div className="shell" data-pulse={member && !viewing ? "member" : undefined}>
+      {member && !viewing && <script async src="/pulse.js" />}
       {DEMO && (
         <p className="demo">
           Demonstration. Every name and record here is made up. <Link href="/demo">Look around as someone else</Link>

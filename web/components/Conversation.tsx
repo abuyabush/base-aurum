@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { pulse } from "@/lib/pulse";
 import { sendEmail } from "@/lib/sendEmail";
 import { CONTACT_EMAIL, CONTACT_PHONE, TAWK_EMBED, WHATSAPP_URL } from "@/lib/site";
 
@@ -58,6 +59,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   const open = useCallback(() => {
     setView("menu");
     setOpen(true);
+    pulse("chat-open", "Start a conversation");
   }, []);
   const pathname = usePathname();
   useEffect(() => setOpen(false), [pathname]);
@@ -289,12 +291,14 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
         },
       });
       setStep("done");
+      pulse("chat-sent", "Live chat");
       say({
         from: "us",
         text: `Thank you, ${d.name.split(" ")[0]}. Your message is with our team, and we will reply to ${d.contact} within two working days.`,
       });
     } catch {
       setStep("failed");
+      pulse("chat-failed", "Live chat");
       say({ from: "us", text: "Sorry, your message didn't go through. Please send it by email or WhatsApp below; your words are already filled in." });
     }
   };
@@ -306,6 +310,7 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
     setDraft("");
     if (step === "topic") {
       d.topic = text;
+      pulse("chat-start", "Live chat");
       say({ from: "you", text }, { from: "us", text: "Thank you. Tell us a little about your organisation and what you have in mind. Sensitive details can wait for a private conversation." });
       setStep("details");
     } else if (step === "details") {
@@ -396,6 +401,7 @@ function Chat({ onBack, onClose }: { onBack: () => void; onClose: () => void }) 
       {typing ? (
         <form
           className="cv-input"
+          data-form=""
           onSubmit={(e) => {
             e.preventDefault();
             answer(draft);

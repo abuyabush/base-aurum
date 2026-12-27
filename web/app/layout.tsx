@@ -11,6 +11,7 @@ import {
   SITE_TAGLINE,
   CONTACT_EMAIL,
   CONTACT_PHONE,
+  PORTAL_URL,
   YOUTUBE_CHANNEL_URL,
 } from "@/lib/site";
 
@@ -78,7 +79,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body id="top">
+      <body id="top" data-pulse="site">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -88,6 +89,8 @@ export default function RootLayout({
         {children}
         <Footer />
         </ConversationProvider>
+        {/* Counts visits for the owners, without cookies. See portal/public/pulse.js. */}
+        {PORTAL_URL && <script async src={`${PORTAL_URL}/pulse.js`} />}
       </body>
     </html>
   );
